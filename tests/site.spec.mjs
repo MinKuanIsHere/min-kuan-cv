@@ -66,6 +66,48 @@ test('clicking a short section near the bottom keeps it active', async ({ page, 
   await expect(page.locator('.toc-sub[href="#op-realtime-platform"]')).toHaveClass(/is-active/);
 });
 
+test('short section stays active after a slow smooth scroll', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 8 });
+  await page.evaluate(() => {
+    Element.prototype.scrollIntoView = function () {
+      const target = this.getBoundingClientRect().top + window.scrollY;
+      const start = window.scrollY;
+      const go = y => window.scrollTo({ top: y, behavior: 'instant' });
+      setTimeout(() => {
+        const t0 = performance.now(), dur = 2500;
+        (function step(t) {
+          const p = Math.min(1, (t - t0) / dur);
+          go(start + (target - start) * p);
+          if (p < 1) requestAnimationFrame(step);
+          else window.dispatchEvent(new Event('scrollend'));
+        })(t0);
+      }, 1800);
+    };
+  });
+  await page.locator('.toc-sub[href="#op-realtime-platform"]').evaluate(a => {
+    a.addEventListener('click', ev => { ev.preventDefault(); document.querySelector('#op-realtime-platform').scrollIntoView(); }, { once: true });
+  });
+  await page.click('.toc-sub[href="#op-realtime-platform"]');
+  await page.waitForTimeout(5500);
+  await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+  await expect(page.locator('.toc-sub[href="#op-realtime-platform"]')).toHaveClass(/is-active/);
+});
+
+test('after a TOC click, scrolling by hand moves the highlight again', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  await page.click('.toc-sub[href="#infoweaver"]');
+  await expect(page.locator('.toc-sub[href="#infoweaver"]')).toHaveClass(/is-active/);
+  await expect.poll(() => page.locator('#infoweaver h3').evaluate(h => Math.round(h.getBoundingClientRect().top))).toBeLessThan(120);
+  await page.waitForTimeout(300);
+  await page.mouse.move(800, 400);
+  await page.mouse.wheel(0, -100000);
+  await expect(page.locator('.toc-top[href="#profile"]')).toHaveClass(/is-active/);
+});
+
 test('deep link heading is visible below any top bar', async ({ page, isMobile }) => {
   await page.goto('/#infoweaver');
   await page.waitForTimeout(300);
@@ -264,6 +306,19 @@ test('diagrams follow theme', async ({ page }) => {
   await page.click('[data-mode="dark"]');
   const dark = await page.locator('#avc figure.diagram').screenshot();
   expect(Buffer.compare(light, dark)).not.toBe(0);
+});
+
+test('theme pill: Auto/Light/Dark with icons, rounded, active filled', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const buttons = page.locator('.theme-toggle button');
+  await expect(buttons).toHaveCount(3);
+  for (const [i, label] of ['Auto', 'Light', 'Dark'].entries()) {
+    await expect(buttons.nth(i)).toHaveAccessibleName(label);
+    await expect(buttons.nth(i).locator('svg')).toHaveCount(1);
+  }
+  expect(parseFloat(await page.locator('.theme-toggle').evaluate(t => getComputedStyle(t).borderTopLeftRadius))).toBeGreaterThan(8);
+  expect(await page.locator('[data-mode="system"]').evaluate(b => getComputedStyle(b).backgroundColor)).toBe('rgb(0, 47, 167)');
 });
 
 test('hero band: name, About from resume, contact links', async ({ page }) => {
