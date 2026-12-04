@@ -1,14 +1,8 @@
-# 陳旻寬 Min-Kuan Chen
+# Min-Kuan Chen 陳旻寬
 
-<p align="center">
-  <img src="./images/profile.jpeg" alt="profile photo" width="140" style="border-radius:10px; object-fit:cover;">
-</p>
+M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.
 
-- Dual master's: Computer Science (National Yang Ming Chiao Tung University, expected 2026) and Financial Engineering (National Chengchi University, 2024).
-- Focus: AI systems, LLM optimization, and enterprise IT integration, backed by publications and real-world builds.
-
-**Bio-0:** https://minkuanchen.my.canva.site/  
-**Bio-1:** https://minkuanishere.github.io/min-kuan-cv/  
+**Website:** https://minkuanishere.github.io/min-kuan-cv/  
 **Email:** minkuanchen99@gmail.com  
 **GitHub:** https://github.com/MinKuanIsHere  
 **LinkedIn:** https://www.linkedin.com/in/min-kuan-chen-89a525236/
@@ -16,6 +10,66 @@
 ---
 
 ## Education
-- **M.S.**, Computer Science / Institute of Network Engineering, National Yang Ming Chiao Tung University — *Feb 2025 · expected Aug 2026*
-- **M.S.**, Commerce / Financial Engineering, National Chengchi University — *Aug 2022 · Jul 2024*
-- **B.S.**, Information and Finance Management, National Taipei University of Technology — *Aug 2018 · Jul 2022*
+
+- **National Yang Ming Chiao Tung University (國立陽明交通大學)** — M.S., Computer Science, Institute of Network Engineering · *Feb 2025 – Aug 2026* · Advisor: Prof. Tien-Fu Chen (陳添福)
+- **National Chengchi University (國立政治大學)** — M.S., Commerce, Financial Engineering · GPA 4.21/4.3 · *Aug 2022 – Jul 2024* · Advisor: Prof. Szu-Lang Liao (廖四郎)
+- **National Taipei University of Technology (國立臺北科技大學)** — B.S., Information and Finance Management · GPA 3.87/4.0 · Ranked 1st · *Aug 2018 – Jul 2022* · Advisor: Prof. Mu-En Wu (吳牧恩)
+
+## Projects
+
+### AI Fan-Selection Agent · Industry Project, 奇鋐 AVC
+*Technical Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026*
+
+- Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).
+- Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.
+- Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).
+
+### Medical RAG · Research Collaboration, 台北榮總眼科部 Taipei VGH Ophthalmology
+*RAG Developer · Feb 2025 – Oct 2025*
+
+- Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.
+- Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model (team: 593 scenarios, <2% hallucination, 85% summary precision).
+
+### InfoWeaver (RAG) · Master's Thesis, National Yang Ming Chiao Tung University
+*Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026*
+
+- Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).
+- Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.
+
+### Compose → K8s · Side Project, KnowledgeDeck
+*Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026*
+
+- Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.
+- Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.
+
+## Skills
+
+- **Programming:** Python, SQL, C/C++, JavaScript
+- **AI / LLM:** LLM, RAG, AI Agents, LangChain, LangGraph, Model Context Protocol (MCP), PyTorch, Fine-tuning (LoRA, LLaMA-Factory), vLLM, Ollama, Model Serving, Inference Optimization (KV Cache, Continuous Batching)
+- **Backend:** FastAPI, Django, Django Ninja, Celery, REST APIs, Redis, MinIO
+- **Data:** Vector Search, Embeddings, Hybrid Search (BM25), pgvector, FAISS, Qdrant, PostgreSQL
+- **DevOps:** Linux, Docker, Kubernetes, Helm, Prometheus, Grafana, CI/CD (GitHub, GitLab), Git, Claude Code, Codex CLI, Cursor (Grok Build)
+- **Coursework:** Operating Systems, Algorithms, Computer Architecture, Memory & Storage, Data Mining
+
+## Publications
+
+- Chi-Fang Chao, Ming-Hua Hsieh, **Min-Kuan Chen**, and Mu-En Wu, "AI-based Predictive System for Bull-Side Put Spread Trading Strategy Using Decision Tree Algorithm", In *Proceedings of the 8th Euro-China Conference on Intelligent Data Analysis and Applications (ECC 2024)*, December 7-9, 2024, Xiamen, China (This paper received the best student paper award.)
+- **Min-Kuan Chen**, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2024). [An intelligent option trading system based on heatmap analysis via PON/POD yields](https://doi.org/10.1016/j.eswa.2024.124948). *Expert Systems with Applications*, 257, 124948.
+- **Min-Kuan Chen**, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2023). Forecasting Stock Returns with LSTM for Options Trading Strategies. *Expert Systems with Applications* (under review).
+- **Min-Kuan Chen**, Mu-En Wu, Wen-Shuen Wu. (2022). Quantitative Trading of Vertical Spread Option Strategies with Stop-Loss by Machine Learning. *5th International Conference on Econometrics and Statistics*.
+- **Min-Kuan Chen**, Ming-Hua Hsieh, Yen-Lin Chen, Mu-En Wu. (2022). On the Prediction of Stock Price Return based on LSTM and Application for Options Trading. *2022 TRIA-FeAT Joint Annual Meeting and International Conference of Risk, Insurance, and Financial Engineering*.
+
+## Experience
+
+- **IT Engineer · 台灣增輝藝品有限公司** · *Jul 2021 – Jun 2022* — Managed 40+ devices and optimized troubleshooting workflows, reducing resolution time by 25%.
+- **FinTech Intern, Financial Service Platform Dept. · 將來銀行 NEXT Bank** · *Jan 2021 – Feb 2021* — Improved UI/UX and tested 10+ core mobile banking features, enhancing customer onboarding.
+
+## Other Projects
+
+- **Algorithmic Trading Thesis** (Master's Thesis, National Chengchi University) — Quantile Regression Forests for option settlement price returns; 88.7% accuracy and a 61.5% win rate.
+- **HAPPY: Heatmap Analysis via PON/POD Yield** (Journal Paper, National Chengchi University) — RF / XGBoost / LightGBM options framework; 63.3% accuracy, 62.4% precision.
+- **Stock Market Trading Supervision** (Industry–Academia Research Assistant, 台灣櫃檯買賣中心 TPEx, Jan 2023 – Dec 2023) — AI-powered trading and supervisory models for Taiwan's stock market.
+- **Reinforcement Learning for Options** (Academic Project, National Taipei University of Technology) — RL agents predicting option trade win rates on TAIEX data, with Modern Portfolio Theory to minimize risk variance.
+- **Real-time Options Trading Platform** (NSTC Undergraduate Research 國科會大專生研究計畫, National Taipei University of Technology) — JavaScript front end with a Python Random Forest; 71.97% win rate and a 9.55 Sharpe ratio on Taiwan index options.
+- **Federated Learning for Visual Systems** (Side Project, National Chengchi University) — On-device training with scheduled parameter uploads and server-side aggregation.
+- **CNN & Self-attention Image Recognition** (Side Project, National Chengchi University) — CIFAR-10, AUC 0.96. [Repo](https://github.com/MinKuanIsHere/CNN-Selfattention)
