@@ -134,6 +134,56 @@ test('experience and other projects', async ({ page }) => {
   await expect(page.locator('#op-cnn-attention a[href="https://github.com/MinKuanIsHere/CNN-Selfattention"]')).toHaveCount(1);
 });
 
+const projects = {
+  avc: ['Industry Project', '奇鋐', 'AI Fan-Selection Agent', 'Technical Project Lead', '~60×', '500+', '~30', 'Jul 2025 – Aug 2026'],
+  'medical-rag': ['Research Collaboration', '台北榮總眼科部', 'Medical RAG', 'RAG Developer', '593', '<2%', '85%', 'Feb 2025 – Oct 2025'],
+  infoweaver: ["Master's Thesis", 'InfoWeaver', '2.52×', '−81.7%', '−69.3%', 'Jan 2026 – Aug 2026'],
+  k8s: ['Side Project', 'KnowledgeDeck', '46 s', '125 s', 'Mar 2026 – Apr 2026'],
+};
+for (const [id, strings] of Object.entries(projects)) {
+  test(`project ${id}`, async ({ page }) => {
+    await page.goto('/');
+    const a = page.locator(`#${id}`);
+    for (const s of strings) await expect(a).toContainText(s);
+    await expect(a.locator('.stat')).toHaveCount(3);
+    await expect(a.locator('.stat.hl')).toHaveCount(1);
+    await expect(a.locator('figure.diagram')).toHaveCount(1);
+    await expect(a.locator('figure.diagram figcaption')).toHaveCount(1);
+    expect(await a.locator('ul.bullets li').count()).toBeGreaterThanOrEqual(1);
+  });
+}
+
+test('no horizontal overflow at 360px; diagram text readable', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.goto('/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  const min = await page.locator('figure.diagram .dg *').evaluateAll(els => Math.min(...els
+    .filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
+    .map(e => parseFloat(getComputedStyle(e).fontSize))));
+  expect(min).toBeGreaterThanOrEqual(11);
+});
+
+test('diagram expands and closes', async ({ page }) => {
+  await page.goto('/');
+  await page.click('#avc .diagram-expand');
+  await expect(page.locator('dialog[open] .dg')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await page.click('#k8s .diagram-expand');
+  await expect(page.locator('dialog[open]')).toContainText('kind');
+  await page.click('dialog[open] .dialog-close');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('diagrams follow theme', async ({ page }) => {
+  await page.goto('/');
+  await page.click('[data-mode="light"]');
+  const light = await page.locator('#avc figure.diagram').screenshot();
+  await page.click('[data-mode="dark"]');
+  const dark = await page.locator('#avc figure.diagram').screenshot();
+  expect(Buffer.compare(light, dark)).not.toBe(0);
+});
+
 test('only three external links, no forbidden text', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.links a')).toHaveCount(3);

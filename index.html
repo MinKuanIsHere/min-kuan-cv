@@ -18,7 +18,7 @@
 <style>
   :root, [data-theme="light"] {
     --bg: #ffffff; --side: #f4f4f2; --fg: #111111; --muted: #666666;
-    --rule: #111111; --line: #dddddd; --acc: #002FA7; --on-acc: #ffffff;
+    --rule: #111111; --line: #dddddd; --acc: #002FA7; --on-acc: #ffffff; --scrim: rgba(0, 0, 0, 0.55);
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
@@ -80,8 +80,8 @@
   .drawer { display: flex; flex-direction: column; gap: 22px; }
   .menu-btn { display: none; }
 
-  html { scroll-behavior: smooth; }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  html.smooth { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } }
   .sec, .project, .op { scroll-margin-top: 24px; }
 
   @media (max-width: 900px) {
@@ -167,7 +167,71 @@
   .op h3 { font-size: 20px; margin-bottom: 6px; }
   .op .desc { color: var(--fg); font-size: 15.5px; max-width: 720px; }
 
+  .project { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .project:last-child { border-bottom: 0; margin-bottom: 0; }
+  .role { margin-top: 8px; color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat { border-top: 4px solid var(--rule); padding-top: 8px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+  .stat.hl { border-top-color: var(--acc); }
+  .stat.hl b { color: var(--acc); }
+  .bullets { margin: 20px 0 0; padding-left: 18px; font-size: 15.5px; }
+  .bullets li { margin-bottom: 8px; }
+  .bullets li::marker { color: var(--acc); }
+
+  figure.diagram { position: relative; margin: 0; border: 1px solid var(--rule); background: var(--bg); }
+  .dg-scroll { overflow-x: auto; }
+  .dg { min-width: 640px; padding: 22px 20px 18px; display: grid; gap: 10px; font-size: 13px; line-height: 1.35; }
+  .dg p { margin: 0; }
+  .dg-host {
+    justify-self: start; padding: 3px 8px; background: var(--fg); color: var(--bg);
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .dg-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
+  .dg-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .dg-label small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+  .dg-group { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
+  .dg-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
+  .dg-col { flex-direction: column; }
+  .dg-node { display: inline-block; border: 1px solid var(--rule); padding: 6px 10px; background: var(--bg); color: var(--fg); font-weight: 600; }
+  .dg-node small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
+  .dg-node.k { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .dg-node.k small { color: var(--on-acc); opacity: 0.85; }
+  .dg-flow { display: flex; align-items: stretch; gap: 8px; }
+  .dg-flow > .dg-node { flex: 1 1 0; }
+  .dg-top { align-items: center; }
+  .dg-arrow { align-self: center; color: var(--muted); font-size: 16px; }
+  .dg-box { border: 1px dashed var(--rule); padding: 10px; display: grid; gap: 8px; align-content: start; }
+  .dg-wide { flex: 1; }
+  .dg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .dg-note { font-size: 12px; color: var(--muted); }
+  figure.diagram figcaption, .dialog-body figcaption {
+    padding: 8px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px;
+  }
+  .diagram-expand {
+    position: absolute; top: 8px; right: 8px; z-index: 1;
+    font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 3px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .diagram-expand:hover, .diagram-expand:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+
+  .dg-dialog {
+    width: min(1100px, 96vw); max-height: 92vh; padding: 0; border: 2px solid var(--rule);
+    background: var(--bg); color: var(--fg);
+  }
+  .dg-dialog::backdrop { background: var(--scrim); }
+  .dialog-bar { display: flex; justify-content: flex-end; padding: 8px; border-bottom: 1px solid var(--line); }
+  .dialog-close {
+    font: inherit; font-size: 12px; font-weight: 700; padding: 3px 10px;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .dialog-body { overflow: auto; }
+
   @media (max-width: 600px) {
+    .stats { gap: 10px; }
+    .stat b { font-size: 21px; }
+    .stat small { font-size: 12px; }
     .entry { grid-template-columns: minmax(0, 1fr); }
     .entry-date { color: var(--muted); grid-row: 1; }
     .skills .group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
@@ -284,16 +348,159 @@
       <section id="projects" class="sec">
         <h2>Projects</h2>
         <article id="avc" class="project">
+          <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
           <h3>AI Fan-Selection Agent</h3>
+          <p class="role">Technical Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026</p>
+          <div class="stats">
+            <div class="stat"><b>~60×</b><small>workflow speedup, 10 min → 10 s</small></div>
+            <div class="stat"><b>500+</b><small>fan models searchable</small></div>
+            <div class="stat hl"><b>~30</b><small>engineers using it</small></div>
+          </div>
+          <figure class="diagram">
+            <button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button>
+            <div class="dg-scroll">
+              <div class="dg">
+                <div class="dg-host">NVIDIA DGX Spark · 128 GB unified memory · Docker Compose</div>
+                <div class="dg-row"><p class="dg-label">Users</p><div class="dg-nodes"><span class="dg-node">Enterprise engineering users</span></div></div>
+                <div class="dg-row"><p class="dg-label">Application</p><div class="dg-nodes"><span class="dg-node">Next.js frontend</span><span class="dg-node">Django API<small>Auth / ACL · SSE</small></span></div></div>
+                <div class="dg-row"><p class="dg-label">Async tasks</p><div class="dg-nodes"><span class="dg-node">Redis<small>task broker</small></span><span class="dg-node">Celery worker</span></div></div>
+                <div class="dg-row"><p class="dg-label">AI service</p><div class="dg-nodes"><span class="dg-node">Domain SKILL<small>LLM-selected</small></span><span class="dg-node k">AI Agent API<small>Django Ninja · LangGraph / LangChain · Parse → Router → Tools</small></span><span class="dg-node">vLLM<small>gpt-oss-20b</small></span></div></div>
+                <div class="dg-row"><p class="dg-label">Tools<small>MCP / REST · tool ACL</small></p><div class="dg-nodes"><span class="dg-node">Pandas search</span><span class="dg-node">PQ / simulation</span><span class="dg-node">Optimize &amp; rank</span><span class="dg-node">Excel / PDF report</span></div></div>
+                <div class="dg-row"><p class="dg-label">Data</p><div class="dg-nodes"><span class="dg-node">PostgreSQL<small>users / ACL / tasks</small></span><span class="dg-node">MinIO<small>Excel / CSV / experiments / reports</small></span></div></div>
+              </div>
+            </div>
+            <figcaption>Sanitized logical architecture.</figcaption>
+          </figure>
+          <ul class="bullets">
+            <li>Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).</li>
+            <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
+            <li>Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).</li>
+          </ul>
         </article>
+
         <article id="medical-rag" class="project">
+          <p class="cat">Research Collaboration · <span lang="zh-Hant">台北榮總眼科部</span> Taipei VGH Ophthalmology</p>
           <h3>Medical RAG</h3>
+          <p class="role">RAG Developer · Feb 2025 – Oct 2025</p>
+          <div class="stats">
+            <div class="stat"><b>593</b><small>clinical scenarios</small></div>
+            <div class="stat hl"><b>&lt;2%</b><small>hallucination rate</small></div>
+            <div class="stat"><b>85%</b><small>summary precision</small></div>
+          </div>
+          <figure class="diagram">
+            <button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button>
+            <div class="dg-scroll">
+              <div class="dg">
+                <p class="dg-group">My responsibility · knowledge base · retrieval · LoRA</p>
+                <div class="dg-flow">
+                  <span class="dg-node">Sources<small>NHI rules · drug info · health education · manuals · SOPs · books · posters · websites</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Data processing<small>digitize paper &amp; posters · clean · chunk</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Hybrid index<small>FAISS dense + BM25 keyword</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node k">Hybrid retrieval<small>RRF fusion · meaning + exact terms</small></span>
+                </div>
+                <div class="dg-flow">
+                  <span class="dg-node">LoRA fine-tuning<small>500 physician-labeled replies · physician tone</small></span>
+                </div>
+                <p class="dg-group">Team system · clinical workflow</p>
+                <div class="dg-flow">
+                  <span class="dg-node">Patient · chatbot (LINE)<small>clinical questions</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Medical agent<small>RAG-assisted · pre-consultation summary · patient education</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Physician review<small>domain expert feedback</small></span>
+                </div>
+                <p class="dg-note">Physician feedback → (a) fix knowledge base &amp; reindex · (b) add labeled replies to LoRA</p>
+              </div>
+            </div>
+            <figcaption>Team-level evaluation; metric definitions not independently verified.</figcaption>
+          </figure>
+          <ul class="bullets">
+            <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
+            <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
+          </ul>
         </article>
+
         <article id="infoweaver" class="project">
+          <p class="cat">Master's Thesis · National Yang Ming Chiao Tung University</p>
           <h3>InfoWeaver (RAG)</h3>
+          <p class="role">Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026</p>
+          <div class="stats">
+            <div class="stat hl"><b>2.52×</b><small>answer accuracy vs. Agentic RAG</small></div>
+            <div class="stat"><b>−81.7%</b><small>token consumption</small></div>
+            <div class="stat"><b>−69.3%</b><small>latency</small></div>
+          </div>
+          <figure class="diagram">
+            <button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button>
+            <div class="dg-scroll">
+              <div class="dg">
+                <p class="dg-group">Offline · artifact-centric ingestion</p>
+                <div class="dg-flow">
+                  <span class="dg-node">Parse<small>PDF · DOCX · PPTX → Docling + OCR<br>XLSX · CSV → Pandas<br>PNG · JPG → VLM caption + OCR<br>MP3 · MP4 → Whisper</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Artifact bundle per file<small>artifact.md · abstract.md · meta.json · citation_map.json · links.json</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">Index + link graph<small>section chunks → pgvector · links: semantic · sibling · content · temporal</small></span>
+                </div>
+                <p class="dg-group">Online · Hermes agent evidence search</p>
+                <div class="dg-flow">
+                  <span class="dg-node k">1 Retrieve<small>chunk + abstract vectors</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">2 Expand<small>along links.json</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">3 Score &amp; rank<small>chunk text · file path · source</small></span>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <span class="dg-node">4 Check &amp; cite<small>citation_map.json</small></span>
+                </div>
+              </div>
+            </div>
+            <figcaption>21 formats · 1,900+ files · 40 GB+ · 521 questions vs. Agentic RAG.</figcaption>
+          </figure>
+          <ul class="bullets">
+            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
+            <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
+          </ul>
         </article>
+
         <article id="k8s" class="project">
+          <p class="cat">Side Project · KnowledgeDeck</p>
           <h3>Compose → K8s</h3>
+          <p class="role">Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026</p>
+          <div class="stats">
+            <div class="stat hl"><b>125 s → 46 s</b><small>200 jobs drained, KEDA vs. CPU HPA</small></div>
+            <div class="stat"><b>32 → 1</b><small>errors during node drain with PDB</small></div>
+            <div class="stat"><b>0</b><small>restarts with startupProbe</small></div>
+          </div>
+          <figure class="diagram">
+            <button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button>
+            <div class="dg-scroll">
+              <div class="dg">
+                <div class="dg-flow dg-top">
+                  <div class="dg-box">
+                    <p class="dg-group">Docker Compose · single host</p>
+                    <div class="dg-nodes dg-col"><span class="dg-node">api</span><span class="dg-node">redis</span><span class="dg-node">worker</span><span class="dg-node">vLLM</span><span class="dg-node">postgres</span></div>
+                  </div>
+                  <span class="dg-arrow" aria-hidden="true">→</span>
+                  <div class="dg-box dg-wide">
+                    <p class="dg-group">Kubernetes cluster · 3 nodes</p>
+                    <div class="dg-nodes"><span class="dg-node k">Control plane<small>Ingress · TLS · API server · scheduler · etcd</small></span></div>
+                    <div class="dg-split">
+                      <div class="dg-box"><p class="dg-group">Node 1</p><div class="dg-nodes"><span class="dg-node">api</span><span class="dg-node">worker</span><span class="dg-node">Prometheus</span><span class="dg-node">KEDA</span><span class="dg-node">vLLM (mock)</span><span class="dg-node">GPU ×4 (simulated)</span></div></div>
+                      <div class="dg-box"><p class="dg-group">Node 2</p><div class="dg-nodes"><span class="dg-node">api</span><span class="dg-node">worker</span><span class="dg-node">postgres + PVC</span><span class="dg-node">redis</span><span class="dg-node">vLLM (mock)</span><span class="dg-node">Grafana</span></div></div>
+                    </div>
+                    <p class="dg-note">On-prem delivery: air-gapped bundle · internal registry · NetworkPolicy · RBAC</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <figcaption>Self-directed practice on a local 3-node kind cluster; vLLM pods are mocks and GPUs are simulated resources.</figcaption>
+          </figure>
+          <ul class="bullets">
+            <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
+            <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
+          </ul>
         </article>
       </section>
 
@@ -378,6 +585,10 @@
     </div>
   </main>
 </div>
+<dialog class="dg-dialog" aria-label="Diagram">
+  <div class="dialog-bar"><button type="button" class="dialog-close">Close</button></div>
+  <div class="dialog-body"></div>
+</dialog>
 <script>
   function applyTheme(mode) {
     var root = document.documentElement;
@@ -473,6 +684,26 @@
     });
 
     update();
+    window.addEventListener('load', function () {
+      setTimeout(function () { document.documentElement.classList.add('smooth'); }, 0);
+    });
+  })();
+
+  (function () {
+    var dialog = document.querySelector('.dg-dialog');
+    var body = dialog.querySelector('.dialog-body');
+    document.querySelectorAll('.diagram-expand').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var fig = btn.closest('figure');
+        body.replaceChildren(
+          fig.querySelector('.dg').cloneNode(true),
+          fig.querySelector('figcaption').cloneNode(true)
+        );
+        dialog.showModal();
+      });
+    });
+    dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (ev) { if (ev.target === dialog) dialog.close(); });
   })();
 </script>
 </body>
