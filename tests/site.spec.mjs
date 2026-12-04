@@ -163,6 +163,29 @@ test('no horizontal overflow at 360px; diagram text readable', async ({ page }) 
   expect(min).toBeGreaterThanOrEqual(11);
 });
 
+test('mobile top bar: name, Chinese name and toggle do not overlap', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  for (const width of [360, 390]) {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto('/');
+    const zh = await page.locator('.brand .zh').boundingBox();
+    const name = await page.locator('.brand .name').boundingBox();
+    const toggle = await page.locator('.theme-toggle').boundingBox();
+    expect(zh.width).toBeGreaterThan(0);
+    expect(zh.x + zh.width).toBeLessThanOrEqual(toggle.x);
+    expect(name.x + name.width).toBeLessThanOrEqual(toggle.x);
+  }
+});
+
+test('enlarge button does not cover diagram content', async ({ page }) => {
+  await page.goto('/');
+  const btn = await page.locator('#avc .diagram-expand').boundingBox();
+  const host = await page.locator('#avc .dg-host').boundingBox();
+  const overlap = btn.x < host.x + host.width && host.x < btn.x + btn.width
+    && btn.y < host.y + host.height && host.y < btn.y + btn.height;
+  expect(overlap).toBe(false);
+});
+
 test('diagram expands and closes', async ({ page }) => {
   await page.goto('/');
   await page.click('#avc .diagram-expand');
