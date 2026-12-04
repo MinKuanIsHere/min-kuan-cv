@@ -128,6 +128,52 @@
     font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
   }
   h3 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .cat {
+    margin-bottom: 6px; color: var(--acc);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .cat [lang="zh-Hant"] { letter-spacing: 0.04em; }
+
+  .about { font-size: 19px; line-height: 1.55; max-width: 720px; }
+  .sub {
+    margin: 44px 0 4px; color: var(--muted);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+
+  .entry {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .entry-title { font-weight: 700; font-size: 17px; }
+  .entry-meta { color: var(--muted); font-size: 15px; }
+  .entry-date { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .skills { display: grid; gap: 0; }
+  .skills .group {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .group-name { font-size: 13px; font-weight: 700; padding-top: 3px; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 13px; padding: 2px 8px; border: 1px solid var(--rule); }
+
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .pubs .me { color: var(--acc); }
+  .pubs a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .op { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .op h3 { font-size: 20px; margin-bottom: 6px; }
+  .op .desc { color: var(--fg); font-size: 15.5px; max-width: 720px; }
+
+  @media (max-width: 600px) {
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .entry-date { color: var(--muted); grid-row: 1; }
+    .skills .group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .about { font-size: 17px; }
+    h3 { font-size: 24px; }
+  }
 </style>
 </head>
 <body>
@@ -178,6 +224,61 @@
     <div class="content-inner">
       <section id="profile" class="sec">
         <h2>Profile</h2>
+        <p class="about">I build on-premises generative AI systems, from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, AI agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting, with a background in both computer science and financial engineering.</p>
+
+        <h4 class="sub">Education</h4>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Yang Ming Chiao Tung University</p>
+            <p class="entry-meta">M.S., Computer Science, Institute of Network Engineering</p>
+            <p class="entry-meta">Advisor: Prof. Tien-Fu Chen <span lang="zh-Hant">(陳添福)</span></p>
+          </div>
+          <p class="entry-date">Feb 2025 – Aug 2026</p>
+        </div>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Chengchi University</p>
+            <p class="entry-meta">M.S., Commerce, Financial Engineering · GPA 4.21/4.3</p>
+            <p class="entry-meta">Advisor: Prof. Szu-Lang Liao <span lang="zh-Hant">(廖四郎)</span></p>
+          </div>
+          <p class="entry-date">Aug 2022 – Jul 2024</p>
+        </div>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Taipei University of Technology</p>
+            <p class="entry-meta">B.S., Information and Finance Management · GPA 3.87/4.0 · Ranked 1st</p>
+            <p class="entry-meta">Advisor: Prof. Mu-En Wu <span lang="zh-Hant">(吳牧恩)</span></p>
+          </div>
+          <p class="entry-date">Aug 2018 – Jul 2022</p>
+        </div>
+
+        <h4 class="sub">Skills</h4>
+        <div class="skills">
+          <div class="group">
+            <p class="group-name">Programming</p>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>C/C++</li><li>JavaScript</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">AI / LLM</p>
+            <ul class="tags"><li>LLM</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>PyTorch</li><li>Fine-tuning (LoRA, LLaMA-Factory)</li><li>vLLM</li><li>Ollama</li><li>Model Serving</li><li>Inference Optimization (KV Cache, Continuous Batching)</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Backend</p>
+            <ul class="tags"><li>FastAPI</li><li>Django</li><li>Django Ninja</li><li>Celery</li><li>REST APIs</li><li>Redis</li><li>MinIO</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Data</p>
+            <ul class="tags"><li>Vector Search</li><li>Embeddings</li><li>Hybrid Search (BM25)</li><li>pgvector</li><li>FAISS</li><li>Qdrant</li><li>PostgreSQL</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">DevOps</p>
+            <ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>CI/CD (GitHub, GitLab)</li><li>Git</li><li>Claude Code</li><li>Codex CLI</li><li>Cursor (Grok Build)</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Coursework</p>
+            <ul class="tags"><li>Operating Systems</li><li>Algorithms</li><li>Computer Architecture</li><li>Memory &amp; Storage</li><li>Data Mining</li></ul>
+          </div>
+        </div>
       </section>
 
       <section id="projects" class="sec">
@@ -198,34 +299,80 @@
 
       <section id="publications" class="sec">
         <h2>Publications</h2>
+        <ol class="pubs">
+          <li class="award">
+            <p class="cat">Best Student Paper Award · 2024</p>
+            <p>AI-based predictive system for trading strategies. <em>Euro-China Conference on Intelligent Data Analysis and Applications</em>, 2024.</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2024). <a href="https://doi.org/10.1016/j.eswa.2024.124948" target="_blank" rel="noopener">An intelligent option trading system based on heatmap analysis via PON/POD yields</a>. <em>Expert Systems with Applications</em>, 257, 124948.</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2023). Forecasting Stock Returns with LSTM for Options Trading Strategies. <em>Expert Systems with Applications</em> (under review).</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Mu-En Wu, Wen-Shuen Wu. (2022). Quantitative Trading of Vertical Spread Option Strategies with Stop-Loss by Machine Learning. <em>5th International Conference on Econometrics and Statistics</em>.</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Ming-Hua Hsieh, Yen-Lin Chen, Mu-En Wu. (2022). On the Prediction of Stock Price Return based on LSTM and Application for Options Trading. <em>2022 TRIA-FeAT Joint Annual Meeting and International Conference of Risk, Insurance, and Financial Engineering</em>.</p>
+          </li>
+        </ol>
       </section>
 
       <section id="experience" class="sec">
         <h2>Experience</h2>
+        <article class="entry">
+          <div class="entry-main">
+            <p class="entry-title">IT Engineer · <span lang="zh-Hant">台灣增輝藝品有限公司</span></p>
+            <p class="entry-meta">Managed 40+ devices and optimized troubleshooting workflows, reducing resolution time by 25%.</p>
+          </div>
+          <p class="entry-date">Jul 2021 – Jun 2022</p>
+        </article>
+        <article class="entry">
+          <div class="entry-main">
+            <p class="entry-title">FinTech Intern, Financial Service Platform Dept. · <span lang="zh-Hant">將來銀行</span> NEXT Bank</p>
+            <p class="entry-meta">Improved UI/UX and tested 10+ core mobile banking features, enhancing customer onboarding.</p>
+          </div>
+          <p class="entry-date">Jan 2021 – Feb 2021</p>
+        </article>
       </section>
 
       <section id="other-projects" class="sec">
         <h2>Other Projects</h2>
         <article id="op-algo-thesis" class="op">
+          <p class="cat">Master's Thesis · National Chengchi University</p>
           <h3>Algorithmic Trading Thesis</h3>
+          <p class="desc">Quantile Regression Forests for predicting option settlement price returns and trading strategy applications; 88.7% accuracy and a 61.5% win rate.</p>
         </article>
         <article id="op-happy" class="op">
+          <p class="cat">Journal Paper · National Chengchi University</p>
           <h3>HAPPY: Heatmap Analysis via PON/POD Yield</h3>
+          <p class="desc">Options trading framework using Random Forest, XGBoost and LightGBM; 63.3% accuracy and 62.4% precision. Published in <em>Expert Systems with Applications</em> (2024).</p>
         </article>
         <article id="op-tpex" class="op">
+          <p class="cat">Industry–Academia Research Assistant · <span lang="zh-Hant">台灣櫃檯買賣中心</span> TPEx · Jan 2023 – Dec 2023</p>
           <h3>Stock Market Trading Supervision</h3>
+          <p class="desc">Built AI-powered trading and supervisory models for Taiwan's stock market.</p>
         </article>
         <article id="op-rl-options" class="op">
+          <p class="cat">Academic Project · National Taipei University of Technology</p>
           <h3>Reinforcement Learning for Options</h3>
+          <p class="desc">Reinforcement learning agents predicting option trade win rates on TAIEX data, with Modern Portfolio Theory to minimize risk variance.</p>
         </article>
         <article id="op-realtime-platform" class="op">
+          <p class="cat">NSTC Undergraduate Research <span lang="zh-Hant">(國科會大專生研究計畫)</span> · National Taipei University of Technology</p>
           <h3>Real-time Options Trading Platform</h3>
+          <p class="desc">JavaScript front end for ML-based option strategies with a Python Random Forest for expiration price distribution; 71.97% win rate and a 9.55 Sharpe ratio on Taiwan index options.</p>
         </article>
         <article id="op-federated" class="op">
+          <p class="cat">Side Project · National Chengchi University</p>
           <h3>Federated Learning for Visual Systems</h3>
+          <p class="desc">On-device training with privacy-preserving updates, scheduled parameter uploads and server-side aggregation into a global model.</p>
         </article>
         <article id="op-cnn-attention" class="op">
+          <p class="cat">Side Project · National Chengchi University</p>
           <h3>CNN &amp; Self-attention Image Recognition</h3>
+          <p class="desc">CNN for local features plus self-attention for long-range dependencies on CIFAR-10; AUC 0.96. <a href="https://github.com/MinKuanIsHere/CNN-Selfattention" target="_blank" rel="noopener">GitHub</a></p>
         </article>
       </section>
     </div>

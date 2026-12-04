@@ -100,6 +100,40 @@ test('mobile drawer opens, navigates, closes; Esc closes', async ({ page, isMobi
   await expect(page.locator('.menu-btn')).toHaveAttribute('aria-expanded', 'false');
 });
 
+test('profile facts', async ({ page }) => {
+  await page.goto('/');
+  const t = await page.locator('#profile').innerText();
+  for (const s of [
+    'National Yang Ming Chiao Tung University', 'National Chengchi University', 'National Taipei University of Technology',
+    '4.21/4.3', '3.87/4.0', '陳添福', '廖四郎', '吳牧恩', 'LangGraph', 'Kubernetes', 'Data Mining',
+  ]) expect(t).toContain(s);
+  await expect(page.locator('#profile .skills .group')).toHaveCount(6);
+});
+
+test('publications', async ({ page }) => {
+  await page.goto('/');
+  const sec = page.locator('#publications');
+  await expect(sec.locator('li')).toHaveCount(5);
+  await expect(sec.locator('li').first()).toContainText('Best Student Paper Award');
+  await expect(sec.locator('a[href="https://doi.org/10.1016/j.eswa.2024.124948"]')).toHaveCount(1);
+  await expect(sec.locator('strong.me')).toHaveCount(4);
+  await expect(sec).not.toContainText('Hsiehc');
+});
+
+test('experience and other projects', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#experience article')).toHaveCount(2);
+  await expect(page.locator('#experience')).toContainText('Feb 2021');
+  await expect(page.locator('#experience')).toContainText('增輝');
+  await expect(page.locator('#experience')).toContainText('將來銀行');
+  await expect(page.locator('#other-projects article')).toHaveCount(7);
+  await expect(page.locator('#other-projects article p.desc')).toHaveCount(7);
+  await expect(page.locator('#op-tpex')).toContainText('台灣櫃檯買賣中心');
+  await expect(page.locator('#op-tpex')).toContainText('Jan 2023 – Dec 2023');
+  await expect(page.locator('#op-realtime-platform')).toContainText('國科會大專生研究計畫');
+  await expect(page.locator('#op-cnn-attention a[href="https://github.com/MinKuanIsHere/CNN-Selfattention"]')).toHaveCount(1);
+});
+
 test('only three external links, no forbidden text', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.links a')).toHaveCount(3);
