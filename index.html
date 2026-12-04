@@ -8,6 +8,13 @@
 <meta property="og:title" content="Min-Kuan Chen 陳旻寬">
 <meta property="og:description" content="AI agents, RAG, LLM inference and on-premises AI systems.">
 <meta property="og:type" content="website">
+<script>
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
 <style>
   :root, [data-theme="light"] {
     --bg: #ffffff; --side: #f4f4f2; --fg: #111111; --muted: #666666;
@@ -42,6 +49,14 @@
   }
   .brand .name { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
   .brand .zh { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .theme-toggle { display: inline-flex; border: 1px solid var(--rule); width: max-content; }
+  .theme-toggle button {
+    font: inherit; font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+    padding: 3px 9px; border: 0; background: transparent; color: var(--fg); cursor: pointer;
+  }
+  .theme-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .theme-toggle button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
+
   .links { display: flex; gap: 6px; flex-wrap: wrap; }
   .links a {
     font-size: 12px; font-weight: 600; text-decoration: none; padding: 3px 8px;
@@ -75,6 +90,11 @@
     <div class="brand">
       <p class="name">Min-Kuan<br>Chen</p>
       <p class="zh" lang="zh-Hant">陳旻寬</p>
+    </div>
+    <div class="theme-toggle" role="group" aria-label="Colour mode">
+      <button type="button" data-mode="system" aria-pressed="true">System</button>
+      <button type="button" data-mode="light" aria-pressed="false">Light</button>
+      <button type="button" data-mode="dark" aria-pressed="false">Dark</button>
     </div>
     <div class="links">
       <a href="mailto:minkuanchen99@gmail.com">Email</a>
@@ -136,5 +156,23 @@
     </div>
   </main>
 </div>
+<script>
+  function applyTheme(mode) {
+    var root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+    document.querySelectorAll('.theme-toggle [data-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    });
+    try {
+      if (mode === 'light' || mode === 'dark') localStorage.setItem('theme', mode);
+      else localStorage.removeItem('theme');
+    } catch (e) {}
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'system');
+  document.querySelectorAll('.theme-toggle [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.dataset.mode); });
+  });
+</script>
 </body>
 </html>
