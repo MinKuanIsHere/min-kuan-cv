@@ -49,6 +49,57 @@ test('works when localStorage throws', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('clicking a sub-item activates it and its parent', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  await page.click('.toc-sub[href="#infoweaver"]');
+  await expect(page.locator('.toc-sub[href="#infoweaver"]')).toHaveClass(/is-active/);
+  await expect(page.locator('.toc-top[href="#projects"]')).toHaveClass(/is-active/);
+  await expect(page.locator('.toc .is-active')).toHaveCount(2);
+});
+
+test('clicking a short section near the bottom keeps it active', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  await page.click('.toc-sub[href="#op-realtime-platform"]');
+  await page.waitForTimeout(1200);
+  await expect(page.locator('.toc-sub[href="#op-realtime-platform"]')).toHaveClass(/is-active/);
+});
+
+test('deep link heading is visible below any top bar', async ({ page, isMobile }) => {
+  await page.goto('/#infoweaver');
+  await page.waitForTimeout(300);
+  const top = await page.locator('#infoweaver h3').evaluate(h => h.getBoundingClientRect().top);
+  const bar = isMobile ? await page.locator('.topbar').evaluate(b => b.getBoundingClientRect().bottom) : 0;
+  expect(top).toBeGreaterThanOrEqual(bar);
+  expect(top).toBeLessThan(400);
+});
+
+test('bottom of page activates last item', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect(page.locator('.toc-sub[href="#op-cnn-attention"]')).toHaveClass(/is-active/);
+  await expect(page.locator('.toc-top[href="#other-projects"]')).toHaveClass(/is-active/);
+});
+
+test('mobile drawer opens, navigates, closes; Esc closes', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/');
+  await expect(page.locator('.toc')).not.toBeInViewport();
+  await expect(page.locator('[data-mode="dark"]')).toBeInViewport();
+  await page.click('.menu-btn');
+  await expect(page.locator('.menu-btn')).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.locator('.toc')).toBeInViewport();
+  await page.click('.toc-sub[href="#k8s"]');
+  await expect(page.locator('body')).not.toHaveClass(/drawer-open/);
+  await expect(page.locator('#k8s h3')).toBeInViewport();
+  await page.click('.menu-btn');
+  await page.keyboard.press('Escape');
+  await expect(page.locator('body')).not.toHaveClass(/drawer-open/);
+  await expect(page.locator('.menu-btn')).toHaveAttribute('aria-expanded', 'false');
+});
+
 test('only three external links, no forbidden text', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('.links a')).toHaveCount(3);
