@@ -200,6 +200,13 @@ for (const [id, strings] of Object.entries(projects)) {
   });
 }
 
+test('phone content uses the screen width (side padding ≤ 20px)', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/');
+  const box = await page.locator('#profile > h2').boundingBox();
+  expect(box.x).toBeLessThanOrEqual(20);
+});
+
 test('no horizontal overflow at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('/');
