@@ -228,48 +228,49 @@
   .bullets li { margin-bottom: 8px; }
   .bullets li::marker { color: var(--acc); }
 
-  figure.diagram { position: relative; margin: 0; border: 1px solid var(--rule); background: var(--bg); }
-  .dg-scroll { overflow-x: auto; }
-  .dg { min-width: 640px; padding: 4px 20px 18px; display: grid; gap: 10px; font-size: 13px; line-height: 1.35; }
-  .dg p { margin: 0; }
-  .dg-host {
-    justify-self: start; padding: 3px 8px; background: var(--fg); color: var(--bg);
-    font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  .carousel { border-top: 3px solid var(--rule); padding-top: 12px; }
+  .car-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .car-bars { display: flex; gap: 4px; flex: 1; max-width: 240px; }
+  .car-bars i { flex: 1; height: 3px; background: var(--line); }
+  .car-bars i.on { background: var(--acc); }
+  .car-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .car-count { min-width: 3.6em; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .car-prev, .car-next, .dlg-prev, .dlg-next {
+    width: 34px; height: 34px; font: inherit; font-size: 16px; line-height: 1;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
   }
-  .dg-row { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; align-items: center; }
-  .dg-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
-  .dg-label small { display: block; font-size: 11px; font-weight: 400; letter-spacing: 0; text-transform: none; }
-  .dg-group { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--acc); }
-  .dg-nodes { display: flex; flex-wrap: wrap; gap: 6px; }
-  .dg-col { flex-direction: column; }
-  .dg-node { display: inline-block; border: 1px solid var(--rule); padding: 6px 10px; background: var(--bg); color: var(--fg); font-weight: 600; }
-  .dg-node small { display: block; margin-top: 2px; color: var(--muted); font-size: 11px; font-weight: 400; }
-  .dg-node.k { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
-  .dg-node.k small { color: var(--on-acc); opacity: 0.85; }
-  .dg-flow { display: flex; align-items: stretch; gap: 8px; }
-  .dg-flow > .dg-node { flex: 1 1 0; }
-  .dg-top { align-items: center; }
-  .dg-arrow { align-self: center; color: var(--muted); font-size: 16px; }
-  .dg-box { border: 1px dashed var(--rule); padding: 10px; display: grid; gap: 8px; align-content: start; }
-  .dg-wide { flex: 1; }
-  .dg-split { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .dg-note { font-size: 12px; color: var(--muted); }
-  figure.diagram figcaption, .dialog-body figcaption {
-    padding: 8px 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px;
+  .car-prev:disabled, .car-next:disabled, .dlg-prev:disabled, .dlg-next:disabled { opacity: 0.3; cursor: default; }
+  .car-prev:not(:disabled):hover, .car-next:not(:disabled):hover,
+  .dlg-prev:not(:disabled):hover, .dlg-next:not(:disabled):hover { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none;
   }
-  .fig-bar { display: flex; justify-content: flex-end; padding: 8px 8px 0; }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .slide-title { margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+  .paper { background: var(--paper); border: 1px solid var(--line); cursor: zoom-in; }
+  .paper img { display: block; width: 100%; height: auto; }
+  .slide-foot { margin-top: 8px; color: var(--muted); font-size: 13px; }
   .diagram-expand {
-    font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
-    padding: 3px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+    height: 34px; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0 10px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
   }
   .diagram-expand:hover, .diagram-expand:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
 
   .dg-dialog {
     width: min(1100px, 96vw); max-height: 92vh; padding: 0; border: 2px solid var(--rule);
     background: var(--bg); color: var(--fg);
   }
   .dg-dialog::backdrop { background: var(--scrim); }
-  .dialog-bar { display: flex; justify-content: flex-end; padding: 8px; border-bottom: 1px solid var(--line); }
+  .dialog-bar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+  .dialog-bar .dialog-close { margin-left: auto; height: 34px; }
+  .dlg-count { min-width: 3.6em; text-align: center; font-family: var(--font-mono); font-size: 13px; }
+  .dialog-body { padding: 16px; }
+  .dialog-body .slide-title { font-size: 18px; }
+  .dialog-body .paper { cursor: default; }
   .dialog-close {
     font: inherit; font-size: 12px; font-weight: 700; padding: 3px 10px;
     border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
@@ -281,7 +282,9 @@
       display: none; flex-direction: column;
     }
     .dg-dialog[open] { display: flex; }
-    .dialog-body { flex: 1; }
+    .dialog-body { flex: 1; padding: 12px; }
+    .dialog-body .paper { width: max-content; }
+    .dialog-body .paper img { width: 900px; max-width: none; }
   }
 
   @media (max-width: 600px) {
@@ -418,21 +421,43 @@
             <div class="stat"><b>500+</b><small>fan models searchable</small></div>
             <div class="stat hl"><b>~30</b><small>engineers using it</small></div>
           </div>
-          <figure class="diagram">
-            <div class="fig-bar"><button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button></div>
-            <div class="dg-scroll">
-              <div class="dg">
-                <div class="dg-host">NVIDIA DGX Spark · 128 GB unified memory · Docker Compose</div>
-                <div class="dg-row"><p class="dg-label">Users</p><div class="dg-nodes"><span class="dg-node">Enterprise engineering users</span></div></div>
-                <div class="dg-row"><p class="dg-label">Application</p><div class="dg-nodes"><span class="dg-node">Next.js frontend</span><span class="dg-node">Django API<small>Auth / ACL · SSE</small></span></div></div>
-                <div class="dg-row"><p class="dg-label">Async tasks</p><div class="dg-nodes"><span class="dg-node">Redis<small>task broker</small></span><span class="dg-node">Celery worker</span></div></div>
-                <div class="dg-row"><p class="dg-label">AI service</p><div class="dg-nodes"><span class="dg-node">Domain SKILL<small>LLM-selected</small></span><span class="dg-node k">AI Agent API<small>Django Ninja · LangGraph / LangChain · Parse → Router → Tools</small></span><span class="dg-node">vLLM<small>gpt-oss-20b</small></span></div></div>
-                <div class="dg-row"><p class="dg-label">Tools<small>MCP / REST · tool ACL</small></p><div class="dg-nodes"><span class="dg-node">Pandas search</span><span class="dg-node">PQ / simulation</span><span class="dg-node">Optimize &amp; rank</span><span class="dg-node">Excel / PDF report</span></div></div>
-                <div class="dg-row"><p class="dg-label">Data</p><div class="dg-nodes"><span class="dg-node">PostgreSQL<small>users / ACL / tasks</small></span><span class="dg-node">MinIO<small>Excel / CSV / experiments / reports</small></span></div></div>
+          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="AI Fan-Selection Agent slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 5</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
-            <figcaption>Sanitized logical architecture.</figcaption>
-          </figure>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 5">
+                <p class="slide-title">From Manual Fan Selection to AI-Assisted Engineering</p>
+                <div class="paper"><img src="images/slides/avc-discovery.svg" alt="From Manual Fan Selection to AI-Assisted Engineering" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Reported end-to-end workflow improvement · User feedback one month after production launch</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 5">
+                <p class="slide-title">An Integrated AI Solution on a Single DGX Spark</p>
+                <div class="paper"><img src="images/slides/avc-architecture.svg" alt="An Integrated AI Solution on a Single DGX Spark" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Sanitized logical architecture · SSE transport simplified</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 5">
+                <p class="slide-title">Domain Knowledge Without Fine-Tuning</p>
+                <div class="paper"><img src="images/slides/avc-domain-knowledge.svg" alt="Domain Knowledge Without Fine-Tuning" width="1200" height="510" loading="lazy"></div>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 5">
+                <p class="slide-title">Controlling Concurrency at Two Levels</p>
+                <div class="paper"><img src="images/slides/avc-inference.svg" alt="Controlling Concurrency at Two Levels" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Measured on NVIDIA DGX Spark · vLLM · gpt-oss-20b · Balance range is workload-dependent</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 5">
+                <p class="slide-title">Authorization Is Enforced by Code, Not Prompts</p>
+                <div class="paper"><img src="images/slides/avc-security.svg" alt="Authorization Is Enforced by Code, Not Prompts" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Authorization is enforced by code, not by prompts</figcaption>
+              </figure>
+            </div>
+          </div>
           <ul class="bullets">
             <li>Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).</li>
             <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
@@ -449,36 +474,20 @@
             <div class="stat hl"><b>&lt;2%</b><small>hallucination rate</small></div>
             <div class="stat"><b>85%</b><small>summary precision</small></div>
           </div>
-          <figure class="diagram">
-            <div class="fig-bar"><button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button></div>
-            <div class="dg-scroll">
-              <div class="dg">
-                <p class="dg-group">My responsibility · knowledge base · retrieval · LoRA</p>
-                <div class="dg-flow">
-                  <span class="dg-node">Sources<small>NHI rules · drug info · health education · manuals · SOPs · books · posters · websites</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Data processing<small>digitize paper &amp; posters · clean · chunk</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Hybrid index<small>FAISS dense + BM25 keyword</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node k">Hybrid retrieval<small>RRF fusion · meaning + exact terms</small></span>
-                </div>
-                <div class="dg-flow">
-                  <span class="dg-node">LoRA fine-tuning<small>500 physician-labeled replies · physician tone</small></span>
-                </div>
-                <p class="dg-group">Team system · clinical workflow</p>
-                <div class="dg-flow">
-                  <span class="dg-node">Patient · chatbot (LINE)<small>clinical questions</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Medical agent<small>RAG-assisted · pre-consultation summary · patient education</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Physician review<small>domain expert feedback</small></span>
-                </div>
-                <p class="dg-note">Physician feedback → (a) fix knowledge base &amp; reindex · (b) add labeled replies to LoRA</p>
+          <div class="carousel" data-count="1" role="region" aria-label="Medical RAG slide">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
-            <figcaption>Team-level evaluation; metric definitions not independently verified.</figcaption>
-          </figure>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Improving Medical RAG Through Physician Feedback</p>
+                <div class="paper"><img src="images/slides/medical-rag.svg" alt="Improving Medical RAG Through Physician Feedback" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Team-level evaluation · Metric definitions not independently verified</figcaption>
+              </figure>
+            </div>
+          </div>
           <ul class="bullets">
             <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
             <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
@@ -494,32 +503,34 @@
             <div class="stat"><b>−81.7%</b><small>token consumption</small></div>
             <div class="stat"><b>−69.3%</b><small>latency</small></div>
           </div>
-          <figure class="diagram">
-            <div class="fig-bar"><button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button></div>
-            <div class="dg-scroll">
-              <div class="dg">
-                <p class="dg-group">Offline · artifact-centric ingestion</p>
-                <div class="dg-flow">
-                  <span class="dg-node">Parse<small>PDF · DOCX · PPTX → Docling + OCR<br>XLSX · CSV → Pandas<br>PNG · JPG → VLM caption + OCR<br>MP3 · MP4 → Whisper</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Artifact bundle per file<small>artifact.md · abstract.md · meta.json · citation_map.json · links.json</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">Index + link graph<small>section chunks → pgvector · links: semantic · sibling · content · temporal</small></span>
-                </div>
-                <p class="dg-group">Online · Hermes agent evidence search</p>
-                <div class="dg-flow">
-                  <span class="dg-node k">1 Retrieve<small>chunk + abstract vectors</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">2 Expand<small>along links.json</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">3 Score &amp; rank<small>chunk text · file path · source</small></span>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <span class="dg-node">4 Check &amp; cite<small>citation_map.json</small></span>
-                </div>
+          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 3</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
-            <figcaption>21 formats · 1,900+ files · 40 GB+ · 521 questions vs. Agentic RAG.</figcaption>
-          </figure>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 3">
+                <p class="slide-title">Answering Questions That Span Multiple Files</p>
+                <div class="paper"><img src="images/slides/infoweaver-intro.svg" alt="Answering Questions That Span Multiple Files" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">21 formats · 1,900+ files · 40 GB+ · Public benchmark · 521 questions · vs. Agentic RAG</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 3">
+                <p class="slide-title">Connecting Evidence Across Data Formats</p>
+                <div class="paper"><img src="images/slides/infoweaver-evidence.svg" alt="Connecting Evidence Across Data Formats" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Illustrative example · My contribution: artifact design, link graph, bounded evidence search, evaluation</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 3">
+                <p class="slide-title">Higher Accuracy with Fewer Tokens</p>
+                <div class="paper"><img src="images/slides/infoweaver-results.svg" alt="Higher Accuracy with Fewer Tokens" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">521 questions · Thesis evaluation settings · Up and left is better</figcaption>
+              </figure>
+            </div>
+          </div>
           <ul class="bullets">
             <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
             <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
@@ -535,30 +546,34 @@
             <div class="stat"><b>32 → 1</b><small>errors during node drain with PDB</small></div>
             <div class="stat"><b>0</b><small>restarts with startupProbe</small></div>
           </div>
-          <figure class="diagram">
-            <div class="fig-bar"><button type="button" class="diagram-expand" aria-label="Enlarge diagram">Enlarge</button></div>
-            <div class="dg-scroll">
-              <div class="dg">
-                <div class="dg-flow dg-top">
-                  <div class="dg-box">
-                    <p class="dg-group">Docker Compose · single host</p>
-                    <div class="dg-nodes dg-col"><span class="dg-node">api</span><span class="dg-node">redis</span><span class="dg-node">worker</span><span class="dg-node">vLLM</span><span class="dg-node">postgres</span></div>
-                  </div>
-                  <span class="dg-arrow" aria-hidden="true">→</span>
-                  <div class="dg-box dg-wide">
-                    <p class="dg-group">Kubernetes cluster · 3 nodes</p>
-                    <div class="dg-nodes"><span class="dg-node k">Control plane<small>Ingress · TLS · API server · scheduler · etcd</small></span></div>
-                    <div class="dg-split">
-                      <div class="dg-box"><p class="dg-group">Node 1</p><div class="dg-nodes"><span class="dg-node">api</span><span class="dg-node">worker</span><span class="dg-node">Prometheus</span><span class="dg-node">KEDA</span><span class="dg-node">vLLM (mock)</span><span class="dg-node">GPU ×4 (simulated)</span></div></div>
-                      <div class="dg-box"><p class="dg-group">Node 2</p><div class="dg-nodes"><span class="dg-node">api</span><span class="dg-node">worker</span><span class="dg-node">postgres + PVC</span><span class="dg-node">redis</span><span class="dg-node">vLLM (mock)</span><span class="dg-node">Grafana</span></div></div>
-                    </div>
-                    <p class="dg-note">On-prem delivery: air-gapped bundle · internal registry · NetworkPolicy · RBAC</p>
-                  </div>
-                </div>
+          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="Compose to Kubernetes slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 3</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
-            <figcaption>Self-directed practice on a local 3-node kind cluster; vLLM pods are mocks and GPUs are simulated resources.</figcaption>
-          </figure>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 3">
+                <p class="slide-title">From Docker Compose to Kubernetes</p>
+                <div class="paper"><img src="images/slides/k8s-compose-to-k8s.svg" alt="From Docker Compose to Kubernetes" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Self-directed practice on a local 3-node kind cluster · vLLM pods are mocks · GPUs are simulated resources</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 3">
+                <p class="slide-title">Design Decisions Backed by Measurements</p>
+                <div class="paper"><img src="images/slides/k8s-measurements.svg" alt="Design Decisions Backed by Measurements" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Measured on a 3-node kind cluster · vLLM mock with configurable load time, concurrency and token latency</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 3">
+                <p class="slide-title">Troubleshooting: Replicas Not Spread Across Nodes</p>
+                <div class="paper"><img src="images/slides/k8s-troubleshooting.svg" alt="Troubleshooting: Replicas Not Spread Across Nodes" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Prove each layer before guessing: placement → scheduler decision → rollout behaviour</figcaption>
+              </figure>
+            </div>
+          </div>
           <ul class="bullets">
             <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
             <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
@@ -647,8 +662,13 @@
     </div>
   </main>
 </div>
-<dialog class="dg-dialog" aria-label="Diagram">
-  <div class="dialog-bar"><button type="button" class="dialog-close">Close</button></div>
+<dialog class="dg-dialog" aria-label="Slide">
+  <div class="dialog-bar">
+    <button type="button" class="dlg-prev" aria-label="Previous slide">&larr;</button>
+    <span class="dlg-count" aria-live="polite"></span>
+    <button type="button" class="dlg-next" aria-label="Next slide">&rarr;</button>
+    <button type="button" class="dialog-close">Close</button>
+  </div>
   <div class="dialog-body"></div>
 </dialog>
 <script>
@@ -779,18 +799,95 @@
   (function () {
     var dialog = document.querySelector('.dg-dialog');
     var body = dialog.querySelector('.dialog-body');
-    document.querySelectorAll('.diagram-expand').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var fig = btn.closest('figure');
-        body.replaceChildren(
-          fig.querySelector('.dg').cloneNode(true),
-          fig.querySelector('figcaption').cloneNode(true)
-        );
-        dialog.showModal();
+    var dlgPrev = dialog.querySelector('.dlg-prev');
+    var dlgNext = dialog.querySelector('.dlg-next');
+    var dlgCount = dialog.querySelector('.dlg-count');
+    var open = null;
+
+    function setupCarousel(root) {
+      var track = root.querySelector('.track');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var count = root.querySelector('.car-count');
+      var bars = root.querySelectorAll('.car-bars i');
+      var prev = root.querySelector('.car-prev');
+      var next = root.querySelector('.car-next');
+      var pos = 0;
+      // While a button/key-driven scroll is animating, intermediate scroll positions must not
+      // overwrite the target index, or quick repeated presses would lose steps.
+      var settleUntil = 0;
+
+      function render() {
+        if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
+        bars.forEach(function (b, i) { b.classList.toggle('on', i === pos); });
+        if (prev) prev.disabled = pos === 0;
+        if (next) next.disabled = pos === slides.length - 1;
+      }
+      function goTo(i) {
+        pos = Math.max(0, Math.min(slides.length - 1, i));
+        settleUntil = Date.now() + 700;
+        track.scrollTo({ left: pos * track.clientWidth });
+        render();
+      }
+      function syncFromScroll() {
+        pos = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        render();
+      }
+      track.addEventListener('scroll', function () {
+        if (Date.now() < settleUntil) return;
+        requestAnimationFrame(syncFromScroll);
+      }, { passive: true });
+      track.addEventListener('scrollend', function () { settleUntil = 0; syncFromScroll(); });
+      track.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); goTo(pos + 1); }
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); goTo(pos - 1); }
       });
+      if (prev) prev.addEventListener('click', function () { goTo(pos - 1); });
+      if (next) next.addEventListener('click', function () { goTo(pos + 1); });
+      root.querySelector('.diagram-expand').addEventListener('click', function () { openDialog(api, pos); });
+      slides.forEach(function (s, i) {
+        s.querySelector('.paper').addEventListener('click', function () { openDialog(api, i); });
+      });
+      window.addEventListener('resize', function () { track.scrollTo({ left: pos * track.clientWidth, behavior: 'instant' }); });
+
+      var api = { slides: slides, goTo: goTo };
+      render();
+      return api;
+    }
+
+    function showInDialog(i) {
+      open.index = i;
+      var s = open.carousel.slides[i];
+      var parts = [s.querySelector('.slide-title'), s.querySelector('.paper'), s.querySelector('.slide-foot')]
+        .filter(Boolean).map(function (n) { return n.cloneNode(true); });
+      body.replaceChildren.apply(body, parts);
+      var img = body.querySelector('img');
+      if (img) img.removeAttribute('loading');
+      var n = open.carousel.slides.length;
+      var single = n === 1;
+      dlgPrev.hidden = single; dlgNext.hidden = single; dlgCount.hidden = single;
+      dlgPrev.disabled = i === 0;
+      dlgNext.disabled = i === n - 1;
+      dlgCount.textContent = (i + 1) + ' / ' + n;
+    }
+    function openDialog(carousel, i) {
+      open = { carousel: carousel, index: i };
+      showInDialog(i);
+      dialog.showModal();
+    }
+
+    dlgPrev.addEventListener('click', function () { if (open.index > 0) showInDialog(open.index - 1); });
+    dlgNext.addEventListener('click', function () {
+      if (open.index < open.carousel.slides.length - 1) showInDialog(open.index + 1);
     });
+    dialog.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') dlgNext.click();
+      if (ev.key === 'ArrowLeft') dlgPrev.click();
+    });
+    dialog.addEventListener('close', function () { if (open) open.carousel.goTo(open.index); });
     dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (ev) { if (ev.target === dialog) dialog.close(); });
+
+    document.querySelectorAll('.carousel').forEach(setupCarousel);
   })();
 </script>
 </body>

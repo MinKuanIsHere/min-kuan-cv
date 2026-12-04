@@ -194,20 +194,111 @@ for (const [id, strings] of Object.entries(projects)) {
     for (const s of strings) await expect(a).toContainText(s);
     await expect(a.locator('.stat')).toHaveCount(3);
     await expect(a.locator('.stat.hl')).toHaveCount(1);
-    await expect(a.locator('figure.diagram')).toHaveCount(1);
-    await expect(a.locator('figure.diagram figcaption')).toHaveCount(1);
+    await expect(a.locator('.carousel')).toHaveCount(1);
+    await expect(a.locator('figure.diagram')).toHaveCount(0);
     expect(await a.locator('ul.bullets li').count()).toBeGreaterThanOrEqual(1);
   });
 }
 
-test('no horizontal overflow at 360px; diagram text readable', async ({ page }) => {
+test('no horizontal overflow at 360px', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 });
   await page.goto('/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
-  const min = await page.locator('figure.diagram .dg *').evaluateAll(els => Math.min(...els
-    .filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()))
-    .map(e => parseFloat(getComputedStyle(e).fontSize))));
-  expect(min).toBeGreaterThanOrEqual(11);
+});
+
+const slideIds = {
+  avc: ['avc-discovery', 'avc-architecture', 'avc-domain-knowledge', 'avc-inference', 'avc-security'],
+  infoweaver: ['infoweaver-intro', 'infoweaver-evidence', 'infoweaver-results'],
+  k8s: ['k8s-compose-to-k8s', 'k8s-measurements', 'k8s-troubleshooting'],
+  'medical-rag': ['medical-rag'],
+};
+
+test('slides per project, in deck order, all images load', async ({ page }) => {
+  await page.goto('/');
+  for (const [id, slides] of Object.entries(slideIds)) {
+    const srcs = await page.locator(`#${id} .slide img`).evaluateAll(imgs => imgs.map(i => i.getAttribute('src')));
+    expect(srcs).toEqual(slides.map(s => `images/slides/${s}.svg`));
+  }
+  await expect(page.locator('#avc .slide-title').nth(1)).toHaveText('An Integrated AI Solution on a Single DGX Spark');
+  await expect(page.locator('#k8s .slide-foot').first()).toContainText('vLLM pods are mocks');
+  for (const img of await page.locator('.slide img').all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate(i => i.complete && i.naturalWidth)).toBeGreaterThan(0);
+  }
+});
+
+test('carousel next/prev buttons and arrow keys', async ({ page }) => {
+  await page.goto('/');
+  const car = page.locator('#avc .carousel');
+  await car.scrollIntoViewIfNeeded();
+  await expect(car.locator('.car-count')).toHaveText('1 / 5');
+  await expect(car.locator('.car-prev')).toBeDisabled();
+  await car.locator('.car-next').click();
+  await expect(car.locator('.car-count')).toHaveText('2 / 5');
+  await car.locator('.track').focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(car.locator('.car-count')).toHaveText('3 / 5');
+  await page.keyboard.press('ArrowLeft');
+  await expect(car.locator('.car-count')).toHaveText('2 / 5');
+  for (let i = 0; i < 5; i++) await page.keyboard.press('ArrowRight');
+  await expect(car.locator('.car-count')).toHaveText('5 / 5');
+  await expect(car.locator('.car-next')).toBeDisabled();
+});
+
+test('swiping the track updates counter and bars', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('#infoweaver .track');
+  await track.scrollIntoViewIfNeeded();
+  await track.evaluate(t => t.scrollTo({ left: t.clientWidth, behavior: 'instant' }));
+  await expect(page.locator('#infoweaver .car-count')).toHaveText('2 / 3');
+  await expect(page.locator('#infoweaver .car-bars i').nth(1)).toHaveClass(/on/);
+  await expect(page.locator('#infoweaver .car-bars i').nth(0)).not.toHaveClass(/on/);
+});
+
+test('single-slide project has no carousel navigation', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#medical-rag .car-prev')).toBeHidden();
+  await expect(page.locator('#medical-rag .car-next')).toBeHidden();
+  await expect(page.locator('#medical-rag .car-count')).toBeHidden();
+  await expect(page.locator('#medical-rag .slide img')).toBeVisible();
+});
+
+test('enlarge opens the current slide full screen with its own navigation', async ({ page, isMobile }) => {
+  await page.goto('/');
+  const car = page.locator('#avc .carousel');
+  await car.scrollIntoViewIfNeeded();
+  await car.locator('.car-next').click();
+  await expect(car.locator('.car-count')).toHaveText('2 / 5');
+  await car.locator('.diagram-expand').click();
+  const dlg = page.locator('dialog[open]');
+  await expect(dlg.locator('img')).toHaveAttribute('src', 'images/slides/avc-architecture.svg');
+  await expect(dlg).toContainText('Sanitized logical architecture');
+  await dlg.locator('.dlg-next').click();
+  await expect(dlg.locator('img')).toHaveAttribute('src', 'images/slides/avc-domain-knowledge.svg');
+  await dlg.locator('.dlg-prev').click();
+  await expect(dlg.locator('img')).toHaveAttribute('src', 'images/slides/avc-architecture.svg');
+  if (isMobile) {
+    const box = await dlg.boundingBox();
+    expect(box.width).toBeGreaterThanOrEqual(388);
+    expect(box.height).toBeGreaterThanOrEqual(800);
+  }
+  await page.keyboard.press('Escape');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('clicking a slide also opens it full screen', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#medical-rag .slide img').click();
+  await expect(page.locator('dialog[open] img')).toHaveAttribute('src', 'images/slides/medical-rag.svg');
+  await expect(page.locator('dialog[open] .dlg-next')).toBeHidden();
+  await page.locator('dialog[open] .dialog-close').click();
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+});
+
+test('slides sit on a white card in dark mode', async ({ page }) => {
+  await page.goto('/');
+  await page.click('[data-mode="dark"]');
+  expect(await page.locator('#avc .paper').first().evaluate(p => getComputedStyle(p).backgroundColor)).toBe('rgb(255, 255, 255)');
 });
 
 test('mobile top bar: name, Chinese name and toggle do not overlap', async ({ page, isMobile }) => {
@@ -258,15 +349,6 @@ test('Esc on drawer returns focus to menu button; content inert while open', asy
   await expect(page.locator('main')).not.toHaveAttribute('inert', /.*/);
 });
 
-test('enlarged diagram fills the phone screen', async ({ page, isMobile }) => {
-  test.skip(!isMobile);
-  await page.goto('/');
-  await page.click('#avc .diagram-expand');
-  const box = await page.locator('dialog[open]').boundingBox();
-  expect(box.width).toBeGreaterThanOrEqual(388);
-  expect(box.height).toBeGreaterThanOrEqual(800);
-});
-
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
   test('mobile still shows contact links and contents', async ({ page, isMobile }) => {
@@ -278,35 +360,6 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('enlarge button does not cover diagram content', async ({ page }) => {
-  await page.goto('/');
-  const btn = await page.locator('#avc .diagram-expand').boundingBox();
-  const host = await page.locator('#avc .dg-host').boundingBox();
-  const overlap = btn.x < host.x + host.width && host.x < btn.x + btn.width
-    && btn.y < host.y + host.height && host.y < btn.y + btn.height;
-  expect(overlap).toBe(false);
-});
-
-test('diagram expands and closes', async ({ page }) => {
-  await page.goto('/');
-  await page.click('#avc .diagram-expand');
-  await expect(page.locator('dialog[open] .dg')).toBeVisible();
-  await page.keyboard.press('Escape');
-  await expect(page.locator('dialog[open]')).toHaveCount(0);
-  await page.click('#k8s .diagram-expand');
-  await expect(page.locator('dialog[open]')).toContainText('kind');
-  await page.click('dialog[open] .dialog-close');
-  await expect(page.locator('dialog[open]')).toHaveCount(0);
-});
-
-test('diagrams follow theme', async ({ page }) => {
-  await page.goto('/');
-  await page.click('[data-mode="light"]');
-  const light = await page.locator('#avc figure.diagram').screenshot();
-  await page.click('[data-mode="dark"]');
-  const dark = await page.locator('#avc figure.diagram').screenshot();
-  expect(Buffer.compare(light, dark)).not.toBe(0);
-});
 
 test('theme pill: Auto/Light/Dark with icons, rounded, active filled', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
