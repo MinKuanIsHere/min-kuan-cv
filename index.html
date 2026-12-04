@@ -1,440 +1,907 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Min-Kuan Chen | CV / Resume</title>
-  <meta name="description" content="Min-Kuan Chen — AI agents, LLM optimization, enterprise IT integration. CV / Resume." />
-  <meta property="og:title" content="Min-Kuan Chen | CV / Resume" />
-  <meta property="og:description" content="AI agent, LLM optimization, enterprise IT integration." />
-  <meta property="og:type" content="website" />
-  <style>
-    :root {
-      --bg: radial-gradient(circle at 20% 20%, #e9f1ff, #f7f9ff 35%, #eef2fa 80%);
-      --text: #0b1628;
-      --muted: #4b5567;
-      --card: rgba(255, 255, 255, 0.82);
-      --line: #e4e8f0;
-      --shadow: 0 18px 60px rgba(15, 23, 42, 0.18);
-      --accent: #0a84ff;
-      --accent-soft: #e8f1ff;
-      --good: #0ea05e;
-      --radius: 18px;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Min-Kuan Chen 陳旻寬</title>
+<meta name="description" content="Min-Kuan Chen — AI agents, RAG, LLM inference and on-premises AI systems. Projects, publications and experience.">
+<meta property="og:title" content="Min-Kuan Chen 陳旻寬">
+<meta property="og:description" content="AI agents, RAG, LLM inference and on-premises AI systems.">
+<meta property="og:type" content="website">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    document.documentElement.classList.add('js');
+    var saved = null;
+    try { saved = localStorage.getItem('theme'); } catch (e) {}
+    if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+  })();
+</script>
+<style>
+  :root, [data-theme="light"] {
+    --bg: #ffffff; --side: #f4f4f2; --fg: #111111; --muted: #666666;
+    --rule: #111111; --line: #dddddd; --acc: #002FA7; --on-acc: #ffffff; --scrim: rgba(0, 0, 0, 0.55);
+    --hero: #002FA7; --on-hero: #ffffff; --paper: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+      --bg: #111214; --side: #0a0a0b; --fg: #EDEBE6; --muted: #8d8c88;
+      --rule: #EDEBE6; --line: #2a2a2a; --acc: #5B8CFF; --on-acc: #0a0a0b;
     }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: radial-gradient(circle at 20% 20%, #0f172a, #0b1220 50%, #0a0f1a 85%);
-        --text: #e5e7eb;
-        --muted: #9ca3af;
-        --card: rgba(18, 24, 38, 0.85);
-        --line: #1f2737;
-        --shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
-        --accent: #64d2ff;
-        --accent-soft: rgba(100, 210, 255, 0.12);
-        --good: #34d399;
-      }
-    }
-    * { box-sizing: border-box; }
-    html, body { height: 100%; }
-    body {
-      margin: 0;
-      font-family: "SF Pro Display","SF Pro Text","Inter",system-ui,-apple-system,"Noto Sans TC","Microsoft JhengHei",sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 26px 18px 90px; }
+  }
+  [data-theme="dark"] {
+    --bg: #111214; --side: #0a0a0b; --fg: #EDEBE6; --muted: #8d8c88;
+    --rule: #EDEBE6; --line: #2a2a2a; --acc: #5B8CFF; --on-acc: #0a0a0b;
+  }
 
-    .hero {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 18px;
-      align-items: center;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .avatar {
-      width: 88px; height: 88px;
-      border-radius: 22px;
-      object-fit: cover;
-      border: 1px solid var(--line);
-      box-shadow: 0 10px 30px rgba(0,0,0,0.12);
-    }
-    .title h1 {
-      margin: 0;
-      font-size: clamp(26px, 3vw, 36px);
-      letter-spacing: 0.2px;
-    }
-    .title p {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: 15px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: var(--accent-soft);
-      color: var(--text);
-      font-weight: 600;
-      font-size: 14px;
-      transition: all .18s ease;
-    }
-    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(10,132,255,0.18); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+  :root {
+    --font-sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", monospace;
+  }
 
-    nav {
-      margin: 18px 0 24px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  .stat b, .entry-date, .links a, .car-count { font-family: var(--font-mono); }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--acc); }
+
+  .layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); min-height: 100vh; }
+
+  .sidebar {
+    position: sticky; top: 0; height: 100vh; overflow-y: auto;
+    background: var(--side); border-right: 2px solid var(--rule);
+    padding: 32px 24px; display: flex; flex-direction: column; gap: 18px;
+  }
+  .brand .name { margin: 0; font-size: 26px; font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; text-transform: uppercase; }
+  .brand .zh { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+  .theme-toggle {
+    display: inline-flex; gap: 2px; padding: 3px; width: max-content;
+    border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+  }
+  .theme-toggle button {
+    display: inline-flex; align-items: center; gap: 5px;
+    font: inherit; font-size: 12px; font-weight: 600;
+    padding: 5px 10px; border: 0; border-radius: 999px;
+    background: transparent; color: var(--muted); cursor: pointer;
+  }
+  .theme-toggle button:hover { color: var(--fg); }
+  .theme-toggle button[aria-pressed="true"] { background: var(--acc); color: var(--on-acc); }
+  .theme-toggle button:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+  .theme-toggle svg {
+    width: 15px; height: 15px; flex: none;
+    fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+  }
+
+  .hero { background: var(--hero); color: var(--on-hero); padding: 40px 40px 36px; margin-bottom: 8px; }
+  .hero-name {
+    margin: 0; font-size: 56px; font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;
+  }
+  .hero-zh { display: block; margin-top: 10px; font-size: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
+  .hero .about { margin-top: 24px; color: var(--on-hero); }
+  .links { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 6px; font-size: 15px; }
+  .links li { overflow-wrap: anywhere; }
+  .links .lbl { display: inline-block; min-width: 5.5em; font-weight: 700; }
+  .links a {
+    color: var(--on-hero); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+  .links a:hover { text-decoration-thickness: 2px; }
+  .links a:focus-visible { outline: 2px solid var(--on-hero); outline-offset: 2px; }
+
+  .toc { display: flex; flex-direction: column; }
+  .toc a { text-decoration: none; color: var(--fg); }
+  .toc-top {
+    display: block; margin-top: 14px; padding: 2px 0;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .toc-top:first-child { margin-top: 0; }
+  .toc-sub { display: block; padding: 3px 0 3px 12px; font-size: 14px; border-left: 3px solid transparent; }
+  .toc a:hover { color: var(--acc); }
+  .toc-top.is-active { color: var(--acc); }
+  .toc-sub.is-active { color: var(--acc); font-weight: 700; border-left-color: var(--acc); }
+
+  .topbar { display: flex; flex-direction: column; gap: 18px; }
+  .drawer { display: flex; flex-direction: column; gap: 28px; flex: 1; }
+  .drawer .theme-toggle { margin-top: auto; }
+  .menu-btn { display: none; }
+
+  html.smooth { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } }
+  .sec, .project, .op, .sub { scroll-margin-top: 24px; }
+
+  @media (max-width: 900px) {
+    .layout { display: block; }
+    .sidebar {
+      position: static; height: auto; overflow: visible;
+      padding: 0; border-right: 0; border-bottom: 2px solid var(--rule); gap: 0;
     }
-    nav a {
-      padding: 8px 12px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      color: var(--muted);
-      font-weight: 600;
+    .js .sidebar { position: sticky; top: 0; z-index: 20; }
+    .topbar {
+      flex-direction: row; align-items: center; gap: 10px;
+      height: 56px; padding: 0 14px; background: var(--side);
     }
-    nav a:hover { background: var(--accent-soft); border-color: var(--line); color: var(--text); }
-
-    main { display: flex; flex-direction: column; gap: 14px; }
-    section.card {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px 18px 12px;
-      box-shadow: var(--shadow);
+    .brand { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+    .brand .name { font-size: clamp(12px, 3.8vw, 15px); white-space: nowrap; }
+    .brand .zh { margin: 0; font-size: 12px; line-height: 1.2; white-space: nowrap; }
+    .br-desk { display: none; }
+    .js .menu-btn { display: inline-flex; }
+    .menu-btn {
+      flex-direction: column; justify-content: center; gap: 4px;
+      width: 36px; height: 36px; padding: 0 8px; border: 1px solid var(--rule);
+      background: transparent; cursor: pointer;
     }
-    section h2 { margin: 0 0 10px; font-size: 20px; letter-spacing: 0.2px; }
-
-    .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
-    @media (min-width: 920px) { .grid { grid-template-columns: 1.05fr 0.95fr; } }
-
-    .entry {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 10px 14px;
-      padding: 12px 0;
-      border-top: 1px dashed var(--line);
+    .menu-btn span { display: block; height: 2px; background: var(--fg); }
+    .drawer { padding: 20px 14px 24px; background: var(--side); }
+    /* top = .topbar height (56px) + .sidebar bottom border (2px) */
+    .js .drawer {
+      position: fixed; top: 58px; left: 0; right: 0; bottom: 0; overflow-y: auto;
+      padding: 24px 20px 40px;
+      transform: translateX(-100%); visibility: hidden;
+      transition: transform 0.2s ease, visibility 0s linear 0.2s;
     }
-    .entry:first-of-type { border-top: none; padding-top: 4px; }
-    .when { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 14px; }
-    .role { font-weight: 700; }
-    .org { color: var(--muted); font-size: 14px; }
-    .bullets { margin: 6px 0 0; padding-left: 18px; color: var(--muted); line-height: 1.6; }
-    .bullets li { margin: 6px 0; }
+    body.drawer-open { overflow: hidden; }
+    .js body.drawer-open .drawer { transform: none; visibility: visible; transition: transform 0.2s ease; }
+    .layout > .content { padding: 32px 18px 96px; }
+    .sec, .project, .op, .sub { scroll-margin-top: 76px; }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+    .js .drawer, .js body.drawer-open .drawer { transition: none; }
+  }
+  @media (max-width: 380px) {
+    .topbar { gap: 8px; }
+  }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
-    .chip { padding: 6px 10px; border-radius: 999px; background: var(--accent-soft); border: 1px solid var(--line); font-size: 13px; color: var(--text); }
-    .publist li { margin: 10px 0; color: var(--muted); line-height: 1.6; }
-    .good { color: var(--good); font-weight: 700; }
+  .content { padding: 56px 56px 120px; }
+  .content-inner { max-width: 880px; }
+  .sec { padding-top: 8px; margin-bottom: 72px; }
+  .sec > h2 {
+    margin: 0 0 28px; padding-top: 10px; border-top: 3px solid var(--rule);
+    font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  h3 { margin: 0; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; }
+  p { margin: 0; }
+  .cat {
+    margin-bottom: 6px; color: var(--acc);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .cat [lang="zh-Hant"] { letter-spacing: 0.04em; }
 
-    footer { margin-top: 16px; color: var(--muted); text-align: center; font-size: 14px; }
+  .about { font-size: 19px; line-height: 1.55; max-width: 720px; }
+  .sub {
+    margin: 44px 0 4px; color: var(--muted);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+  }
 
-    @media (max-width: 680px) {
-      .hero { grid-template-columns: 1fr; text-align: center; }
-      .actions { justify-content: center; }
-      .entry { grid-template-columns: 1fr; }
-      .when { order: 1; }
+  .entry {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px;
+    padding: 16px 0; border-bottom: 1px solid var(--line);
+  }
+  .entry-title { font-weight: 700; font-size: 17px; }
+  .entry-meta { color: var(--muted); font-size: 15px; }
+  .entry-date { font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .skills { display: grid; gap: 0; }
+  .skills .group {
+    display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid var(--line);
+  }
+  .group-name { font-size: 13px; font-weight: 700; padding-top: 3px; }
+  .tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .tags li { font-size: 13px; padding: 2px 8px; border: 1px solid var(--rule); }
+
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .pubs .me { color: var(--acc); }
+  .pubs a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+  .op { padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .op h3 { font-size: 20px; margin-bottom: 6px; }
+  .op .desc { color: var(--fg); font-size: 15.5px; max-width: 720px; }
+
+  .project { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
+  .project:last-child { border-bottom: 0; margin-bottom: 0; }
+  .role { margin-top: 8px; color: var(--muted); font-size: 15px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 24px 0; }
+  .stat { border-top: 4px solid var(--rule); padding-top: 8px; }
+  .stat b { display: block; font-size: 30px; line-height: 1.1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  .stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.35; }
+  .stat.hl { border-top-color: var(--acc); }
+  .stat.hl b { color: var(--acc); }
+  .bullets { margin: 20px 0 32px; padding-left: 18px; font-size: 15.5px; }
+  .bullets li { margin-bottom: 8px; }
+  .bullets li::marker { color: var(--acc); }
+
+  .carousel { border-top: 3px solid var(--rule); padding-top: 12px; }
+  .car-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .car-bars { display: flex; gap: 4px; flex: 1; max-width: 240px; }
+  .car-bars i { flex: 1; height: 3px; background: var(--line); }
+  .car-bars i.on { background: var(--acc); }
+  .car-nav { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .car-count { min-width: 3.6em; text-align: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .car-prev, .car-next, .dlg-prev, .dlg-next {
+    width: 34px; height: 34px; font: inherit; font-size: 16px; line-height: 1;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .car-prev:disabled, .car-next:disabled, .dlg-prev:disabled, .dlg-next:disabled { opacity: 0.3; cursor: default; }
+  .car-prev:not(:disabled):hover, .car-next:not(:disabled):hover,
+  .dlg-prev:not(:disabled):hover, .dlg-next:not(:disabled):hover { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .track::-webkit-scrollbar { display: none; }
+  .track:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; }
+  .slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; }
+  .slide-title { margin-bottom: 8px; font-size: 16px; font-weight: 700; }
+  .paper { background: var(--paper); border: 1px solid var(--line); cursor: zoom-in; }
+  .paper img { display: block; width: 100%; height: auto; }
+  .slide-foot { margin-top: 8px; color: var(--muted); font-size: 13px; }
+  .diagram-expand {
+    height: 34px; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 0 10px; border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .diagram-expand:hover, .diagram-expand:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  @media (prefers-reduced-motion: no-preference) { .track { scroll-behavior: smooth; } }
+
+  .dg-dialog {
+    width: min(1100px, 96vw); max-height: 92vh; padding: 0; border: 2px solid var(--rule);
+    background: var(--bg); color: var(--fg);
+  }
+  .dg-dialog::backdrop { background: var(--scrim); }
+  .dialog-bar { display: flex; align-items: center; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); }
+  .dialog-bar .dialog-close { margin-left: auto; height: 34px; }
+  .dlg-count { min-width: 3.6em; text-align: center; font-family: var(--font-mono); font-size: 13px; }
+  .dialog-body { padding: 16px; }
+  .dialog-body .slide-title { font-size: 18px; }
+  .dialog-body .paper { cursor: default; }
+  .dialog-close {
+    font: inherit; font-size: 12px; font-weight: 700; padding: 3px 10px;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .dialog-body { overflow: auto; }
+  @media (max-width: 600px) {
+    .dg-dialog {
+      width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0;
+      display: none; flex-direction: column;
     }
+    .dg-dialog[open] { display: flex; }
+    .dialog-body { flex: 1; padding: 12px; }
+    .dialog-body .paper { width: max-content; }
+    .dialog-body .paper img { width: 900px; max-width: none; }
+  }
 
-    @media print {
-      body { background: #fff; }
-      nav, .actions { display: none; }
-      section.card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
-    }
-  </style>
+  @media (max-width: 600px) {
+    .stats { gap: 10px; }
+    .stat b { font-size: 21px; }
+    .stat small { font-size: 12px; }
+    .entry { grid-template-columns: minmax(0, 1fr); }
+    .entry-date { color: var(--muted); grid-row: 1; }
+    .skills .group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .about { font-size: 17px; }
+    .hero { padding: 28px 20px 24px; margin-left: -18px; margin-right: -18px; }
+    .hero-name { font-size: 36px; }
+    .hero-zh { font-size: 17px; }
+    h3 { font-size: 24px; }
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <img class="avatar" src="./images/profile.jpeg" alt="Profile Photo" loading="lazy">
-      <div>
-        <div class="title">
-          <h1>Min-Kuan Chen</h1>
-          <p>AI agents · LLM optimization · Enterprise IT integration</p>
-        </div>
-        <div class="actions">
-          <a class="btn primary" href="mailto:minkuanchen99@gmail.com">minkuanchen99@gmail.com</a>
-          <a class="btn" href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/min-kuan-chen-89a525236/In" target="_blank" rel="noopener">LinkedIn</a> 
-          <a class="btn" href="https://minkuanchen.my.canva.site/">Bio-0</a>
-          <a class="btn" href="https://minkuanishere.github.io/min-kuan-cv/">Bio-1</a>
-        </div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="topbar">
+      <div class="brand">
+        <p class="name">Min-Kuan<br class="br-desk"> Chen</p>
+        <p class="zh" lang="zh-Hant">陳旻寬</p>
       </div>
-    </header>
-
-    <nav aria-label="Page navigation">
-      <a href="#summary">About</a>
-      <a href="#strengths">Key Strengths</a>
-      <a href="#education">Education</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#skills">Skills</a>
-      <a href="#publications">Publications</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open contents">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="drawer" id="drawer">
+    <nav class="toc" aria-label="Contents">
+      <a class="toc-top" href="#profile">Profile</a>
+      <a class="toc-sub" href="#education">Education</a>
+      <a class="toc-sub" href="#skills">Skills</a>
+      <a class="toc-top" href="#projects">Projects</a>
+      <a class="toc-sub" href="#avc">AI Fan-Selection Agent</a>
+      <a class="toc-sub" href="#medical-rag">Medical RAG</a>
+      <a class="toc-sub" href="#infoweaver">InfoWeaver (RAG)</a>
+      <a class="toc-sub" href="#k8s">Compose → K8s</a>
+      <a class="toc-top" href="#publications">Publications</a>
+      <a class="toc-top" href="#experience">Experience</a>
+      <a class="toc-top" href="#other-projects">Other Projects</a>
+      <a class="toc-sub" href="#op-algo-thesis">Algorithmic Trading Thesis</a>
+      <a class="toc-sub" href="#op-happy">HAPPY (Options Trading)</a>
+      <a class="toc-sub" href="#op-tpex">TPEx Trading Supervision</a>
+      <a class="toc-sub" href="#op-rl-options">RL for Options</a>
+      <a class="toc-sub" href="#op-realtime-platform">Real-time Options Platform</a>
+      <a class="toc-sub" href="#op-federated">Federated Learning</a>
+      <a class="toc-sub" href="#op-cnn-attention">CNN + Self-attention</a>
     </nav>
+    <div class="theme-toggle" role="group" aria-label="Colour mode">
+      <button type="button" data-mode="system" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg><span class="tl">Auto</span></button>
+      <button type="button" data-mode="light" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span class="tl">Light</span></button>
+      <button type="button" data-mode="dark" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span class="tl">Dark</span></button>
+    </div>
+    </div>
+  </aside>
 
-    <main>
-      <section id="summary" class="card">
-        <h2>About</h2>
-        <p>Information engineering and IT practitioner focused on AI agents, LLM optimization, and enterprise automation. Dual master’s in CS and Financial Engineering; ships production-ready assistants (RAG, VLM diff, report automation) with measurable gains.</p>
-        <p><strong>Target roles:</strong> AI/LLM Engineer · IT Automation · AI Agent Engineer</p>
-        <div class="chips">
-          <span class="chip">📌 Bio-0: <a href="https://minkuanchen.my.canva.site/">minkuanchen.my.canva.site/</a></span>
-          <span class="chip">📌 Bio-1: <a href="https://minkuanishere.github.io/min-kuan-cv/">minkuanishere.github.io/min-kuan-cv/</a></span>
-          <span class="chip">📧 Email: <a href="mailto:minkuanchen99@gmail.com">minkuanchen99@gmail.com</a></span>
-          <span class="chip">🔗 GitHub: <a href="https://github.com/MinKuanIsHere">github.com/MinKuanIsHere</a></span>
-          <span class="chip">🔗 LinkedIn: <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/In">linkedin.com/in/min-kuan-chen-89a525236/In</a></span>
+  <main class="content">
+    <div class="content-inner">
+      <section id="profile" class="sec">
+        <h2>Profile</h2>
+        <div class="hero">
+          <h1 class="hero-name">Min-Kuan Chen <span class="hero-zh" lang="zh-Hant">陳旻寬</span></h1>
+          <p class="about">M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.</p>
+          <ul class="links">
+            <li><span class="lbl">Email:</span> <a href="mailto:minkuanchen99@gmail.com">minkuanchen99@gmail.com</a></li>
+            <li><span class="lbl">GitHub:</span> <a href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">https://github.com/MinKuanIsHere</a></li>
+            <li><span class="lbl">LinkedIn:</span> <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">https://www.linkedin.com/in/min-kuan-chen-89a525236/</a></li>
+          </ul>
+        </div>
+
+        <h4 class="sub" id="education">Education</h4>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Yang Ming Chiao Tung University <span lang="zh-Hant">(國立陽明交通大學)</span></p>
+            <p class="entry-meta">M.S., Computer Science, Institute of Network Engineering</p>
+            <p class="entry-meta">Advisor: Prof. Tien-Fu Chen <span lang="zh-Hant">(陳添福)</span></p>
+          </div>
+          <p class="entry-date">Feb 2025 – Aug 2026</p>
+        </div>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Chengchi University <span lang="zh-Hant">(國立政治大學)</span></p>
+            <p class="entry-meta">M.S., Commerce, Financial Engineering · GPA 4.21/4.3</p>
+            <p class="entry-meta">Advisor: Prof. Szu-Lang Liao <span lang="zh-Hant">(廖四郎)</span></p>
+          </div>
+          <p class="entry-date">Aug 2022 – Jul 2024</p>
+        </div>
+        <div class="entry">
+          <div class="entry-main">
+            <p class="entry-title">National Taipei University of Technology <span lang="zh-Hant">(國立臺北科技大學)</span></p>
+            <p class="entry-meta">B.S., Information and Finance Management · GPA 3.87/4.0 · Ranked 1st</p>
+            <p class="entry-meta">Advisor: Prof. Mu-En Wu <span lang="zh-Hant">(吳牧恩)</span></p>
+          </div>
+          <p class="entry-date">Aug 2018 – Jul 2022</p>
+        </div>
+
+        <h4 class="sub" id="skills">Skills</h4>
+        <div class="skills">
+          <div class="group">
+            <p class="group-name">Programming</p>
+            <ul class="tags"><li>Python</li><li>SQL</li><li>C/C++</li><li>JavaScript</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">AI / LLM</p>
+            <ul class="tags"><li>LLM</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>PyTorch</li><li>Fine-tuning (LoRA, LLaMA-Factory)</li><li>vLLM</li><li>Ollama</li><li>Model Serving</li><li>Inference Optimization (KV Cache, Continuous Batching)</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Backend</p>
+            <ul class="tags"><li>FastAPI</li><li>Django</li><li>Django Ninja</li><li>Celery</li><li>REST APIs</li><li>Redis</li><li>MinIO</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Data</p>
+            <ul class="tags"><li>Vector Search</li><li>Embeddings</li><li>Hybrid Search (BM25)</li><li>pgvector</li><li>FAISS</li><li>Qdrant</li><li>PostgreSQL</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">DevOps</p>
+            <ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>CI/CD (GitHub, GitLab)</li><li>Git</li><li>Claude Code</li><li>Codex CLI</li><li>Cursor (Grok Build)</li></ul>
+          </div>
+          <div class="group">
+            <p class="group-name">Coursework</p>
+            <ul class="tags"><li>Operating Systems</li><li>Algorithms</li><li>Computer Architecture</li><li>Memory &amp; Storage</li><li>Data Mining</li></ul>
+          </div>
         </div>
       </section>
 
-      <section id="strengths" class="card">
-        <h2>Key Strengths</h2>
-        <div class="chips">
-          <span class="chip">AI agents for IT ops</span>
-          <span class="chip">RAG <span class="good">&lt;2% hallucination</span></span>
-          <span class="chip">VLM file diff <span class="good">85% accuracy</span></span>
-          <span class="chip">Report automation <span class="good">3× faster</span></span>
-          <span class="chip">Quant ML <span class="good">88.7% accuracy</span></span>
-          <span class="chip">Enterprise integration</span>
-        </div>
+      <section id="projects" class="sec">
+        <h2>Projects</h2>
+        <article id="avc" class="project">
+          <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
+          <h3>AI Fan-Selection Agent</h3>
+          <p class="role">Technical Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026</p>
+          <div class="stats">
+            <div class="stat"><b>~60×</b><small>workflow speedup, 10 min → 10 s</small></div>
+            <div class="stat"><b>500+</b><small>fan models searchable</small></div>
+            <div class="stat hl"><b>~30</b><small>engineers using it</small></div>
+          </div>
+          <ul class="bullets">
+            <li>Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).</li>
+            <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
+            <li>Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).</li>
+          </ul>
+          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="AI Fan-Selection Agent slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 5</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 5">
+                <p class="slide-title">From Manual Fan Selection to AI-Assisted Engineering</p>
+                <div class="paper"><img src="images/slides/avc-discovery.svg" alt="From Manual Fan Selection to AI-Assisted Engineering" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Reported end-to-end workflow improvement · User feedback one month after production launch</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 5">
+                <p class="slide-title">An Integrated AI Solution on a Single DGX Spark</p>
+                <div class="paper"><img src="images/slides/avc-architecture.svg" alt="An Integrated AI Solution on a Single DGX Spark" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Sanitized logical architecture · SSE transport simplified</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 5">
+                <p class="slide-title">Domain Knowledge Without Fine-Tuning</p>
+                <div class="paper"><img src="images/slides/avc-domain-knowledge.svg" alt="Domain Knowledge Without Fine-Tuning" width="1200" height="510" loading="lazy"></div>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 5">
+                <p class="slide-title">Controlling Concurrency at Two Levels</p>
+                <div class="paper"><img src="images/slides/avc-inference.svg" alt="Controlling Concurrency at Two Levels" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Measured on NVIDIA DGX Spark · vLLM · gpt-oss-20b · Balance range is workload-dependent</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 5">
+                <p class="slide-title">Authorization Is Enforced by Code, Not Prompts</p>
+                <div class="paper"><img src="images/slides/avc-security.svg" alt="Authorization Is Enforced by Code, Not Prompts" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Authorization is enforced by code, not by prompts</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article id="medical-rag" class="project">
+          <p class="cat">Research Collaboration · <span lang="zh-Hant">台北榮總眼科部</span> Taipei VGH Ophthalmology</p>
+          <h3>Medical RAG</h3>
+          <p class="role">RAG Developer · Feb 2025 – Oct 2025</p>
+          <div class="stats">
+            <div class="stat"><b>593</b><small>clinical scenarios</small></div>
+            <div class="stat hl"><b>&lt;2%</b><small>hallucination rate</small></div>
+            <div class="stat"><b>85%</b><small>summary precision</small></div>
+          </div>
+          <ul class="bullets">
+            <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
+            <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
+          </ul>
+          <div class="carousel" data-count="1" role="region" aria-label="Medical RAG slide">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Improving Medical RAG Through Physician Feedback</p>
+                <div class="paper"><img src="images/slides/medical-rag.svg" alt="Improving Medical RAG Through Physician Feedback" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Team-level evaluation · Metric definitions not independently verified</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article id="infoweaver" class="project">
+          <p class="cat">Master's Thesis · National Yang Ming Chiao Tung University</p>
+          <h3>InfoWeaver (RAG)</h3>
+          <p class="role">Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026</p>
+          <div class="stats">
+            <div class="stat hl"><b>2.52×</b><small>answer accuracy vs. Agentic RAG</small></div>
+            <div class="stat"><b>−81.7%</b><small>token consumption</small></div>
+            <div class="stat"><b>−69.3%</b><small>latency</small></div>
+          </div>
+          <ul class="bullets">
+            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
+            <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
+          </ul>
+          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 3</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 3">
+                <p class="slide-title">Answering Questions That Span Multiple Files</p>
+                <div class="paper"><img src="images/slides/infoweaver-intro.svg" alt="Answering Questions That Span Multiple Files" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">21 formats · 1,900+ files · 40 GB+ · Public benchmark · 521 questions · vs. Agentic RAG</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 3">
+                <p class="slide-title">Connecting Evidence Across Data Formats</p>
+                <div class="paper"><img src="images/slides/infoweaver-evidence.svg" alt="Connecting Evidence Across Data Formats" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Illustrative example · My contribution: artifact design, link graph, bounded evidence search, evaluation</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 3">
+                <p class="slide-title">Higher Accuracy with Fewer Tokens</p>
+                <div class="paper"><img src="images/slides/infoweaver-results.svg" alt="Higher Accuracy with Fewer Tokens" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">521 questions · Thesis evaluation settings · Up and left is better</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article id="k8s" class="project">
+          <p class="cat">Side Project · KnowledgeDeck</p>
+          <h3>Compose → K8s</h3>
+          <p class="role">Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026</p>
+          <div class="stats">
+            <div class="stat hl"><b>125 s → 46 s</b><small>200 jobs drained, KEDA vs. CPU HPA</small></div>
+            <div class="stat"><b>32 → 1</b><small>errors during node drain with PDB</small></div>
+            <div class="stat"><b>0</b><small>restarts with startupProbe</small></div>
+          </div>
+          <ul class="bullets">
+            <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
+            <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
+          </ul>
+          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="Compose to Kubernetes slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 3</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 3">
+                <p class="slide-title">From Docker Compose to Kubernetes</p>
+                <div class="paper"><img src="images/slides/k8s-compose-to-k8s.svg" alt="From Docker Compose to Kubernetes" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Self-directed practice on a local 3-node kind cluster · vLLM pods are mocks · GPUs are simulated resources</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 3">
+                <p class="slide-title">Design Decisions Backed by Measurements</p>
+                <div class="paper"><img src="images/slides/k8s-measurements.svg" alt="Design Decisions Backed by Measurements" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Measured on a 3-node kind cluster · vLLM mock with configurable load time, concurrency and token latency</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 3">
+                <p class="slide-title">Troubleshooting: Replicas Not Spread Across Nodes</p>
+                <div class="paper"><img src="images/slides/k8s-troubleshooting.svg" alt="Troubleshooting: Replicas Not Spread Across Nodes" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Prove each layer before guessing: placement → scheduler decision → rollout behaviour</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
       </section>
 
-      <section id="education" class="card">
-        <h2>Education</h2>
-        <div class="entry">
-          <div class="when">Feb 2025 – Expected Aug 2026</div>
-          <div>
-            <div class="role">M.S., Computer Science / Institute of Network Engineering</div>
-            <div class="org">National Yang Ming Chiao Tung University</div>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Aug 2022 – Jul 2024</div>
-          <div>
-            <div class="role">M.S., Commerce / Financial Engineering</div>
-            <div class="org">National Chengchi University · <span class="good">GPA 4.3/4.3</span></div>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Aug 2018 – Jul 2022</div>
-          <div>
-            <div class="role">B.S., Information and Finance Management</div>
-            <div class="org">National Taipei University of Technology · <span class="good">GPA 3.87/4</span></div>
-          </div>
-        </div>
+      <section id="publications" class="sec">
+        <h2>Publications</h2>
+        <ol class="pubs">
+          <li class="award">
+            <p>Chi-Fang Chao, Ming-Hua Hsieh, <strong class="me">Min-Kuan Chen</strong>, and Mu-En Wu, "AI-based Predictive System for Bull-Side Put Spread Trading Strategy Using Decision Tree Algorithm", In <em>Proceedings of the 8th Euro-China Conference on Intelligent Data Analysis and Applications (ECC 2024)</em>, December 7-9, 2024, Xiamen, China (This paper received the best student paper award.)</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2024). <a href="https://doi.org/10.1016/j.eswa.2024.124948" target="_blank" rel="noopener">An intelligent option trading system based on heatmap analysis via PON/POD yields</a>. <em>Expert Systems with Applications</em>, 257, 124948.</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2023). Forecasting Stock Returns with LSTM for Options Trading Strategies. <em>Expert Systems with Applications</em> (under review).</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Mu-En Wu, Wen-Shuen Wu. (2022). Quantitative Trading of Vertical Spread Option Strategies with Stop-Loss by Machine Learning. <em>5th International Conference on Econometrics and Statistics</em>.</p>
+          </li>
+          <li>
+            <p><strong class="me">Min-Kuan Chen</strong>, Ming-Hua Hsieh, Yen-Lin Chen, Mu-En Wu. (2022). On the Prediction of Stock Price Return based on LSTM and Application for Options Trading. <em>2022 TRIA-FeAT Joint Annual Meeting and International Conference of Risk, Insurance, and Financial Engineering</em>.</p>
+          </li>
+        </ol>
       </section>
 
-      <section id="experience" class="card">
+      <section id="experience" class="sec">
         <h2>Experience</h2>
-
-        <div class="entry">
-          <div class="when">Jul 2025 – Now</div>
-          <div>
-            <div class="role">AI Agent Engineer (Research Assistant) — myPDA (Professional Digital Agent)</div>
-            <div class="org">NYCU AI System Benchmarking and Tuning Lab (Prof. 陳添福 Tien-Fu Chen)</div>
-            <ul class="bullets">
-              <li>Built AI agents and reusable skills on a unified platform designed for scalable deployment.</li>
-              <li>Processed <span class="good">1,000+</span> pages of PDFs, images, and CSVs, including image retrieval and hardware part numbers, to streamline knowledge access.</li>
-            </ul>
+        <article class="entry">
+          <div class="entry-main">
+            <p class="entry-title">IT Engineer · <span lang="zh-Hant">台灣增輝藝品有限公司</span></p>
+            <p class="entry-meta">Managed 40+ devices and optimized troubleshooting workflows, reducing resolution time by 25%.</p>
           </div>
-        </div>
-
-
-        <div class="entry">
-          <div class="when">Jul 2025 – 2026 Feb</div>
-          <div>
-            <div class="role">LLM Engineer (Research Assistant) — Enterprise Digital Twin</div>
-            <div class="org">奇鋐 AVC (Asia Vital Components Co., Ltd)</div>
-            <ul class="bullets">
-              <li>Built an AI agent that interprets hardware specs and excel (sheet) and answers natural-language queries for IT teams.</li>
-              <li>Implemented VLM file comparison (PDF/Excel) to flag diffs, reducing review time by <span class="good">10 min to 10 sec</span> per packet.</li>
-            </ul>
+          <p class="entry-date">Jul 2021 – Jun 2022</p>
+        </article>
+        <article class="entry">
+          <div class="entry-main">
+            <p class="entry-title">FinTech Intern, Financial Service Platform Dept. · <span lang="zh-Hant">將來銀行</span> NEXT Bank</p>
+            <p class="entry-meta">Improved UI/UX and tested 10+ core mobile banking features, enhancing customer onboarding.</p>
           </div>
-        </div>
-        <div class="entry">
-          <div class="when">Feb 2025 – Now</div>
-          <div>
-            <div class="role">AI Engineer (Research Assistant) — Clinical Dialogue RAG</div>
-            <div class="org">Ophthalmology consultation platform</div>
-            <ul class="bullets">
-              <li>Co-developed <span class="good">593</span> clinical dialogue scenarios; validated LLM answers for clinical safety.</li>
-              <li>Achieved &lt;<span class="good">2%</span> hallucination and <span class="good">85%</span> summary precision with RAG.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Jan 2023 – Dec 2023</div>
-          <div>
-            <div class="role">Research Assistant — Trading Supervision Models</div>
-            <div class="org">Securities and Futures Bureau project</div>
-            <ul class="bullets">
-              <li>Delivered AI-powered trading and supervisory models for Taiwan’s financial market.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Jul 2021 – Jun 2022</div>
-          <div>
-            <div class="role">Systems Engineer Intern</div>
-            <div class="org">IT operations</div>
-            <ul class="bullets">
-              <li>Managed 40+ devices and optimized troubleshooting workflows, reducing resolution time by <span class="good">25%</span>.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Jan 2021 – Feb 2021</div>
-          <div>
-            <div class="role">FinTech Intern</div>
-            <div class="org">Banking mobile onboarding</div>
-            <ul class="bullets">
-              <li>Improved UI/UX and tested 10+ core mobile banking features, enhancing customer onboarding.</li>
-            </ul>
-          </div>
-        </div>
+          <p class="entry-date">Jan 2021 – Feb 2021</p>
+        </article>
       </section>
 
-      <section id="projects" class="card">
-        <h2>Selected Projects</h2>
-        <div class="entry">
-          <div class="when">Enterprise AI Assistant</div>
-          <div>
-            <div class="role">Enterprise digital twin platform</div>
-            <ul class="bullets">
-              <li><strong>On-premise AI agent:</strong> Digital twin with internal-only data circulation; supports natural-language IT queries for hardware specs.</li>
-              <li><strong>Automated report generation:</strong> LLM turns requirements into structured spreadsheet reports, cutting manual prep from <span class="good">1 hr to 5 sec</span> (~<span class="good">3×</span> faster overall).</li>
-              <li><strong>File comparison with VLM:</strong> PDF/Excel comparison highlights differences with <span class="good">85% accuracy</span>, saving ~<span class="good">10 min 10 sec</span> per review.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Clinical RAG Dialogue Flow</div>
-          <div>
-            <div class="role">Clinical consultation AI</div>
-            <ul class="bullets">
-              <li>LLM for pre-operative education and decision support in ophthalmology consultations.</li>
-              <li>Co-developed <span class="good">593</span> scenarios; validated AI responses for clinical relevance.</li>
-              <li>RAG-driven optimization with &lt;<span class="good">2%</span> hallucination and <span class="good">85%</span> summary precision.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">VLM OCR for Tables</div>
-          <div>
-            <div class="role">Research project</div>
-            <ul class="bullets">
-              <li>Applied LLM/VLM to interpret image-based tables and improve recognition accuracy.</li>
-              <li>Handled complex, low-quality tables; boosted OCR with Neighbor-Guided Toolchain Reasoner (NGTR).</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Algorithmic Trading Thesis</div>
-          <div>
-            <div class="role">Master’s Thesis · National Chengchi University</div>
-            <ul class="bullets">
-              <li>Quantile Regression Forests for predicting option settlement price returns and strategy applications.</li>
-              <li>Weekly TAIEX options backtesting; <span class="good">88.7%</span> accuracy after feature selection.</li>
-              <li>Positive returns with <span class="good">61.5%</span> win rate and <span class="good">1.2%</span> average return.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">HAPPY: Heatmap Analysis via PON/POD Yield</div>
-          <div>
-            <div class="role">Publication highlight</div>
-            <ul class="bullets">
-              <li>Quantitative options trading framework using Random Forest, XGBoost, and LightGBM.</li>
-              <li><span class="good">63.3%</span> accuracy and <span class="good">62.4%</span> precision in outcome forecasting.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Reinforcement Learning for Options</div>
-          <div>
-            <div class="role">Academic project</div>
-            <ul class="bullets">
-              <li>Reinforcement learning agents to predict option trade win rates with TAIEX data.</li>
-              <li>Applied Modern Portfolio Theory to minimize trading risk variance.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Real-time Options Trading Platform</div>
-          <div>
-            <div class="role">Web ML trading</div>
-            <ul class="bullets">
-              <li>JavaScript front-end for ML-based option strategies; Python Random Forest for expiration price distribution.</li>
-              <li>Based on Taiwan Index Options: <span class="good">71.97%</span> win rate, <span class="good">5.25%</span> annualized return, <span class="good">9.55</span> Sharpe ratio.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">Federated Learning for Visual Systems</div>
-          <div>
-            <div class="role">Side project · edge devices</div>
-            <ul class="bullets">
-              <li>Local training on user devices with privacy-preserving model updates.</li>
-              <li>Scheduled parameter uploads and server-side aggregation into a global model.</li>
-            </ul>
-          </div>
-        </div>
-        <div class="entry">
-          <div class="when">CNN & Self-attention Image Recognition</div>
-          <div>
-            <div class="role">Side project · image classification</div>
-            <ul class="bullets">
-              <li>CNNs for local features plus self-attention for long-range dependencies.</li>
-              <li>AUC <span class="good">0.96</span> compared to traditional CNN-only baselines.</li>
-            </ul>
-          </div>
-        </div>
+      <section id="other-projects" class="sec">
+        <h2>Other Projects</h2>
+        <article id="op-algo-thesis" class="op">
+          <p class="cat">Master's Thesis · National Chengchi University</p>
+          <h3>Algorithmic Trading Thesis</h3>
+          <p class="desc">Quantile Regression Forests for predicting option settlement price returns and trading strategy applications; 88.7% accuracy and a 61.5% win rate.</p>
+        </article>
+        <article id="op-happy" class="op">
+          <p class="cat">Journal Paper · National Chengchi University</p>
+          <h3>HAPPY: Heatmap Analysis via PON/POD Yield</h3>
+          <p class="desc">Options trading framework using Random Forest, XGBoost and LightGBM; 63.3% accuracy and 62.4% precision. Published in <em>Expert Systems with Applications</em> (2024).</p>
+        </article>
+        <article id="op-tpex" class="op">
+          <p class="cat">Industry–Academia Research Assistant · <span lang="zh-Hant">台灣櫃檯買賣中心</span> TPEx · Jan 2023 – Dec 2023</p>
+          <h3>Stock Market Trading Supervision</h3>
+          <p class="desc">Built AI-powered trading and supervisory models for Taiwan's stock market.</p>
+        </article>
+        <article id="op-rl-options" class="op">
+          <p class="cat">Academic Project · National Taipei University of Technology</p>
+          <h3>Reinforcement Learning for Options</h3>
+          <p class="desc">Reinforcement learning agents predicting option trade win rates on TAIEX data, with Modern Portfolio Theory to minimize risk variance.</p>
+        </article>
+        <article id="op-realtime-platform" class="op">
+          <p class="cat">NSTC Undergraduate Research <span lang="zh-Hant">(國科會大專生研究計畫)</span> · National Taipei University of Technology</p>
+          <h3>Real-time Options Trading Platform</h3>
+          <p class="desc">JavaScript front end for ML-based option strategies with a Python Random Forest for expiration price distribution; 71.97% win rate and a 9.55 Sharpe ratio on Taiwan index options.</p>
+        </article>
+        <article id="op-federated" class="op">
+          <p class="cat">Side Project · National Chengchi University</p>
+          <h3>Federated Learning for Visual Systems</h3>
+          <p class="desc">On-device training with privacy-preserving updates, scheduled parameter uploads and server-side aggregation into a global model.</p>
+        </article>
+        <article id="op-cnn-attention" class="op">
+          <p class="cat">Side Project · National Chengchi University</p>
+          <h3>CNN &amp; Self-attention Image Recognition</h3>
+          <p class="desc">CNN for local features plus self-attention for long-range dependencies on CIFAR-10; AUC 0.96. <a href="https://github.com/MinKuanIsHere/CNN-Selfattention" target="_blank" rel="noopener">GitHub</a></p>
+        </article>
       </section>
-
-      <section id="skills" class="card">
-        <h2>Skills</h2>
-        <p><strong>Core stack:</strong></p>
-        <div class="chips">
-          <span class="chip">Python</span><span class="chip">LLM / RAG</span><span class="chip">VLM</span><span class="chip">Docker</span><span class="chip">React / Node</span><span class="chip">SQL</span>
-        </div>
-        <p><strong>Additional:</strong></p>
-        <div class="chips">
-          <span class="chip">C/C++</span><span class="chip">Transformers</span><span class="chip">PyTorch</span><span class="chip">TensorFlow</span>
-          <span class="chip">HTML/CSS</span><span class="chip">Linux</span><span class="chip">Git</span><span class="chip">CI/CD</span><span class="chip">MySQL</span>
-        </div>
-      </section>
-
-      <section id="publications" class="card">
-        <h2>Publications & Awards</h2>
-        <ul class="publist">
-          <li><strong>Best Student Paper Award (2024).</strong> AI-based predictive system for trading strategies. <em>Euro-China Conference on Intelligent Data Analysis and Applications, 2024.</em></li>
-          <li><strong>Master's Thesis (2024).</strong> Quantile Regression Forests for predicting option settlement price returns and trading strategy applications.</li>
-          <li><strong>First Author (2024).</strong> Intelligent option trading system based on heatmap analysis via PON/POD yields. <em>Expert Systems with Applications</em>, 257, 124948.</li>
-          <li><strong>First Author (2022).</strong> Quantitative Trading of Vertical Spread Option Strategies with Stop-Loss by Machine Learning. <em>5th International Conference on Econometrics and Statistics</em>, 2022.</li>
-          <li><strong>First Author (2022).</strong> Prediction of Stock Price Return Based on LSTM and Application for Options Trading. <em>TRIA-FeAT Conference</em>, 2022.</li>
-        </ul>
-      </section>
-    </main>
-
-    <footer>
-      <p>© <span id="y"></span> Min-Kuan Chen · <a href="mailto:minkuanchen99@gmail.com" style="color:var(--accent)">minkuanchen99@gmail.com</a></p>
-      <script>document.getElementById('y').textContent = new Date().getFullYear();</script>
-    </footer>
+    </div>
+  </main>
+</div>
+<dialog class="dg-dialog" aria-label="Slide">
+  <div class="dialog-bar">
+    <button type="button" class="dlg-prev" aria-label="Previous slide">&larr;</button>
+    <span class="dlg-count" aria-live="polite"></span>
+    <button type="button" class="dlg-next" aria-label="Next slide">&rarr;</button>
+    <button type="button" class="dialog-close">Close</button>
   </div>
+  <div class="dialog-body"></div>
+</dialog>
+<script>
+  function applyTheme(mode) {
+    var root = document.documentElement;
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode);
+    else root.removeAttribute('data-theme');
+    document.querySelectorAll('.theme-toggle [data-mode]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+    });
+    try {
+      if (mode === 'light' || mode === 'dark') localStorage.setItem('theme', mode);
+      else localStorage.removeItem('theme');
+    } catch (e) {}
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'system');
+  document.querySelectorAll('.theme-toggle [data-mode]').forEach(function (b) {
+    b.addEventListener('click', function () { applyTheme(b.dataset.mode); });
+  });
+
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc a'));
+    var entries = links.map(function (a) {
+      var parent = a.classList.contains('toc-sub') ? prevTop(a) : a;
+      return { link: a, parent: parent, target: document.querySelector(a.getAttribute('href')) };
+    });
+    var locked = false;
+    var lockTimer = null;
+
+    function prevTop(a) {
+      var el = a.previousElementSibling;
+      while (el && !el.classList.contains('toc-top')) el = el.previousElementSibling;
+      return el;
+    }
+
+    function setActive(entry) {
+      links.forEach(function (l) { l.classList.remove('is-active'); });
+      if (!entry) return;
+      entry.link.classList.add('is-active');
+      if (entry.parent) entry.parent.classList.add('is-active');
+      revealInSidebar(entry.link);
+    }
+
+    function revealInSidebar(link) {
+      if (window.matchMedia('(max-width: 900px)').matches) return;
+      var side = document.querySelector('.sidebar');
+      var s = side.getBoundingClientRect();
+      var r = link.getBoundingClientRect();
+      if (r.bottom > s.bottom) side.scrollTop += r.bottom - s.bottom + 24;
+      else if (r.top < s.top) side.scrollTop -= s.top - r.top + 24;
+    }
+
+    function topbarOffset() {
+      var bar = document.querySelector('.topbar');
+      return window.matchMedia('(max-width: 900px)').matches ? bar.getBoundingClientRect().bottom : 0;
+    }
+
+    function update() {
+      if (locked) return;
+      var doc = document.documentElement;
+      if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+        setActive(entries[entries.length - 1]);
+        return;
+      }
+      var line = topbarOffset() + 120;
+      var current = entries[0];
+      entries.forEach(function (e) {
+        if (e.target && e.target.getBoundingClientRect().top <= line) current = e;
+      });
+      setActive(current);
+    }
+
+    // A TOC click pins its item until the visitor scrolls by hand (or 5 s pass without any
+    // scrolling). Timing the scroll itself is unreliable: on slow devices it can start late.
+    var LOCK_IDLE_MS = 5000;
+    function unlock() { locked = false; clearTimeout(lockTimer); }
+    function lock() {
+      locked = true;
+      clearTimeout(lockTimer);
+      lockTimer = setTimeout(unlock, LOCK_IDLE_MS);
+    }
+    ['wheel', 'touchstart'].forEach(function (type) {
+      window.addEventListener(type, function () { if (locked) unlock(); }, { passive: true });
+    });
+    var PAGE_SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+    window.addEventListener('keydown', function (ev) {
+      if (!locked || ev.defaultPrevented || PAGE_SCROLL_KEYS.indexOf(ev.key) < 0) return;
+      var t = ev.target.closest ? ev.target : document.body;
+      if (t.closest('.track, dialog')) return;
+      if (ev.key === ' ' && t.closest('button, a')) return;
+      unlock();
+    });
+
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (locked) lock();
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () { ticking = false; update(); });
+    }, { passive: true });
+    window.addEventListener('resize', update);
+
+    var menuBtn = document.querySelector('.menu-btn');
+    var drawer = document.getElementById('drawer');
+    var main = document.querySelector('main');
+    function setDrawer(open) {
+      document.body.classList.toggle('drawer-open', open);
+      main.inert = open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Close contents' : 'Open contents');
+    }
+    menuBtn.addEventListener('click', function () {
+      setDrawer(!document.body.classList.contains('drawer-open'));
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key !== 'Escape' || !document.body.classList.contains('drawer-open')) return;
+      var focusWasInside = drawer.contains(document.activeElement);
+      setDrawer(false);
+      if (focusWasInside) menuBtn.focus();
+    });
+
+    entries.forEach(function (e) {
+      e.link.addEventListener('click', function () {
+        setDrawer(false);
+        setActive(e);
+        lock();
+      });
+    });
+
+    update();
+    window.addEventListener('load', function () {
+      setTimeout(function () { document.documentElement.classList.add('smooth'); }, 0);
+    });
+  })();
+
+  (function () {
+    var dialog = document.querySelector('.dg-dialog');
+    var body = dialog.querySelector('.dialog-body');
+    var dlgPrev = dialog.querySelector('.dlg-prev');
+    var dlgNext = dialog.querySelector('.dlg-next');
+    var dlgCount = dialog.querySelector('.dlg-count');
+    var open = null;
+
+    // Disabling the focused button would drop keyboard focus to <body>; hand it to the
+    // opposite button instead so arrow keys and Enter keep working.
+    function setDisabled(btn, disabled, fallback) {
+      if (!btn) return;
+      var hadFocus = document.activeElement === btn;
+      btn.disabled = disabled;
+      if (disabled && hadFocus && fallback && !fallback.disabled && !fallback.hidden) fallback.focus();
+    }
+
+    function setupCarousel(root) {
+      var track = root.querySelector('.track');
+      var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
+      var count = root.querySelector('.car-count');
+      var bars = root.querySelectorAll('.car-bars i');
+      var prev = root.querySelector('.car-prev');
+      var next = root.querySelector('.car-next');
+      var pos = 0;
+      // While a button/key-driven scroll is animating, intermediate scroll positions must not
+      // overwrite the target index, or quick repeated presses would lose steps.
+      var settleUntil = 0;
+
+      var shown = -1;
+      function render() {
+        if (pos === shown) return;
+        shown = pos;
+        if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
+        bars.forEach(function (b, i) { b.classList.toggle('on', i === pos); });
+        setDisabled(prev, pos === 0, next);
+        setDisabled(next, pos === slides.length - 1, prev);
+      }
+      function goTo(i) {
+        pos = Math.max(0, Math.min(slides.length - 1, i));
+        settleUntil = Date.now() + 700;
+        track.scrollTo({ left: pos * track.clientWidth });
+        render();
+      }
+      function syncFromScroll() {
+        pos = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / track.clientWidth)));
+        render();
+      }
+      track.addEventListener('scroll', function () {
+        if (Date.now() < settleUntil) return;
+        requestAnimationFrame(syncFromScroll);
+      }, { passive: true });
+      track.addEventListener('scrollend', function () { settleUntil = 0; syncFromScroll(); });
+      track.addEventListener('keydown', function (ev) {
+        if (ev.key === 'ArrowRight') { ev.preventDefault(); goTo(pos + 1); }
+        if (ev.key === 'ArrowLeft') { ev.preventDefault(); goTo(pos - 1); }
+      });
+      if (prev) prev.addEventListener('click', function () { goTo(pos - 1); });
+      if (next) next.addEventListener('click', function () { goTo(pos + 1); });
+      root.querySelector('.diagram-expand').addEventListener('click', function () { openDialog(api, pos); });
+      slides.forEach(function (s, i) {
+        s.querySelector('.paper').addEventListener('click', function () { openDialog(api, i); });
+      });
+      window.addEventListener('resize', function () { track.scrollTo({ left: pos * track.clientWidth, behavior: 'instant' }); });
+
+      var api = { slides: slides, goTo: goTo };
+      render();
+      return api;
+    }
+
+    function showInDialog(i) {
+      open.index = i;
+      var s = open.carousel.slides[i];
+      var parts = [s.querySelector('.slide-title'), s.querySelector('.paper'), s.querySelector('.slide-foot')]
+        .filter(Boolean).map(function (n) { return n.cloneNode(true); });
+      body.replaceChildren.apply(body, parts);
+      var img = body.querySelector('img');
+      if (img) img.removeAttribute('loading');
+      var n = open.carousel.slides.length;
+      var single = n === 1;
+      dlgPrev.hidden = single; dlgNext.hidden = single; dlgCount.hidden = single;
+      setDisabled(dlgPrev, i === 0, dlgNext);
+      setDisabled(dlgNext, i === n - 1, dlgPrev);
+      dlgCount.textContent = (i + 1) + ' / ' + n;
+    }
+    function openDialog(carousel, i) {
+      open = { carousel: carousel, index: i };
+      showInDialog(i);
+      dialog.showModal();
+    }
+
+    dlgPrev.addEventListener('click', function () { if (open.index > 0) showInDialog(open.index - 1); });
+    dlgNext.addEventListener('click', function () {
+      if (open.index < open.carousel.slides.length - 1) showInDialog(open.index + 1);
+    });
+    dialog.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowRight') dlgNext.click();
+      if (ev.key === 'ArrowLeft') dlgPrev.click();
+    });
+    dialog.addEventListener('close', function () { if (open) open.carousel.goTo(open.index); });
+    dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (ev) { if (ev.target === dialog) dialog.close(); });
+
+    document.querySelectorAll('.carousel').forEach(setupCarousel);
+  })();
+</script>
 </body>
 </html>
->>>>>>> update html
