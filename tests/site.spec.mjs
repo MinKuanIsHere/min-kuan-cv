@@ -321,6 +321,20 @@ test('theme pill: Auto/Light/Dark with icons, rounded, active filled', async ({ 
   expect(await page.locator('[data-mode="system"]').evaluate(b => getComputedStyle(b).backgroundColor)).toBe('rgb(0, 47, 167)');
 });
 
+test('fonts load from the site itself', async ({ page }) => {
+  const hosts = new Set();
+  page.on('request', r => hosts.add(new URL(r.url()).host));
+  await page.goto('/');
+  await page.evaluate(() => document.fonts.ready);
+  expect(await page.evaluate(() => document.fonts.check('700 16px "Space Grotesk"'))).toBe(true);
+  expect(await page.evaluate(() => document.fonts.check('500 16px "JetBrains Mono"'))).toBe(true);
+  expect(await page.locator('#avc h3').evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"Space Grotesk"/);
+  expect(await page.locator('#avc .stat b').first().evaluate(e => getComputedStyle(e).fontFamily)).toMatch(/^"JetBrains Mono"/);
+  const loaded = await page.evaluate(() => [...document.fonts].filter(f => f.status === 'loaded').map(f => f.family));
+  expect(loaded).toEqual(expect.arrayContaining(['Space Grotesk', 'JetBrains Mono']));
+  expect([...hosts]).toEqual(['127.0.0.1:8123']);
+});
+
 test('hero band: name, About from resume, contact links', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'light' });
   await page.goto('/');

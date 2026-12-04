@@ -8,6 +8,8 @@
 <meta property="og:title" content="Min-Kuan Chen 陳旻寬">
 <meta property="og:description" content="AI agents, RAG, LLM inference and on-premises AI systems.">
 <meta property="og:type" content="website">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   (function () {
     document.documentElement.classList.add('js');
@@ -33,11 +35,22 @@
     --rule: #EDEBE6; --line: #2a2a2a; --acc: #5B8CFF; --on-acc: #0a0a0b;
   }
 
+  @font-face { font-family: "Space Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Space Grotesk"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("fonts/space-grotesk-latin-700-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-style: normal; font-display: swap; src: url("fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 600 700; font-style: normal; font-display: swap; src: url("fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+  :root {
+    --font-sans: "Space Grotesk", "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", monospace;
+  }
+
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
+  .stat b, .entry-date, .links a, .badge, .car-count { font-family: var(--font-mono); }
   body {
     margin: 0; background: var(--bg); color: var(--fg);
-    font-family: Inter, "Helvetica Neue", Helvetica, Arial, "Noto Sans TC", sans-serif;
+    font-family: var(--font-sans);
     font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased;
   }
   a { color: var(--acc); }
