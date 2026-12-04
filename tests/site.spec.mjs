@@ -114,9 +114,14 @@ test('publications', async ({ page }) => {
   await page.goto('/');
   const sec = page.locator('#publications');
   await expect(sec.locator('li')).toHaveCount(5);
-  await expect(sec.locator('li').first()).toContainText('Best Student Paper Award');
+  const first = sec.locator('li').first();
+  await expect(first.locator('.badge')).toHaveText('Best Student Paper Award');
+  await expect(first).toContainText('Chi-Fang Chao, Ming-Hua Hsieh, Min-Kuan Chen, and Mu-En Wu');
+  await expect(first).toContainText('AI-based Predictive System for Bull-Side Put Spread Trading Strategy Using Decision Tree Algorithm');
+  await expect(first).toContainText('ECC 2024');
+  await expect(first).toContainText('Xiamen, China');
   await expect(sec.locator('a[href="https://doi.org/10.1016/j.eswa.2024.124948"]')).toHaveCount(1);
-  await expect(sec.locator('strong.me')).toHaveCount(4);
+  await expect(sec.locator('strong.me')).toHaveCount(5);
   await expect(sec).not.toContainText('Hsiehc');
 });
 
@@ -226,7 +231,7 @@ test.describe('without JavaScript', () => {
     test.skip(!isMobile);
     await page.goto('/');
     await expect(page.locator('.menu-btn')).toBeHidden();
-    await expect(page.locator('.links a').first()).toBeVisible();
+    await expect(page.locator('.hero .links a').first()).toBeVisible();
     await expect(page.locator('.toc-top').first()).toBeVisible();
   });
 });
@@ -261,9 +266,23 @@ test('diagrams follow theme', async ({ page }) => {
   expect(Buffer.compare(light, dark)).not.toBe(0);
 });
 
+test('hero band: name, About from resume, contact links', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const hero = page.locator('#profile .hero');
+  await expect(hero).toContainText('Min-Kuan Chen');
+  await expect(hero).toContainText('陳旻寬');
+  await expect(hero.locator('.about')).toHaveText(
+    'M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.'
+  );
+  expect(await hero.evaluate(h => getComputedStyle(h).backgroundColor)).toBe('rgb(0, 47, 167)');
+  await expect(hero.locator('.links a')).toHaveText(['Email', 'GitHub', 'LinkedIn']);
+  await expect(page.locator('.sidebar .links')).toHaveCount(0);
+});
+
 test('only three external links, no forbidden text', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.links a')).toHaveCount(3);
+  await expect(page.locator('.hero .links a')).toHaveCount(3);
   const hrefs = await page.locator('a[href^="http"], a[href^="mailto"]').evaluateAll(as => [...new Set(as.map(a => a.href))]);
   expect(hrefs.every(h => /github\.com\/MinKuanIsHere|linkedin\.com\/in\/min-kuan-chen-89a525236|mailto:minkuanchen99@gmail\.com|doi\.org/.test(h))).toBe(true);
   const body = await page.locator('body').innerText();

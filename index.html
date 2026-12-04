@@ -20,6 +20,7 @@
   :root, [data-theme="light"] {
     --bg: #ffffff; --side: #f4f4f2; --fg: #111111; --muted: #666666;
     --rule: #111111; --line: #dddddd; --acc: #002FA7; --on-acc: #ffffff; --scrim: rgba(0, 0, 0, 0.55);
+    --hero: #002FA7; --on-hero: #ffffff; --paper: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme]) {
@@ -58,12 +59,23 @@
   .theme-toggle button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
   .theme-toggle button:focus-visible { outline: 2px solid var(--acc); outline-offset: 1px; }
 
-  .links { display: flex; gap: 6px; flex-wrap: wrap; }
-  .links a {
-    font-size: 12px; font-weight: 600; text-decoration: none; padding: 3px 8px;
-    background: var(--fg); color: var(--bg);
+  .hero { background: var(--hero); color: var(--on-hero); padding: 40px 40px 36px; margin-bottom: 8px; }
+  .hero-name {
+    margin: 0; font-size: 56px; font-weight: 700; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase;
   }
-  .links a:hover, .links a:focus-visible { background: var(--acc); color: var(--on-acc); }
+  .hero-zh { display: block; margin-top: 10px; font-size: 20px; font-weight: 500; letter-spacing: 0.04em; text-transform: none; }
+  .hero .about { margin-top: 24px; color: var(--on-hero); }
+  .links { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 24px; }
+  .links a {
+    font-size: 13px; font-weight: 700; text-decoration: none; padding: 5px 12px;
+    border: 1.5px solid var(--on-hero); color: var(--on-hero);
+  }
+  .links a:hover, .links a:focus-visible { background: var(--on-hero); color: var(--hero); }
+  .links a:focus-visible { outline: 2px solid var(--on-hero); outline-offset: 2px; }
+  .badge {
+    display: inline-block; margin-bottom: 8px; padding: 2px 8px; background: var(--acc); color: var(--on-acc);
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  }
 
   .toc { display: flex; flex-direction: column; }
   .toc a { text-decoration: none; color: var(--fg); }
@@ -253,6 +265,9 @@
     .entry-date { color: var(--muted); grid-row: 1; }
     .skills .group { grid-template-columns: minmax(0, 1fr); gap: 6px; }
     .about { font-size: 17px; }
+    .hero { padding: 28px 20px 24px; margin-left: -18px; margin-right: -18px; }
+    .hero-name { font-size: 36px; }
+    .hero-zh { font-size: 17px; }
     h3 { font-size: 24px; }
   }
 </style>
@@ -275,11 +290,6 @@
       </button>
     </div>
     <div class="drawer" id="drawer">
-    <div class="links">
-      <a href="mailto:minkuanchen99@gmail.com">Email</a>
-      <a href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
     <nav class="toc" aria-label="Contents">
       <a class="toc-top" href="#profile">Profile</a>
       <a class="toc-top" href="#projects">Projects</a>
@@ -305,7 +315,15 @@
     <div class="content-inner">
       <section id="profile" class="sec">
         <h2>Profile</h2>
-        <p class="about">I build on-premises generative AI systems, from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, AI agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting, with a background in both computer science and financial engineering.</p>
+        <div class="hero">
+          <h1 class="hero-name">Min-Kuan Chen <span class="hero-zh" lang="zh-Hant">陳旻寬</span></h1>
+          <p class="about">M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Hands-on with system integration, agents and MCP tools, RAG evaluation, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.</p>
+          <div class="links">
+            <a href="mailto:minkuanchen99@gmail.com">Email</a>
+            <a href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
 
         <h4 class="sub">Education</h4>
         <div class="entry">
@@ -525,8 +543,8 @@
         <h2>Publications</h2>
         <ol class="pubs">
           <li class="award">
-            <p class="cat">Best Student Paper Award · 2024</p>
-            <p>AI-based predictive system for trading strategies. <em>Euro-China Conference on Intelligent Data Analysis and Applications</em>, 2024.</p>
+            <p class="badge">Best Student Paper Award</p>
+            <p>Chi-Fang Chao, Ming-Hua Hsieh, <strong class="me">Min-Kuan Chen</strong>, and Mu-En Wu, "AI-based Predictive System for Bull-Side Put Spread Trading Strategy Using Decision Tree Algorithm", In <em>Proceedings of the 8th Euro-China Conference on Intelligent Data Analysis and Applications (ECC 2024)</em>, December 7-9, 2024, Xiamen, China (This paper received the best student paper award.)</p>
           </li>
           <li>
             <p><strong class="me">Min-Kuan Chen</strong>, Dong-Yuh Yang, Ming-Hua Hsieh, Mu-En Wu. (2024). <a href="https://doi.org/10.1016/j.eswa.2024.124948" target="_blank" rel="noopener">An intelligent option trading system based on heatmap analysis via PON/POD yields</a>. <em>Expert Systems with Applications</em>, 257, 124948.</p>
