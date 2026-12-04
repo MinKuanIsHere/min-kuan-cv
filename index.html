@@ -224,7 +224,7 @@
   .stat small { display: block; margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.35; }
   .stat.hl { border-top-color: var(--acc); }
   .stat.hl b { color: var(--acc); }
-  .bullets { margin: 20px 0 0; padding-left: 18px; font-size: 15.5px; }
+  .bullets { margin: 20px 0 32px; padding-left: 18px; font-size: 15.5px; }
   .bullets li { margin-bottom: 8px; }
   .bullets li::marker { color: var(--acc); }
 
@@ -421,6 +421,11 @@
             <div class="stat"><b>500+</b><small>fan models searchable</small></div>
             <div class="stat hl"><b>~30</b><small>engineers using it</small></div>
           </div>
+          <ul class="bullets">
+            <li>Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).</li>
+            <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
+            <li>Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).</li>
+          </ul>
           <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="AI Fan-Selection Agent slides">
             <div class="car-head">
               <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
@@ -458,11 +463,6 @@
               </figure>
             </div>
           </div>
-          <ul class="bullets">
-            <li>Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).</li>
-            <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
-            <li>Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).</li>
-          </ul>
         </article>
 
         <article id="medical-rag" class="project">
@@ -474,6 +474,10 @@
             <div class="stat hl"><b>&lt;2%</b><small>hallucination rate</small></div>
             <div class="stat"><b>85%</b><small>summary precision</small></div>
           </div>
+          <ul class="bullets">
+            <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
+            <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
+          </ul>
           <div class="carousel" data-count="1" role="region" aria-label="Medical RAG slide">
             <div class="car-head">
               <div class="car-nav">
@@ -488,10 +492,6 @@
               </figure>
             </div>
           </div>
-          <ul class="bullets">
-            <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
-            <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
-          </ul>
         </article>
 
         <article id="infoweaver" class="project">
@@ -503,6 +503,10 @@
             <div class="stat"><b>−81.7%</b><small>token consumption</small></div>
             <div class="stat"><b>−69.3%</b><small>latency</small></div>
           </div>
+          <ul class="bullets">
+            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
+            <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
+          </ul>
           <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
             <div class="car-head">
               <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -531,10 +535,6 @@
               </figure>
             </div>
           </div>
-          <ul class="bullets">
-            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
-            <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
-          </ul>
         </article>
 
         <article id="k8s" class="project">
@@ -546,6 +546,10 @@
             <div class="stat"><b>32 → 1</b><small>errors during node drain with PDB</small></div>
             <div class="stat"><b>0</b><small>restarts with startupProbe</small></div>
           </div>
+          <ul class="bullets">
+            <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
+            <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
+          </ul>
           <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="Compose to Kubernetes slides">
             <div class="car-head">
               <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
@@ -574,10 +578,6 @@
               </figure>
             </div>
           </div>
-          <ul class="bullets">
-            <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
-            <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
-          </ul>
         </article>
       </section>
 
@@ -750,8 +750,16 @@
       clearTimeout(lockTimer);
       lockTimer = setTimeout(unlock, LOCK_IDLE_MS);
     }
-    ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+    ['wheel', 'touchstart'].forEach(function (type) {
       window.addEventListener(type, function () { if (locked) unlock(); }, { passive: true });
+    });
+    var PAGE_SCROLL_KEYS = ['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown', 'Home', 'End', ' '];
+    window.addEventListener('keydown', function (ev) {
+      if (!locked || ev.defaultPrevented || PAGE_SCROLL_KEYS.indexOf(ev.key) < 0) return;
+      var t = ev.target.closest ? ev.target : document.body;
+      if (t.closest('.track, dialog')) return;
+      if (ev.key === ' ' && t.closest('button, a')) return;
+      unlock();
     });
 
     var ticking = false;
@@ -804,6 +812,15 @@
     var dlgCount = dialog.querySelector('.dlg-count');
     var open = null;
 
+    // Disabling the focused button would drop keyboard focus to <body>; hand it to the
+    // opposite button instead so arrow keys and Enter keep working.
+    function setDisabled(btn, disabled, fallback) {
+      if (!btn) return;
+      var hadFocus = document.activeElement === btn;
+      btn.disabled = disabled;
+      if (disabled && hadFocus && fallback && !fallback.disabled && !fallback.hidden) fallback.focus();
+    }
+
     function setupCarousel(root) {
       var track = root.querySelector('.track');
       var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
@@ -816,11 +833,14 @@
       // overwrite the target index, or quick repeated presses would lose steps.
       var settleUntil = 0;
 
+      var shown = -1;
       function render() {
+        if (pos === shown) return;
+        shown = pos;
         if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
         bars.forEach(function (b, i) { b.classList.toggle('on', i === pos); });
-        if (prev) prev.disabled = pos === 0;
-        if (next) next.disabled = pos === slides.length - 1;
+        setDisabled(prev, pos === 0, next);
+        setDisabled(next, pos === slides.length - 1, prev);
       }
       function goTo(i) {
         pos = Math.max(0, Math.min(slides.length - 1, i));
@@ -865,8 +885,8 @@
       var n = open.carousel.slides.length;
       var single = n === 1;
       dlgPrev.hidden = single; dlgNext.hidden = single; dlgCount.hidden = single;
-      dlgPrev.disabled = i === 0;
-      dlgNext.disabled = i === n - 1;
+      setDisabled(dlgPrev, i === 0, dlgNext);
+      setDisabled(dlgNext, i === n - 1, dlgPrev);
       dlgCount.textContent = (i + 1) + ' / ' + n;
     }
     function openDialog(carousel, i) {

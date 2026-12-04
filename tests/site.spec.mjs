@@ -293,6 +293,67 @@ test('enlarge opens the current slide full screen with its own navigation', asyn
   await expect(page.locator('dialog[open]')).toHaveCount(0);
 });
 
+test('arrow keys keep working in the enlarged view after reaching the last slide', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#avc .carousel').scrollIntoViewIfNeeded();
+  await page.locator('#avc .diagram-expand').click();
+  const img = page.locator('dialog[open] img');
+  for (let i = 0; i < 6; i++) await page.keyboard.press('ArrowRight');
+  await expect(img).toHaveAttribute('src', 'images/slides/avc-security.svg');
+  await page.keyboard.press('ArrowLeft');
+  await expect(img).toHaveAttribute('src', 'images/slides/avc-inference.svg');
+  expect(await page.evaluate(() => !!document.activeElement.closest('dialog'))).toBe(true);
+});
+
+test('keyboard focus is not lost when a carousel button becomes disabled', async ({ page }) => {
+  await page.goto('/');
+  const car = page.locator('#infoweaver .carousel');
+  await car.scrollIntoViewIfNeeded();
+  await car.locator('.car-next').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Enter');
+  await expect(car.locator('.car-count')).toHaveText('3 / 3');
+  expect(await page.evaluate(() => document.activeElement.tagName)).not.toBe('BODY');
+  expect(await page.evaluate(() => !!document.activeElement.closest('#infoweaver .carousel'))).toBe(true);
+});
+
+test('counter live region only changes when the slide changes', async ({ page }) => {
+  await page.goto('/');
+  const track = page.locator('#avc .track');
+  await track.scrollIntoViewIfNeeded();
+  await track.evaluate(t => t.scrollTo({ left: t.clientWidth * 2, behavior: 'instant' }));
+  await expect(page.locator('#avc .car-count')).toHaveText('3 / 5');
+  await page.locator('#avc .car-count').evaluate(el => {
+    window.__mut = 0;
+    new MutationObserver(ms => { window.__mut += ms.length; }).observe(el, { childList: true, characterData: true, subtree: true });
+  });
+  await track.evaluate(t => t.scrollTo({ left: 0, behavior: 'smooth' }));
+  await page.waitForTimeout(1500);
+  await expect(page.locator('#avc .car-count')).toHaveText('1 / 5');
+  expect(await page.evaluate(() => window.__mut)).toBeLessThanOrEqual(2);
+});
+
+test('project bullets come before the carousel', async ({ page }) => {
+  await page.goto('/');
+  for (const id of ['avc', 'medical-rag', 'infoweaver', 'k8s']) {
+    const before = await page.locator(`#${id}`).evaluate(a => {
+      const ul = a.querySelector('ul.bullets'), car = a.querySelector('.carousel');
+      return !!(ul.compareDocumentPosition(car) & Node.DOCUMENT_POSITION_FOLLOWING);
+    });
+    expect(before, id).toBe(true);
+  }
+});
+
+test('Tab right after following a TOC link keeps the pinned highlight', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.goto('/');
+  await page.locator('.toc-sub[href="#op-federated"]').focus();
+  await page.keyboard.press('Enter');
+  await page.keyboard.press('Tab');
+  await page.waitForTimeout(2000);
+  await expect(page.locator('.toc-sub[href="#op-federated"]')).toHaveClass(/is-active/);
+});
+
 test('clicking a slide also opens it full screen', async ({ page }) => {
   await page.goto('/');
   await page.locator('#medical-rag .slide img').click();
