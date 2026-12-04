@@ -177,6 +177,60 @@ test('mobile top bar: name, Chinese name and toggle do not overlap', async ({ pa
   }
 });
 
+test('mobile top bar: name fits its box and clears the toggle down to 320px', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  for (const width of [320, 340, 360]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.goto('/');
+    const fits = await page.locator('.brand .name').evaluate(n => n.scrollWidth <= n.clientWidth);
+    expect(fits, `name overflows at ${width}px`).toBe(true);
+    const name = await page.locator('.brand .name').boundingBox();
+    const toggle = await page.locator('.theme-toggle').boundingBox();
+    expect(name.x + name.width).toBeLessThanOrEqual(toggle.x);
+  }
+});
+
+test('short desktop window keeps the active TOC item visible', async ({ page, isMobile }) => {
+  test.skip(isMobile);
+  await page.setViewportSize({ width: 1366, height: 650 });
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  const active = page.locator('.toc-sub[href="#op-cnn-attention"]');
+  await expect(active).toHaveClass(/is-active/);
+  await expect(active).toBeInViewport();
+});
+
+test('Esc on drawer returns focus to menu button; content inert while open', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/');
+  await page.click('.menu-btn');
+  await expect(page.locator('main')).toHaveAttribute('inert', '');
+  await page.locator('.toc-sub[href="#k8s"]').focus();
+  await page.keyboard.press('Escape');
+  await expect(page.locator('.menu-btn')).toBeFocused();
+  await expect(page.locator('main')).not.toHaveAttribute('inert', /.*/);
+});
+
+test('enlarged diagram fills the phone screen', async ({ page, isMobile }) => {
+  test.skip(!isMobile);
+  await page.goto('/');
+  await page.click('#avc .diagram-expand');
+  const box = await page.locator('dialog[open]').boundingBox();
+  expect(box.width).toBeGreaterThanOrEqual(388);
+  expect(box.height).toBeGreaterThanOrEqual(800);
+});
+
+test.describe('without JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('mobile still shows contact links and contents', async ({ page, isMobile }) => {
+    test.skip(!isMobile);
+    await page.goto('/');
+    await expect(page.locator('.menu-btn')).toBeHidden();
+    await expect(page.locator('.links a').first()).toBeVisible();
+    await expect(page.locator('.toc-top').first()).toBeVisible();
+  });
+});
+
 test('enlarge button does not cover diagram content', async ({ page }) => {
   await page.goto('/');
   const btn = await page.locator('#avc .diagram-expand').boundingBox();
