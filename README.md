@@ -43,6 +43,18 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.
 - Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.
 
+## Agent Skills
+
+### tw-salary · Agent Skill, Personal Open Source
+*Taiwan listed-company salary lookup · MIT · Dec 2026*
+
+- **Purpose:** ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.
+- **Data source:** Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.
+- **Works with:** any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.
+- **Repository:** [github.com/MinKuanIsHere/tw-salary-skill](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+
+![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
+
 ## Skills
 
 - **Programming:** Python, SQL, C/C++, JavaScript

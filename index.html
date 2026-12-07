@@ -316,6 +316,8 @@
       <a class="toc-sub" href="#infoweaver">InfoWeaver (RAG)</a>
       <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#k8s">Compose → K8s</a>
+      <a class="toc-top" href="#agent-skills">Agent Skills</a>
+      <a class="toc-sub" href="#tw-salary">tw-salary</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
@@ -584,6 +586,35 @@
                 <p class="slide-title">Troubleshooting: Replicas Not Spread Across Nodes</p>
                 <div class="paper"><img src="images/slides/k8s-troubleshooting.svg" alt="Troubleshooting: Replicas Not Spread Across Nodes" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">Prove each layer before guessing: placement → scheduler decision → rollout behaviour</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="agent-skills" class="sec">
+        <h2>Agent Skills</h2>
+        <article id="tw-salary" class="project">
+          <p class="cat">Agent Skill · Personal Open Source</p>
+          <h3>tw-salary</h3>
+          <p class="role">Taiwan listed-company salary lookup · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Purpose:</b> ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.</li>
+            <li><b>Data source:</b> Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.</li>
+            <li><b>Works with:</b> any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.</li>
+            <li><b>Repository:</b> <a href="https://github.com/MinKuanIsHere/tw-salary-skill" target="_blank" rel="noopener">github.com/MinKuanIsHere/tw-salary-skill</a> · MIT license</li>
+          </ul>
+          <div class="carousel" data-count="1" role="region" aria-label="tw-salary example result">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge example result">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Example result: median salary of five listed companies, ROC 110–114</p>
+                <div class="paper"><img src="images/skills/tw-salary-median.svg" alt="Line chart of median annual salary for full-time non-managerial employees, ROC years 110 to 114 (2021 to 2025), in NT$10,000. MediaTek 399.2 to 355.2, Realtek 327.0 to 319.3, TSMC 185.1 to 316.2, Phison 217.6 to 246.9, Foxconn 182.9 to 202.8." width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Data from MOPS, retrieved 2026-12-07 · Foxconn is in a different industry from the other four</figcaption>
               </figure>
             </div>
           </div>
