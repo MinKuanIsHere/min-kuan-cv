@@ -18,23 +18,24 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ## Projects
 
 ### AI Fan-Selection Agent · Industry Project, 奇鋐 AVC
-*Technical Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026*
+*Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026*
 
 - Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).
 - Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.
 - Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).
 
-### Medical RAG · Research Collaboration, 台北榮總眼科部 Taipei VGH Ophthalmology
-*RAG Developer · Feb 2025 – Oct 2025*
-
-- Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.
-- Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model (team: 593 scenarios, <2% hallucination, 85% summary precision).
-
 ### InfoWeaver (RAG) · Master's Thesis, National Yang Ming Chiao Tung University
 *Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026*
 
-- Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).
-- Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.
+- Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captions (gemma-4-26B-A4B-it) and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual), embedded with bge-m3 into pgvector.
+- Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.
+- Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).
+
+### Medical RAG · Research Collaboration, 台北榮總眼科部 Taipei VGH Ophthalmology
+*RAG Developer · Feb 2025 – Oct 2025*
+
+- Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.
+- Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.
 
 ### Compose → K8s · Side Project, KnowledgeDeck
 *Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026*
@@ -45,7 +46,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ## Skills
 
 - **Programming:** Python, SQL, C/C++, JavaScript
-- **AI / LLM:** LLM, RAG, AI Agents, LangChain, LangGraph, Model Context Protocol (MCP), PyTorch, Fine-tuning (LoRA, LLaMA-Factory), vLLM, Ollama, Model Serving, Inference Optimization (KV Cache, Continuous Batching)
+- **AI / LLM:** LLM, RAG, AI Agents, LangChain, LangGraph, Model Context Protocol (MCP), Hermes agent, VLM, PyTorch, Fine-tuning (LoRA, LLaMA-Factory), vLLM, Ollama, Model Serving, Inference Optimization (KV Cache, Continuous Batching)
 - **Backend:** FastAPI, Django, Django Ninja, Celery, REST APIs, Redis, MinIO
 - **Data:** Vector Search, Embeddings, Hybrid Search (BM25), pgvector, FAISS, Qdrant, PostgreSQL
 - **DevOps:** Linux, Docker, Kubernetes, Helm, Prometheus, Grafana, CI/CD (GitHub, GitLab), Git, Claude Code, Codex CLI, Cursor (Grok Build)

@@ -313,8 +313,8 @@
       <a class="toc-sub" href="#skills">Skills</a>
       <a class="toc-top" href="#projects">Projects</a>
       <a class="toc-sub" href="#avc">AI Fan-Selection Agent</a>
-      <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#infoweaver">InfoWeaver (RAG)</a>
+      <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#k8s">Compose → K8s</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
@@ -383,7 +383,7 @@
           </div>
           <div class="group">
             <p class="group-name">AI / LLM</p>
-            <ul class="tags"><li>LLM</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>PyTorch</li><li>Fine-tuning (LoRA, LLaMA-Factory)</li><li>vLLM</li><li>Ollama</li><li>Model Serving</li><li>Inference Optimization (KV Cache, Continuous Batching)</li></ul>
+            <ul class="tags"><li>LLM</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>Hermes agent</li><li>VLM</li><li>PyTorch</li><li>Fine-tuning (LoRA, LLaMA-Factory)</li><li>vLLM</li><li>Ollama</li><li>Model Serving</li><li>Inference Optimization (KV Cache, Continuous Batching)</li></ul>
           </div>
           <div class="group">
             <p class="group-name">Backend</p>
@@ -409,7 +409,7 @@
         <article id="avc" class="project">
           <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
           <h3>AI Fan-Selection Agent</h3>
-          <p class="role">Technical Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026</p>
+          <p class="role">Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026</p>
           <div class="stats">
             <div class="stat"><b>~60×</b><small>workflow speedup, 10 min → 10 s</small></div>
             <div class="stat"><b>500+</b><small>fan models searchable</small></div>
@@ -459,35 +459,6 @@
           </div>
         </article>
 
-        <article id="medical-rag" class="project">
-          <p class="cat">Research Collaboration · <span lang="zh-Hant">台北榮總眼科部</span> Taipei VGH Ophthalmology</p>
-          <h3>Medical RAG</h3>
-          <p class="role">RAG Developer · Feb 2025 – Oct 2025</p>
-          <div class="stats">
-            <div class="stat"><b>593</b><small>clinical scenarios</small></div>
-            <div class="stat hl"><b>&lt;2%</b><small>hallucination rate</small></div>
-            <div class="stat"><b>85%</b><small>summary precision</small></div>
-          </div>
-          <ul class="bullets">
-            <li>Built the knowledge base for a medical chatbot (LINE) from NHI rules, drugs, health education, SOPs and books, with FAISS + BM25 retrieval fused by RRF.</li>
-            <li>Fine-tuned with LoRA (PyTorch / LLaMA-Factory) on 500 physician-labeled replies to mimic physician tone; physician feedback refined both the knowledge base and the model.</li>
-          </ul>
-          <div class="carousel" data-count="1" role="region" aria-label="Medical RAG slide">
-            <div class="car-head">
-              <div class="car-nav">
-                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
-              </div>
-            </div>
-            <div class="track">
-              <figure class="slide">
-                <p class="slide-title">Improving Medical RAG Through Physician Feedback</p>
-                <div class="paper"><img src="images/slides/medical-rag.svg" alt="Improving Medical RAG Through Physician Feedback" width="1200" height="510" loading="lazy"></div>
-                <figcaption class="slide-foot">Team-level evaluation · Metric definitions not independently verified</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-
         <article id="infoweaver" class="project">
           <p class="cat">Master's Thesis · National Yang Ming Chiao Tung University</p>
           <h3>InfoWeaver (RAG)</h3>
@@ -498,34 +469,78 @@
             <div class="stat"><b>−69.3%</b><small>latency</small></div>
           </div>
           <ul class="bullets">
-            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captioning and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual).</li>
-            <li>Built Hermes agent evidence search on vLLM that retrieves from pgvector, expands along links, ranks by text, path and source, and cites validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than Agentic RAG.</li>
+            <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captions (gemma-4-26B-A4B-it) and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual), embedded with bge-m3 into pgvector.</li>
+            <li>Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.</li>
+            <li>Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).</li>
           </ul>
-          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
+          <div class="carousel" data-count="4" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 3</span>
+                <span class="car-count" aria-live="polite">1 / 4</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 3">
+              <figure class="slide" aria-label="Slide 1 of 4">
                 <p class="slide-title">Answering Questions That Span Multiple Files</p>
                 <div class="paper"><img src="images/slides/infoweaver-intro.svg" alt="Answering Questions That Span Multiple Files" width="1200" height="510" loading="lazy"></div>
-                <figcaption class="slide-foot">21 formats · 1,900+ files · 40 GB+ · Public benchmark · 521 questions · vs. Agentic RAG</figcaption>
+                <figcaption class="slide-foot">21 formats · 1,900+ files · 40 GB+ · Public benchmark · 521 questions · vs. Agentic RAG (original Hermes agent)</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 2 of 3">
+              <figure class="slide" aria-label="Slide 2 of 4">
                 <p class="slide-title">Connecting Evidence Across Data Formats</p>
                 <div class="paper"><img src="images/slides/infoweaver-evidence.svg" alt="Connecting Evidence Across Data Formats" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">Illustrative example · My contribution: artifact design, link graph, bounded evidence search, evaluation</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 3">
+              <figure class="slide" aria-label="Slide 3 of 4">
                 <p class="slide-title">Higher Accuracy with Fewer Tokens</p>
                 <div class="paper"><img src="images/slides/infoweaver-results.svg" alt="Higher Accuracy with Fewer Tokens" width="1200" height="510" loading="lazy"></div>
-                <figcaption class="slide-foot">521 questions · Thesis evaluation settings · Up and left is better</figcaption>
+                <figcaption class="slide-foot">521 questions · Thesis evaluation settings · Up and left is better · judge: gpt-oss-120b</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 4">
+                <p class="slide-title">Retrieval Quality: Text vs Media</p>
+                <div class="paper"><img src="images/slides/infoweaver-retrieval.svg" alt="Retrieval Quality: Text vs Media" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Gold files used for scoring only</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+
+        <article id="medical-rag" class="project">
+          <p class="cat">Research Collaboration · <span lang="zh-Hant">台北榮總眼科部</span> Taipei VGH Ophthalmology</p>
+          <h3>Medical RAG</h3>
+          <p class="role">RAG Developer · Feb 2025 – Oct 2025</p>
+          <div class="stats">
+            <div class="stat hl"><b>87.6%</b><small>citation recall, on par with GPT-4o-mini</small></div>
+            <div class="stat"><b>61.2% → 12.5%</b><small>physician low scores after judge alignment</small></div>
+            <div class="stat"><b>58 / 74</b><small>patients agree (78.4%), IRB survey</small></div>
+          </div>
+          <ul class="bullets">
+            <li>Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.</li>
+            <li>Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.</li>
+          </ul>
+          <div class="carousel" data-count="2" role="region" aria-roledescription="carousel" aria-label="Medical RAG slides">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 2</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 2">
+                <p class="slide-title">An Ophthalmology Chatbot Physicians Can Trust</p>
+                <div class="paper"><img src="images/slides/medical-architecture.svg" alt="An Ophthalmology Chatbot Physicians Can Trust" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Taipei Veterans General Hospital · Ophthalmology · LINE chatbot</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 2">
+                <p class="slide-title">Citation Accuracy on Par with GPT-4o-mini</p>
+                <div class="paper"><img src="images/slides/medical-results.svg" alt="Citation Accuracy on Par with GPT-4o-mini" width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Judge and citation scores: pre-IRB experiments · Survey: IRB-approved, real patient use</figcaption>
               </figure>
             </div>
           </div>
