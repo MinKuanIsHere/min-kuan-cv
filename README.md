@@ -48,10 +48,12 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ### tw-salary · Agent Skill, Personal Open Source
 *Taiwan listed-company salary lookup · MIT · Dec 2026*
 
-- Built an Agent Skill (open SKILL.md standard) that looks up historical salary data of TWSE/TPEx-listed companies from the Market Observation Post System and the exchange OpenAPIs: median and average pay of full-time non-managerial employees since ROC 107 (2018), industry peer average and rank, benefit expenses and gender pay (from ROC 114), with multi-company comparison.
-- Packaged as a `tw-salary/` folder: a SKILL.md that defines when the skill triggers, the response format and the data caveats, plus a Python standard-library script with automatic caching. It also runs as a command-line tool with JSON output for agents without skill support.
-- Documented install paths for Claude Code, Codex, Gemini CLI, GitHub Copilot and Hermes Agent, including network access for sandboxed agents; English and Traditional Chinese READMEs.
-- [GitHub](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+- **Purpose:** ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.
+- **Data source:** Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.
+- **Works with:** any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.
+- **Repository:** [github.com/MinKuanIsHere/tw-salary-skill](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+
+![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
 
 ## Skills
 
