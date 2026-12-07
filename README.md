@@ -43,6 +43,16 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.
 - Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.
 
+## Agent Skills
+
+### tw-salary · Agent Skill, Personal Open Source
+*Taiwan listed-company salary lookup · MIT · Dec 2026*
+
+- Built an Agent Skill (open SKILL.md standard) that looks up historical salary data of TWSE/TPEx-listed companies from the Market Observation Post System and the exchange OpenAPIs: median and average pay of full-time non-managerial employees since ROC 107 (2018), industry peer average and rank, benefit expenses and gender pay (from ROC 114), with multi-company comparison.
+- Packaged as a `tw-salary/` folder: a SKILL.md that defines when the skill triggers, the response format and the data caveats, plus a Python standard-library script with automatic caching. It also runs as a command-line tool with JSON output for agents without skill support.
+- Documented install paths for Claude Code, Codex, Gemini CLI, GitHub Copilot and Hermes Agent, including network access for sandboxed agents; English and Traditional Chinese READMEs.
+- [GitHub](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+
 ## Skills
 
 - **Programming:** Python, SQL, C/C++, JavaScript

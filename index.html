@@ -316,6 +316,8 @@
       <a class="toc-sub" href="#infoweaver">InfoWeaver (RAG)</a>
       <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#k8s">Compose → K8s</a>
+      <a class="toc-top" href="#agent-skills">Agent Skills</a>
+      <a class="toc-sub" href="#tw-salary">tw-salary</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
@@ -587,6 +589,21 @@
               </figure>
             </div>
           </div>
+        </article>
+      </section>
+
+      <section id="agent-skills" class="sec">
+        <h2>Agent Skills</h2>
+        <article id="tw-salary" class="project">
+          <p class="cat">Agent Skill · Personal Open Source</p>
+          <h3>tw-salary</h3>
+          <p class="role">Taiwan listed-company salary lookup · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li>Built an Agent Skill (open SKILL.md standard) that looks up historical salary data of TWSE/TPEx-listed companies from the Market Observation Post System and the exchange OpenAPIs: median and average pay of full-time non-managerial employees since ROC 107 (2018), industry peer average and rank, benefit expenses and gender pay (from ROC 114), with multi-company comparison.</li>
+            <li>Packaged as a <code>tw-salary/</code> folder: a SKILL.md that defines when the skill triggers, the response format and the data caveats, plus a Python standard-library script with automatic caching. It also runs as a command-line tool with JSON output for agents without skill support.</li>
+            <li>Documented install paths for Claude Code, Codex, Gemini CLI, GitHub Copilot and Hermes Agent, including network access for sandboxed agents; English and Traditional Chinese READMEs.</li>
+            <li><a href="https://github.com/MinKuanIsHere/tw-salary-skill" target="_blank" rel="noopener">GitHub</a> · MIT license</li>
+          </ul>
         </article>
       </section>
 
