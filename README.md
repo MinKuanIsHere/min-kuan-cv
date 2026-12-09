@@ -55,6 +55,18 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
 
+### ci-triage · Agent Skill, Personal Open Source
+*GitHub Actions failure triage · MIT · Dec 2026*
+
+- **Purpose:** when a GitHub Actions run fails, deterministic code reads the checks, job logs and diff and hands Claude Code compact JSON evidence instead of raw logs; a proof of concept of Cloudflare's System 1 / System 2 split.
+- **Benchmark:** 13 failures (10 injected, 3 real PRs), 117 runs with Claude Haiku 5.5; median input tokens −38% (132k to 82k), cost −43%, answer correctness 91–92% in every group. One model, one session, a small author-built benchmark.
+- **Works with:** agents that support the open SKILL.md standard, built here for Claude Code; needs the `gh` CLI and Python.
+- **Repository:** [github.com/MinKuanIsHere/ci-triage-skill](https://github.com/MinKuanIsHere/ci-triage-skill) · MIT license
+
+![How the ci-triage skill splits the work](images/skills/ci-triage-diagram_architecture.png)
+
+![Tokens and cost fell; accuracy was similar](images/skills/ci-triage-fig1_summary.png)
+
 ## Skills
 
 - **Programming:** Python, SQL, C/C++, JavaScript
