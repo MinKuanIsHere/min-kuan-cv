@@ -76,7 +76,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Design:** the MCP server checks the JWT, filters `tools/list` by role (API-level RBAC), enforces store and region scope (row level), masks personal and cost fields (column level), audit-logs every call, and reaches three retail databases through a `SELECT`-only account.
 - **Results:** 8/8 hypotheses supported; 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, 181/181 automated tests, 0 misplaced results in 200 parallel mixed-role requests, and 10/10 golden questions answered without invented numbers (Claude Haiku 5.5).
 - **Scope:** synthetic data only (2 regions, 6 stores, 200 items, 90 days); validates an access-control design, not a production product.
-- **Links:** [github.com/MinKuanIsHere/RetailLens-MCP](https://github.com/MinKuanIsHere/RetailLens-MCP) · [validation report](https://minkuanishere.github.io/RetailLens-MCP/report/report.html) · MIT license
+- **Links:** [github.com/MinKuanIsHere/RetailLens-MCP](https://github.com/MinKuanIsHere/RetailLens-MCP) · validation report ([English](https://minkuanishere.github.io/RetailLens-MCP/report/report.html) · [繁體中文](https://minkuanishere.github.io/RetailLens-MCP/report/report.zh-TW.html)) · MIT license
 
 ![RetailLens MCP architecture](images/experiments/retaillens-architecture.png)
 
@@ -93,7 +93,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Method:** paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.
 - **Results:** recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p < 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.
 - **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.
-- **Links:** [github.com/MinKuanIsHere/litellm-guardrail-lab](https://github.com/MinKuanIsHere/litellm-guardrail-lab) · [full report](https://minkuanishere.github.io/litellm-guardrail-lab/report.html) · MIT license
+- **Links:** [github.com/MinKuanIsHere/litellm-guardrail-lab](https://github.com/MinKuanIsHere/litellm-guardrail-lab) · full report ([English](https://minkuanishere.github.io/litellm-guardrail-lab/report.html) · [繁體中文](https://minkuanishere.github.io/litellm-guardrail-lab/report.zh-TW.html)) · MIT license
 
 ![LiteLLM Guardrail Lab architecture](images/experiments/guardrail-architecture.svg)
 
