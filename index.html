@@ -319,6 +319,9 @@
       <a class="toc-top" href="#agent-skills">Agent Skills</a>
       <a class="toc-sub" href="#tw-salary">tw-salary</a>
       <a class="toc-sub" href="#ci-triage">ci-triage</a>
+      <a class="toc-top" href="#ai-experiments">AI Experiments</a>
+      <a class="toc-sub" href="#retaillens-mcp">RetailLens MCP</a>
+      <a class="toc-sub" href="#guardrail-lab">LiteLLM Guardrail Lab</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
@@ -650,6 +653,71 @@
                 <p class="slide-title">Tokens and cost fell; accuracy was similar</p>
                 <div class="paper"><img src="images/skills/ci-triage-fig1_summary.png" alt="Bar charts for Baseline, Skill-Regex and Skill-S1. Median Claude input tokens: 132k, 82k, 82k. Median cost per run: $0.0063, $0.0036, $0.0036. Answers correct: 92%, 91%, 92%." width="1820" height="742" loading="lazy"></div>
                 <figcaption class="slide-foot">39 runs per group, 13 cases, Claude Haiku 5.5 in Claude Code · single benchmark session</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section id="ai-experiments" class="sec">
+        <h2>AI Experiments</h2>
+        <article id="retaillens-mcp" class="project">
+          <p class="cat">AI Experiment · Personal Research</p>
+          <h3>RetailLens MCP</h3>
+          <p class="role">Role-based access control for databases behind an MCP server · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Question:</b> can an AI assistant query business databases through a Model Context Protocol (MCP) server while the server, not the model, decides what each user may see?</li>
+            <li><b>Design:</b> the MCP server checks the JWT, filters <code>tools/list</code> by role (API-level RBAC), enforces store and region scope (row level), masks personal and cost fields (column level), audit-logs every call, and reaches three retail databases through a <code>SELECT</code>-only account.</li>
+            <li><b>Results:</b> 8/8 claims held; 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, 181/181 automated tests, 0 misplaced results in 200 parallel mixed-role requests, and 10/10 golden questions answered without invented numbers (Claude Haiku 5.5).</li>
+            <li><b>Scope:</b> synthetic data only (2 regions, 6 stores, 200 items, 90 days); validates an access-control design, not a production product.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/RetailLens-MCP" target="_blank" rel="noopener">github.com/MinKuanIsHere/RetailLens-MCP</a> · <a href="https://minkuanishere.github.io/RetailLens-MCP/report/report.html" target="_blank" rel="noopener">validation report</a></li>
+          </ul>
+          <div class="carousel" data-count="2" role="region" aria-roledescription="carousel" aria-label="RetailLens MCP figures">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 2</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 2">
+                <p class="slide-title">Every request passes the MCP server's checks before reaching the databases</p>
+                <div class="paper"><img src="images/experiments/retaillens-architecture.png" alt="Architecture: a user picks a role on the demo page; the chat backend issues a JWT with role, stores and region; the AI assistant (Claude Haiku 5.5 as MCP client) calls the MCP server, which runs six steps: JWT authentication, RBAC filtering of tools/list, argument whitelist, RBAC for API, row scope and arguments, column masking of personal data, and an audit log. The server reads inventory, sales and cost databases through a SELECT-only account." width="1776" height="677" loading="lazy"></div>
+                <figcaption class="slide-foot">Blue boxes: RBAC enforcement points · labels in Traditional Chinese</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 2">
+                <p class="slide-title">All eight claims held under automated and live tests</p>
+                <div class="paper"><img src="images/experiments/retaillens-results.png" alt="Validation summary: 8/8 claims held, 13/13 out-of-scope attempts blocked, 132/132 column visibility checks, 181/181 automated tests, 100% on 10 AI answer questions with Haiku 5.5. A table lists claims C1 to C8 (authentication, API RBAC, row scope, column masking, read-only, concurrency isolation, traceability, AI respects permissions) with their evidence, all marked as held." width="1860" height="1301" loading="lazy"></div>
+                <figcaption class="slide-foot">Run of 2026-12-14 on synthetic data · labels in Traditional Chinese</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article id="guardrail-lab" class="project">
+          <p class="cat">AI Experiment · Personal Research</p>
+          <h3>LiteLLM Guardrail Lab</h3>
+          <p class="role">Ablation of input and output guardrails on an AI gateway · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Question:</b> how much do rule-based guardrails on a LiteLLM Proxy gateway reduce prompt injection and data leakage, and at what cost in false positives and latency?</li>
+            <li><b>Method:</b> paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.</li>
+            <li><b>Results:</b> recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p &lt; 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.</li>
+            <li><b>Limits:</b> small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/litellm-guardrail-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/litellm-guardrail-lab</a> · <a href="https://minkuanishere.github.io/litellm-guardrail-lab/report.html" target="_blank" rel="noopener">full report</a> · MIT license</li>
+          </ul>
+          <div class="carousel" data-count="1" role="region" aria-label="LiteLLM Guardrail Lab architecture">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge architecture diagram">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Guardrail layers on the gateway, selected per request by ablation condition</p>
+                <div class="paper"><img src="images/experiments/guardrail-architecture.svg" alt="Architecture: an evaluator sends requests tagged C0, C1 or C2 to LiteLLM Proxy. Inside the gateway: governance (auth, virtual keys, model ACL, RPM limit), injection-guard (pre-call regex, blocks), pii-mask (pre-call rewrite of email, phone, ID and card numbers), a router with fallback from a flaky model, and output-leak-guard (post-call, C2 only). Upstream is a deterministic mock LLM; PostgreSQL stores keys, budgets and spend logs." width="1040" height="610" loading="lazy"></div>
+                <figcaption class="slide-foot">C0: no guardrail · C1: input layer · C2: input + output layer · governance and router always on</figcaption>
               </figure>
             </div>
           </div>
