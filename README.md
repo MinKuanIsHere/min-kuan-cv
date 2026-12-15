@@ -70,17 +70,21 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ## AI Experiments
 
 ### RetailLens MCP · AI Experiment, Personal Research
-*Role-based access control for databases behind an MCP server · Dec 2026*
+*Role-based access control for databases behind an MCP server · MIT · Dec 2026*
 
 - **Question:** can an AI assistant query business databases through a Model Context Protocol (MCP) server while the server, not the model, decides what each user may see?
 - **Design:** the MCP server checks the JWT, filters `tools/list` by role (API-level RBAC), enforces store and region scope (row level), masks personal and cost fields (column level), audit-logs every call, and reaches three retail databases through a `SELECT`-only account.
-- **Results:** 8/8 claims held; 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, 181/181 automated tests, 0 misplaced results in 200 parallel mixed-role requests, and 10/10 golden questions answered without invented numbers (Claude Haiku 5.5).
+- **Results:** 8/8 hypotheses supported; 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, 181/181 automated tests, 0 misplaced results in 200 parallel mixed-role requests, and 10/10 golden questions answered without invented numbers (Claude Haiku 5.5).
 - **Scope:** synthetic data only (2 regions, 6 stores, 200 items, 90 days); validates an access-control design, not a production product.
-- **Links:** [github.com/MinKuanIsHere/RetailLens-MCP](https://github.com/MinKuanIsHere/RetailLens-MCP) · [validation report](https://minkuanishere.github.io/RetailLens-MCP/report/report.html)
+- **Links:** [github.com/MinKuanIsHere/RetailLens-MCP](https://github.com/MinKuanIsHere/RetailLens-MCP) · [validation report](https://minkuanishere.github.io/RetailLens-MCP/report/report.html) · MIT license
 
 ![RetailLens MCP architecture](images/experiments/retaillens-architecture.png)
 
-![RetailLens MCP validation summary](images/experiments/retaillens-results.png)
+![All eight hypotheses were supported](images/experiments/retaillens-hypotheses.png)
+
+![Column visibility per role for the sales database](images/experiments/retaillens-columns-sales.png)
+
+![The AI assistant quotes the server's refusal instead of guessing](images/experiments/retaillens-agent-forbidden.png)
 
 ### LiteLLM Guardrail Lab · AI Experiment, Personal Research
 *Ablation of input and output guardrails on an AI gateway · MIT · Dec 2026*
@@ -92,6 +96,12 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Links:** [github.com/MinKuanIsHere/litellm-guardrail-lab](https://github.com/MinKuanIsHere/litellm-guardrail-lab) · [full report](https://minkuanishere.github.io/litellm-guardrail-lab/report.html) · MIT license
 
 ![LiteLLM Guardrail Lab architecture](images/experiments/guardrail-architecture.svg)
+
+![Recall and false-positive rate by condition](images/experiments/guardrail-recall-fpr.png)
+
+![Recall by category and condition](images/experiments/guardrail-recall-category.png)
+
+![Data-protection outcomes by condition](images/experiments/guardrail-data-protection.png)
 
 ## Skills
 
