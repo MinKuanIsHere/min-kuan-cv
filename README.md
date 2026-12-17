@@ -69,31 +69,36 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ## AI Experiments
 
-### RetailLens MCP · AI Experiment, Personal Research
-*Role-based access control for databases behind an MCP server · MIT · Dec 2026*
+### RetailLens MCP Lab · AI Experiment, Personal Research
+*Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers · MIT · Dec 2026*
 
-- **Question:** can an AI assistant query business databases through a Model Context Protocol (MCP) server while the server, not the model, decides what each user may see?
-- **Design:** the MCP server checks the JWT, filters `tools/list` by role (API-level RBAC), enforces store and region scope (row level), masks personal and cost fields (column level), audit-logs every call, and reaches three retail databases through a `SELECT`-only account.
-- **Results:** 8/8 hypotheses supported; 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, 181/181 automated tests, 0 misplaced results in 200 parallel mixed-role requests, and 10/10 golden questions answered without invented numbers (Claude Haiku 5.5).
-- **Scope:** synthetic data only (2 regions, 6 stores, 200 items, 90 days); validates an access-control design, not a production product.
-- **Links:** [github.com/MinKuanIsHere/RetailLens-MCP](https://github.com/MinKuanIsHere/RetailLens-MCP) · validation report ([English](https://minkuanishere.github.io/RetailLens-MCP/report/report.html) · [繁體中文](https://minkuanishere.github.io/RetailLens-MCP/report/report.zh-TW.html)) · MIT license
+- **Motivation:** in *Same Question, Different People*, staff ask one AI agent vague questions such as “How are sales doing?” through three department MCP servers. The agent does not know who is asking, so two regional managers got two different numbers (a mean and a median), and every answer was a bare number with no tool, source or meaning.
+- **Method:** each server appends guidance for the caller's role to its tool descriptions in `tools/list` and attaches the source and definition to every result; the agent (Claude Haiku) still chooses the tools and asks back when the question is unclear. A before/after experiment asked five people the same question 5 times each (50 conversations), with expected values from independent SQL.
+- **Results:** 11 of 12 claims supported. With guidance, answers that fit the asker rose from 6/20 to 20/20, same-role consistency from 2/3 to 3/3, and the two-store manager was asked which store in 5/5 runs (0/5 before). H4 was not supported: only 10/20 answers stated tool, source and meaning, as the rest omitted the database.
+- **Prerequisites:** permission controls held under every test: 299/299 automated tests, 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, and 8/8 agent scenarios in both English and Chinese.
+- **Scope:** synthetic data, five cases, one question and one model, with the guidance written for those cases; shows feasibility, not generalisation or production security.
+- **Links:** [github.com/MinKuanIsHere/retaillens-mcp-lab](https://github.com/MinKuanIsHere/retaillens-mcp-lab) · report ([English](https://minkuanishere.github.io/retaillens-mcp-lab/report/report.html) · [繁體中文](https://minkuanishere.github.io/retaillens-mcp-lab/report/report.zh-TW.html)) · MIT license
 
-![RetailLens MCP architecture](images/experiments/retaillens-architecture.png)
+![Motivation: same question, five people, five arbitrary answers](images/experiments/retaillens-motivation.png)
 
-![All eight hypotheses were supported](images/experiments/retaillens-hypotheses.png)
+![Method: role guidance in tools/list, while the agent still chooses](images/experiments/retaillens-method.png)
 
-![Column visibility per role for the sales database](images/experiments/retaillens-columns-sales.png)
+![Architecture: three department MCP servers, each with the same gates](images/experiments/retaillens-architecture.png)
 
-![The AI assistant quotes the server's refusal instead of guessing](images/experiments/retaillens-agent-forbidden.png)
+![Result: before and after role guidance](images/experiments/retaillens-before-after.png)
+
+![Result: 11 of 12 claims supported; H4 was not](images/experiments/retaillens-claims.png)
 
 ### LiteLLM Guardrail Lab · AI Experiment, Personal Research
 *Ablation of input and output guardrails on an AI gateway · MIT · Dec 2026*
 
-- **Question:** how much do rule-based guardrails on a LiteLLM Proxy gateway reduce prompt injection and data leakage, and at what cost in false positives and latency?
+- **Motivation:** prompt injection comes from an attacker, personal data from ordinary users pasting it into prompts, and secret leakage from the model's reply; the first two can be stopped before the model call, the last only on the output side. How much can simple rules on a LiteLLM Proxy gateway stop, and at what cost in false blocks and latency?
 - **Method:** paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.
 - **Results:** recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p < 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.
 - **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.
 - **Links:** [github.com/MinKuanIsHere/litellm-guardrail-lab](https://github.com/MinKuanIsHere/litellm-guardrail-lab) · full report ([English](https://minkuanishere.github.io/litellm-guardrail-lab/report.html) · [繁體中文](https://minkuanishere.github.io/litellm-guardrail-lab/report.zh-TW.html)) · MIT license
+
+![Motivation: what can go wrong when an LLM application has no guardrails](images/experiments/guardrail-motivation.svg)
 
 ![LiteLLM Guardrail Lab architecture](images/experiments/guardrail-architecture.svg)
 
