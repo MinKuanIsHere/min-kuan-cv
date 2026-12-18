@@ -317,8 +317,9 @@
       <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#k8s">Compose → K8s</a>
       <a class="toc-top" href="#agent-skills">Agent Skills</a>
-      <a class="toc-sub" href="#tw-salary">tw-salary</a>
+      <a class="toc-sub" href="#ai-experiment-study">ai-experiment-study</a>
       <a class="toc-sub" href="#ci-triage">ci-triage</a>
+      <a class="toc-sub" href="#tw-salary">tw-salary</a>
       <a class="toc-top" href="#ai-experiments">AI Experiments</a>
       <a class="toc-sub" href="#retaillens-mcp">RetailLens MCP Lab</a>
       <a class="toc-sub" href="#guardrail-lab">LiteLLM Guardrail Lab</a>
@@ -598,27 +599,28 @@
 
       <section id="agent-skills" class="sec">
         <h2>Agent Skills</h2>
-        <article id="tw-salary" class="project">
+        <article id="ai-experiment-study" class="project">
           <p class="cat">Agent Skill · Personal Open Source</p>
-          <h3>tw-salary</h3>
-          <p class="role">Taiwan listed-company salary lookup · MIT · Dec 2026</p>
+          <h3>ai-experiment-study</h3>
+          <p class="role">Small AI / agent ablation experiments with an academic-style report · MIT · Dec 2026</p>
           <ul class="bullets">
-            <li><b>Purpose:</b> ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.</li>
-            <li><b>Data source:</b> Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.</li>
-            <li><b>Works with:</b> any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.</li>
-            <li><b>Repository:</b> <a href="https://github.com/MinKuanIsHere/tw-salary-skill" target="_blank" rel="noopener">github.com/MinKuanIsHere/tw-salary-skill</a> · MIT license</li>
+            <li><b>Purpose:</b> turn a personal research question such as “does this guardrail actually help?” or “how often does the agent fail at X?” into a small, reproducible ablation experiment and an English README and HTML report, in hours to a few days.</li>
+            <li><b>Workflow:</b> 12 phases from intake to close-out (motivation, scope, design with conditions C0 → Cn, labeled dataset with benign controls, run, analysis, report), with six approval gates where the agent stops and waits; analysis uses Wilson 95% CIs, exact McNemar tests and error causes; optional Traditional Chinese version and GitHub Pages publishing.</li>
+            <li><b>Example:</b> distilled from <a href="#guardrail-lab">LiteLLM Guardrail Lab</a> in AI Experiments below.</li>
+            <li><b>Works with:</b> agents that read the SKILL.md format (Claude Code, Codex, Hermes Agent); the template scripts use only the Python standard library.</li>
+            <li><b>Repository:</b> <a href="https://github.com/MinKuanIsHere/ai-experiment-study" target="_blank" rel="noopener">github.com/MinKuanIsHere/ai-experiment-study</a> · MIT license</li>
           </ul>
-          <div class="carousel" data-count="1" role="region" aria-label="tw-salary example result">
+          <div class="carousel" data-count="1" role="region" aria-label="ai-experiment-study workflow">
             <div class="car-head">
               <div class="car-nav">
-                <button type="button" class="diagram-expand" aria-label="Enlarge example result">Enlarge</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge workflow diagram">Enlarge</button>
               </div>
             </div>
             <div class="track">
               <figure class="slide">
-                <p class="slide-title">Example result: median salary of five listed companies, ROC 110–114</p>
-                <div class="paper"><img src="images/skills/tw-salary-median.svg" alt="Line chart of median annual salary for full-time non-managerial employees, ROC years 110 to 114 (2021 to 2025), in NT$10,000. MediaTek 399.2 to 355.2, Realtek 327.0 to 319.3, TSMC 185.1 to 316.2, Phison 217.6 to 246.9, Foxconn 182.9 to 202.8." width="1200" height="510" loading="lazy"></div>
-                <figcaption class="slide-foot">Data from MOPS, retrieved 2026-12-07 · Foxconn is in a different industry from the other four</figcaption>
+                <p class="slide-title">Workflow: 12 phases with six approval gates</p>
+                <div class="paper"><img src="images/skills/ai-experiment-study-workflow.svg" alt="ai-experiment-study workflow in 12 phases: intake (Gate A), background check, motivation (Gate B), scope, design with research questions and conditions C0 to Cn (Gate C), dataset with benign controls and a holdout split, run, analysis with Wilson CIs, McNemar tests and error causes, report as README and HTML (Gate D), optional Traditional Chinese version (Gate E), optional publishing to GitHub and GitHub Pages (Gate F), and close-out with next studies." width="1000" height="440" loading="lazy"></div>
+                <figcaption class="slide-foot">At each gate the agent stops and waits for approval · dashed: optional phases</figcaption>
               </figure>
             </div>
           </div>
@@ -653,6 +655,31 @@
                 <p class="slide-title">Tokens and cost fell; accuracy was similar</p>
                 <div class="paper"><img src="images/skills/ci-triage-fig1_summary.png" alt="Bar charts for Baseline, Skill-Regex and Skill-S1. Median Claude input tokens: 132k, 82k, 82k. Median cost per run: $0.0063, $0.0036, $0.0036. Answers correct: 92%, 91%, 92%." width="1820" height="742" loading="lazy"></div>
                 <figcaption class="slide-foot">39 runs per group, 13 cases, Claude Haiku 5.5 in Claude Code · single benchmark session</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article id="tw-salary" class="project">
+          <p class="cat">Agent Skill · Personal Open Source</p>
+          <h3>tw-salary</h3>
+          <p class="role">Taiwan listed-company salary lookup · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Purpose:</b> ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.</li>
+            <li><b>Data source:</b> Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.</li>
+            <li><b>Works with:</b> any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.</li>
+            <li><b>Repository:</b> <a href="https://github.com/MinKuanIsHere/tw-salary-skill" target="_blank" rel="noopener">github.com/MinKuanIsHere/tw-salary-skill</a> · MIT license</li>
+          </ul>
+          <div class="carousel" data-count="1" role="region" aria-label="tw-salary example result">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge example result">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Example result: median salary of five listed companies, ROC 110–114</p>
+                <div class="paper"><img src="images/skills/tw-salary-median.svg" alt="Line chart of median annual salary for full-time non-managerial employees, ROC years 110 to 114 (2021 to 2025), in NT$10,000. MediaTek 399.2 to 355.2, Realtek 327.0 to 319.3, TSMC 185.1 to 316.2, Phison 217.6 to 246.9, Foxconn 182.9 to 202.8." width="1200" height="510" loading="lazy"></div>
+                <figcaption class="slide-foot">Data from MOPS, retrieved 2026-12-07 · Foxconn is in a different industry from the other four</figcaption>
               </figure>
             </div>
           </div>
