@@ -45,15 +45,16 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ## Agent Skills
 
-### tw-salary · Agent Skill, Personal Open Source
-*Taiwan listed-company salary lookup · MIT · Dec 2026*
+### ai-experiment-study · Agent Skill, Personal Open Source
+*Small AI / agent ablation experiments with an academic-style report · MIT · Dec 2026*
 
-- **Purpose:** ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.
-- **Data source:** Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.
-- **Works with:** any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.
-- **Repository:** [github.com/MinKuanIsHere/tw-salary-skill](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+- **Purpose:** turn a personal research question such as “does this guardrail actually help?” or “how often does the agent fail at X?” into a small, reproducible ablation experiment and an English README and HTML report, in hours to a few days.
+- **Workflow:** 12 phases from intake to close-out (motivation, scope, design with conditions C0 → Cn, labeled dataset with benign controls, run, analysis, report), with six approval gates where the agent stops and waits; analysis uses Wilson 95% CIs, exact McNemar tests and error causes; optional Traditional Chinese version and GitHub Pages publishing.
+- **Example:** distilled from [LiteLLM Guardrail Lab](#litellm-guardrail-lab--ai-experiment-personal-research) in AI Experiments below.
+- **Works with:** agents that read the SKILL.md format (Claude Code, Codex, Hermes Agent); the template scripts use only the Python standard library.
+- **Repository:** [github.com/MinKuanIsHere/ai-experiment-study](https://github.com/MinKuanIsHere/ai-experiment-study) · MIT license
 
-![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
+![ai-experiment-study workflow: 12 phases with six approval gates](images/skills/ai-experiment-study-workflow.svg)
 
 ### ci-triage · Agent Skill, Personal Open Source
 *GitHub Actions failure triage · MIT · Dec 2026*
@@ -66,6 +67,16 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![How the ci-triage skill splits the work](images/skills/ci-triage-diagram_architecture.png)
 
 ![Tokens and cost fell; accuracy was similar](images/skills/ci-triage-fig1_summary.png)
+
+### tw-salary · Agent Skill, Personal Open Source
+*Taiwan listed-company salary lookup · MIT · Dec 2026*
+
+- **Purpose:** ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.
+- **Data source:** Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.
+- **Works with:** any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.
+- **Repository:** [github.com/MinKuanIsHere/tw-salary-skill](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
+
+![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
 
 ## AI Experiments
 
