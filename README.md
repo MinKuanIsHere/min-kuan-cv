@@ -78,6 +78,17 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ![Median salary of five listed companies, ROC 110–114](images/skills/tw-salary-median.svg)
 
+### meeting-record · Agent Skill, Personal Open Source
+*Traceable local meeting drafts for Obsidian · MIT · Dec 2026*
+
+- **Purpose:** turn meeting audio or an existing transcript into timestamped Obsidian minutes with a summary, topics, decisions, action items, categories and a searchable index.
+- **Traceable and local:** transcription runs on CPU with faster-whisper by default and audio is never uploaded unless you opt in; every decision and action item cites a transcript timestamp, missing owners or deadlines are marked unknown instead of invented, and notes stay drafts until a human approves them.
+- **Samples:** four public clips (three Mandarin AISHELL-4 meetings and a Guiyang dialect WIKITONGUES conversation) run end to end, shown on an Obsidian-style demo site.
+- **Works with:** built for Hermes Agent; the scripts also work from Claude Code or any agent that can run Python.
+- **Repository:** [github.com/MinKuanIsHere/meeting-record-skill](https://github.com/MinKuanIsHere/meeting-record-skill) · [live demo](https://minkuanishere.github.io/meeting-record-skill/) · MIT license (code)
+
+![Pipeline: from audio to a reviewed Obsidian note](images/skills/meeting-record-architecture.svg)
+
 ## AI Experiments
 
 ### RetailLens MCP Lab · AI Experiment, Personal Research
@@ -118,6 +129,26 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![Recall by category and condition](images/experiments/guardrail-recall-category.png)
 
 ![Data-protection outcomes by condition](images/experiments/guardrail-data-protection.png)
+
+### Ontology RAG Lab · AI Experiment, Personal Research
+*Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026*
+
+- **Motivation:** many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.
+- **Method:** seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.
+- **Results:** vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).
+- **Why:** questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.
+- **Scope:** one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.
+- **Links:** [github.com/MinKuanIsHere/ontology-rag-lab](https://github.com/MinKuanIsHere/ontology-rag-lab) · [report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+
+![Motivation: the answer is spread across documents](images/experiments/ontology-rag-motivation.svg)
+
+![Architecture: one protocol, seven retrieval pipelines](images/experiments/ontology-rag-architecture.svg)
+
+![Result: strict answer accuracy](images/experiments/ontology-rag-accuracy.svg)
+
+![Result: retrieval metrics](images/experiments/ontology-rag-retrieval.svg)
+
+![Why: where the graph context goes](images/experiments/ontology-rag-context.svg)
 
 ## Skills
 
