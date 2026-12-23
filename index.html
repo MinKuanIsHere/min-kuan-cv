@@ -482,6 +482,7 @@
             <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captions (gemma-4-26B-A4B-it) and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual), embedded with bge-m3 into pgvector.</li>
             <li>Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.</li>
             <li>Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).</li>
+            <li><b>Demo:</b> <a href="https://youtu.be/NCT7d0LYQk0" target="_blank" rel="noopener">demo video</a> (YouTube).</li>
           </ul>
           <div class="carousel" data-count="4" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
             <div class="car-head">
@@ -727,7 +728,7 @@
             <li><b>Results:</b> Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).</li>
             <li><b>Why:</b> 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.</li>
             <li><b>Scope:</b> one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.</li>
-            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · MIT license</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · <a href="https://youtu.be/hAbgQgK6DQA" target="_blank" rel="noopener">demo video</a> · MIT license</li>
           </ul>
           <div class="carousel" data-count="8" role="region" aria-roledescription="carousel" aria-label="Multi-RAG Lab figures">
             <div class="car-head">
