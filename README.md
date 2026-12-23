@@ -91,6 +91,52 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ## AI Experiments
 
+### Multi-RAG Lab · AI Experiment, Personal Research
+*Text, image and mixed RAG on uploaded documents: do page images beat extracted text? · MIT · Dec 2026*
+
+- **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?
+- **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.
+- **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions). Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
+- **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
+- **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
+- **Links:** [github.com/MinKuanIsHere/multi-rag-lab](https://github.com/MinKuanIsHere/multi-rag-lab) · report ([English](https://minkuanishere.github.io/multi-rag-lab/report.html) · [繁體中文](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html)) · [case demo](https://minkuanishere.github.io/multi-rag-lab/) · MIT license
+
+![Demo: text question on a slide deck without a text layer](images/experiments/multi-rag-case-text.jpg)
+
+![Demo: text + image question, finding the page is not enough](images/experiments/multi-rag-case-text-image.jpg)
+
+![Demo: image-only question, which page shows this image?](images/experiments/multi-rag-case-image.jpg)
+
+![Method: each method searches only its own index](images/experiments/multi-rag-pipeline.svg)
+
+![Architecture: one service, every model call through LiteLLM](images/experiments/multi-rag-system.svg)
+
+![Result: Hit@1, MRR and answer score by input type](images/experiments/multi-rag-accuracy.svg)
+
+![Result: Hit@1 after each retrieval stage](images/experiments/multi-rag-stages.svg)
+
+![Result: accuracy against input tokens](images/experiments/multi-rag-cost.svg)
+
+### Ontology RAG Lab · AI Experiment, Personal Research
+*Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026*
+
+- **Motivation:** many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.
+- **Method:** seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.
+- **Results:** vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).
+- **Why:** questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.
+- **Scope:** one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.
+- **Links:** [github.com/MinKuanIsHere/ontology-rag-lab](https://github.com/MinKuanIsHere/ontology-rag-lab) · [report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+
+![Motivation: the answer is spread across documents](images/experiments/ontology-rag-motivation.svg)
+
+![Architecture: one protocol, seven retrieval pipelines](images/experiments/ontology-rag-architecture.svg)
+
+![Result: strict answer accuracy](images/experiments/ontology-rag-accuracy.svg)
+
+![Result: retrieval metrics](images/experiments/ontology-rag-retrieval.svg)
+
+![Why: where the graph context goes](images/experiments/ontology-rag-context.svg)
+
 ### RetailLens MCP Lab · AI Experiment, Personal Research
 *Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers · MIT · Dec 2026*
 
@@ -129,26 +175,6 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![Recall by category and condition](images/experiments/guardrail-recall-category.png)
 
 ![Data-protection outcomes by condition](images/experiments/guardrail-data-protection.png)
-
-### Ontology RAG Lab · AI Experiment, Personal Research
-*Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026*
-
-- **Motivation:** many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.
-- **Method:** seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.
-- **Results:** vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).
-- **Why:** questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.
-- **Scope:** one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.
-- **Links:** [github.com/MinKuanIsHere/ontology-rag-lab](https://github.com/MinKuanIsHere/ontology-rag-lab) · [report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
-
-![Motivation: the answer is spread across documents](images/experiments/ontology-rag-motivation.svg)
-
-![Architecture: one protocol, seven retrieval pipelines](images/experiments/ontology-rag-architecture.svg)
-
-![Result: strict answer accuracy](images/experiments/ontology-rag-accuracy.svg)
-
-![Result: retrieval metrics](images/experiments/ontology-rag-retrieval.svg)
-
-![Why: where the graph context goes](images/experiments/ontology-rag-context.svg)
 
 ## Skills
 
