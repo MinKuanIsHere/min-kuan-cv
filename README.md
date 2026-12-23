@@ -96,7 +96,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 - **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?
 - **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.
-- **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions). Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
+- **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
 - **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
 - **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
 - **Links:** [github.com/MinKuanIsHere/multi-rag-lab](https://github.com/MinKuanIsHere/multi-rag-lab) · report ([English](https://minkuanishere.github.io/multi-rag-lab/report.html) · [繁體中文](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html)) · [case demo](https://minkuanishere.github.io/multi-rag-lab/) · MIT license
@@ -115,7 +115,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ![Result: Hit@1 after each retrieval stage](images/experiments/multi-rag-stages.svg)
 
-![Result: accuracy against input tokens](images/experiments/multi-rag-cost.svg)
+![Result: overall Hit@1 (all 100 questions) and answer score against input tokens](images/experiments/multi-rag-cost.svg)
 
 ### Ontology RAG Lab · AI Experiment, Personal Research
 *Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026*

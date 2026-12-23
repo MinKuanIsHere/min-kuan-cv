@@ -724,7 +724,7 @@
           <ul class="bullets">
             <li><b>Motivation:</b> inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?</li>
             <li><b>Method:</b> one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.</li>
-            <li><b>Results:</b> Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions). Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).</li>
+            <li><b>Results:</b> Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).</li>
             <li><b>Why:</b> 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.</li>
             <li><b>Scope:</b> one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.</li>
             <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · MIT license</li>
@@ -777,8 +777,8 @@
               </figure>
               <figure class="slide" aria-label="Slide 8 of 8">
                 <p class="slide-title">Result: accuracy costs tokens, not time</p>
-                <div class="paper"><img src="images/experiments/multi-rag-cost.svg" alt="Accuracy against median input tokens per question. Text RAG: 3,942 tokens, Hit@1 0.24, answer score 0.09. Image RAG: 9,870 tokens, Hit@1 0.99, answer score 0.69. Mixed RAG: 10,696 tokens, Hit@1 0.96, answer score 0.64." width="640" height="300" loading="lazy"></div>
-                <figcaption class="slide-foot">Filled: Hit@1 · hollow: answer score · line: middle half of questions · Figure 8</figcaption>
+                <div class="paper"><img src="images/experiments/multi-rag-cost.svg" alt="Accuracy against median input tokens per question. Text RAG: 3,942 tokens for overall Hit@1 0.24 (all 100 questions) and answer score 0.09. Image RAG: 9,870 tokens for overall Hit@1 0.99 and answer score 0.69. Mixed RAG: 10,696 tokens for overall Hit@1 0.96 and answer score 0.64." width="640" height="300" loading="lazy"></div>
+                <figcaption class="slide-foot">Filled: overall Hit@1 (all 100 questions) · hollow: answer score · line: middle half of questions · Figure 8</figcaption>
               </figure>
             </div>
           </div>
