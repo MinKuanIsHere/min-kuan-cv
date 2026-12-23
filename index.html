@@ -16,6 +16,7 @@
     var saved = null;
     try { saved = localStorage.getItem('theme'); } catch (e) {}
     if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+    try { if (localStorage.getItem('sidebar') === 'collapsed') document.documentElement.classList.add('side-collapsed'); } catch (e) {}
   })();
 </script>
 <style>
@@ -113,6 +114,22 @@
   .drawer { display: flex; flex-direction: column; gap: 28px; flex: 1; }
   .drawer .theme-toggle { margin-top: auto; }
   .menu-btn { display: none; }
+  .side-toggle {
+    display: none; position: absolute; top: 12px; right: 12px; width: 30px; height: 30px; padding: 0;
+    align-items: center; justify-content: center;
+    border: 1px solid var(--rule); background: var(--bg); color: var(--fg); cursor: pointer;
+  }
+  .side-toggle:hover, .side-toggle:focus-visible { background: var(--acc); border-color: var(--acc); color: var(--on-acc); }
+  .side-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  @media (min-width: 901px) {
+    .js .side-toggle { display: inline-flex; }
+    .side-collapsed .layout { grid-template-columns: 48px minmax(0, 1fr); }
+    .side-collapsed .sidebar { padding: 0; overflow: hidden; }
+    .side-collapsed .brand, .side-collapsed .drawer { display: none; }
+    .side-collapsed .side-toggle { right: 8px; }
+    .side-collapsed .side-toggle svg { transform: scaleX(-1); }
+    .side-collapsed .content-inner { max-width: 1200px; }
+  }
 
   html.smooth { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } }
@@ -304,6 +321,9 @@
       </div>
       <button type="button" class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Open contents">
         <span></span><span></span><span></span>
+      </button>
+      <button type="button" class="side-toggle" aria-expanded="true" aria-controls="drawer" aria-label="Collapse sidebar" title="Collapse sidebar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
     </div>
     <div class="drawer" id="drawer">
@@ -1126,6 +1146,34 @@
       requestAnimationFrame(function () { ticking = false; update(); });
     }, { passive: true });
     window.addEventListener('resize', update);
+
+    var sideBtn = document.querySelector('.side-toggle');
+    function setSide(collapsed) {
+      // The width change reflows the page; keep the block being read at the same relative spot.
+      var anchor = null;
+      document.querySelectorAll('.sec, .project, .op').forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top <= 1 && r.bottom > 0) anchor = el;
+      });
+      var r0 = anchor && anchor.getBoundingClientRect();
+      var ratio = r0 ? -r0.top / r0.height : 0;
+      document.documentElement.classList.toggle('side-collapsed', collapsed);
+      if (anchor) {
+        var r1 = anchor.getBoundingClientRect();
+        window.scrollTo({ top: window.scrollY + r1.top + ratio * r1.height, behavior: 'instant' });
+      }
+      sideBtn.setAttribute('aria-expanded', String(!collapsed));
+      var label = collapsed ? 'Expand sidebar' : 'Collapse sidebar';
+      sideBtn.setAttribute('aria-label', label);
+      sideBtn.title = label;
+      try { if (collapsed) localStorage.setItem('sidebar', 'collapsed'); else localStorage.removeItem('sidebar'); } catch (e) {}
+      // carousels snap slides to their width on resize; the layout change does not fire one
+      window.dispatchEvent(new Event('resize'));
+    }
+    setSide(document.documentElement.classList.contains('side-collapsed'));
+    sideBtn.addEventListener('click', function () {
+      setSide(!document.documentElement.classList.contains('side-collapsed'));
+    });
 
     var menuBtn = document.querySelector('.menu-btn');
     var drawer = document.getElementById('drawer');
