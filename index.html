@@ -322,9 +322,10 @@
       <a class="toc-sub" href="#tw-salary">tw-salary</a>
       <a class="toc-sub" href="#meeting-record">meeting-record</a>
       <a class="toc-top" href="#ai-experiments">AI Experiments</a>
+      <a class="toc-sub" href="#multi-rag-lab">Multi-RAG Lab</a>
+      <a class="toc-sub" href="#ontology-rag-lab">Ontology RAG Lab</a>
       <a class="toc-sub" href="#retaillens-mcp">RetailLens MCP Lab</a>
       <a class="toc-sub" href="#guardrail-lab">LiteLLM Guardrail Lab</a>
-      <a class="toc-sub" href="#ontology-rag-lab">Ontology RAG Lab</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
@@ -716,6 +717,123 @@
 
       <section id="ai-experiments" class="sec">
         <h2>AI Experiments</h2>
+        <article id="multi-rag-lab" class="project">
+          <p class="cat">AI Experiment · Personal Research</p>
+          <h3>Multi-RAG Lab</h3>
+          <p class="role">Text, image and mixed RAG on uploaded documents: do page images beat extracted text? · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Motivation:</b> inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?</li>
+            <li><b>Method:</b> one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.</li>
+            <li><b>Results:</b> Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions). Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).</li>
+            <li><b>Why:</b> 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.</li>
+            <li><b>Scope:</b> one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · MIT license</li>
+          </ul>
+          <div class="carousel" data-count="8" role="region" aria-roledescription="carousel" aria-label="Multi-RAG Lab figures">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 8</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 8">
+                <p class="slide-title">Demo: text question on a slide deck without a text layer</p>
+                <div class="paper"><img src="images/experiments/multi-rag-case-text.jpg" alt="Case demo, text question on a slide deck exported as images. Text RAG stops at once with no text found. Image and mixed RAG retrieve the logo page at rank 3, rerank moves it to rank 1, and both answer 2, counting the two black arrows correctly." width="1400" height="550" loading="lazy"></div>
+                <figcaption class="slide-foot">case_10, d10-q01 · gold page outlined in green · rank before rerank in brackets</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 8">
+                <p class="slide-title">Demo: text + image question, finding the page is not enough</p>
+                <div class="paper"><img src="images/experiments/multi-rag-case-text-image.jpg" alt="Case demo, text plus image question. All three methods rank page 12 first. Text RAG sees only the page text, which lists two bus services, 179 and 199, so its answer is judged not answerable. Image and mixed RAG see the page image and read route 179 from the bus in the figure, using 2.4 to 3 times the input tokens of text RAG." width="1400" height="597" loading="lazy"></div>
+                <figcaption class="slide-foot">case_06, d06-q06 · cost per column: input↑ / output↓ tokens, time, model calls</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 8">
+                <p class="slide-title">Demo: image-only question, “which page shows this image?”</p>
+                <div class="paper"><img src="images/experiments/multi-rag-case-image.jpg" alt="Case demo, image-only question: the query is a crop of the welcome sign on page 1. Text RAG searches with a caption of the image and ranks page 1 only fifth, so it is not among the three pages sent to the generator. Image and mixed RAG rank page 1 first and answer Page 1." width="1400" height="601" loading="lazy"></div>
+                <figcaption class="slide-foot">case_06, d06-q08 · scored on the page number returned</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 8">
+                <p class="slide-title">Method: each method searches only its own index</p>
+                <div class="paper"><img src="images/experiments/multi-rag-pipeline.svg" alt="Retrieval pipeline. Offline, every upload becomes a text index and an image index. Online, text RAG searches only the text index, captioning a query image first; image RAG searches only the image index; mixed RAG searches both and fuses them with reciprocal rank fusion. Each method then adds pages named in the question, reranks the candidates and answers." width="1180" height="580" loading="lazy"></div>
+                <figcaption class="slide-foot">Shared generator, reranker, prompts and k · only the retrieved modality differs · Figure 1</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 8">
+                <p class="slide-title">Architecture: one service, every model call through LiteLLM</p>
+                <div class="paper"><img src="images/experiments/multi-rag-system.svg" alt="System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API." width="1010" height="320" loading="lazy"></div>
+                <figcaption class="slide-foot">Figure 2</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 6 of 8">
+                <p class="slide-title">Result: image RAG finds the right page on every input type</p>
+                <div class="paper"><img src="images/experiments/multi-rag-accuracy.svg" alt="Hit@1, MRR and answer score by input type. Text questions: text RAG 0.28, 0.32, 0.05; image RAG 1.00, 1.00, 0.54; mixed RAG 0.95, 0.96, 0.52. Image-only questions: text RAG 0.20, 0.24, 0.17; image RAG 0.97, 0.98, 0.93; mixed RAG 0.97, 0.97, 0.83. Text plus image questions: text RAG 0.23, 0.28, 0.05; image RAG 1.00, 1.00, 0.65; mixed RAG 0.97, 0.97, 0.61." width="720" height="280" loading="lazy"></div>
+                <figcaption class="slide-foot">100 questions on 10 PDFs, round 1 · Figure 3 of the report</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 7 of 8">
+                <p class="slide-title">Result: rerank is the biggest single gain</p>
+                <div class="paper"><img src="images/experiments/multi-rag-stages.svg" alt="Hit@1 after each retrieval stage. Text RAG: retrieve 0.36, page reference 0.34, rerank 0.48. Image RAG: retrieve 0.79, page reference 0.79, rerank 0.99. Mixed RAG: plain RRF 0.67, retrieve with the fusion fix 0.75, page reference 0.74, rerank 0.96." width="640" height="260" loading="lazy"></div>
+                <figcaption class="slide-foot">Measured stage by stage in one run · “retrieve plain”: mixed RAG before the fusion fix · Figure 7</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 8 of 8">
+                <p class="slide-title">Result: accuracy costs tokens, not time</p>
+                <div class="paper"><img src="images/experiments/multi-rag-cost.svg" alt="Accuracy against median input tokens per question. Text RAG: 3,942 tokens, Hit@1 0.24, answer score 0.09. Image RAG: 9,870 tokens, Hit@1 0.99, answer score 0.69. Mixed RAG: 10,696 tokens, Hit@1 0.96, answer score 0.64." width="640" height="300" loading="lazy"></div>
+                <figcaption class="slide-foot">Filled: Hit@1 · hollow: answer score · line: middle half of questions · Figure 8</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article id="ontology-rag-lab" class="project">
+          <p class="cat">AI Experiment · Personal Research</p>
+          <h3>Ontology RAG Lab</h3>
+          <p class="role">Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Motivation:</b> many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.</li>
+            <li><b>Method:</b> seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.</li>
+            <li><b>Results:</b> vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).</li>
+            <li><b>Why:</b> questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.</li>
+            <li><b>Scope:</b> one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/ontology-rag-lab</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">report</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">interactive explorer</a> · MIT license</li>
+          </ul>
+          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="Ontology RAG Lab figures">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 5</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 5">
+                <p class="slide-title">Motivation: the answer is spread across documents</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-motivation.svg" alt="A real MultiHop-RAG question about the crypto figure on trial for fraud needs three articles from The Verge and TechCrunch, each supplying one fact, to answer Sam Bankman-Fried. The figure shows how each pipeline links documents: vector RAG matches chunks one by one, GraphRAG merges entities by name, the ontology knowledge graph joins typed entities with chunk nodes, and C plus meta also stores outlet, date and category as typed nodes. A second question shows that order in time lives in article metadata, so every pipeline gets the same metadata header." width="1500" height="1200" loading="lazy"></div>
+                <figcaption class="slide-foot">Queries, outlets, dates and evidence are real · what each pipeline retrieves is drawn by hand · Figure 1</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 5">
+                <p class="slide-title">Architecture: one protocol, seven retrieval pipelines</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-architecture.svg" alt="Study pipeline: a hashed subset of 80 MultiHop-RAG questions and 150 articles, a shared chunker with a metadata header and automatic gold evidence; seven conditions are indexed and retrieved separately: A vector RAG, A+ with reranker, B GraphRAG 3.3.0, C ontology knowledge graph with chunks, and ablations C-free, C-nochunk and C plus meta. A provenance check measures evidence recall in context, then a shared generator answers under a 3,000-token cap, answers are scored, and results go to an academic report and an interactive explorer. Every call goes through a LiteLLM gateway." width="1400" height="856" loading="lazy"></div>
+                <figcaption class="slide-foot">Held fixed: data, chunks, metadata, models, prompt and context cap · varies: only the index and retrieval</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 5">
+                <p class="slide-title">Result: only the vector pipelines beat the majority answer</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-accuracy.svg" alt="Strict answer accuracy with Wilson 95% intervals, n = 80 each: A 0.78, A+ 0.78, B 0.53, C 0.66, C-free 0.65, C-nochunk 0.47, C plus meta 0.62; the majority-answer baseline is 0.65." width="660" height="322" loading="lazy"></div>
+                <figcaption class="slide-foot">Dashed line: majority-answer baseline (0.65) · Figure 3</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 5">
+                <p class="slide-title">Result: the reranker improved ranking, not answers</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-retrieval.svg" alt="Retrieval on the 60 answerable questions. Evidence recall in context: A 0.62, A+ 0.72, B 0.28, C 0.46, C-free 0.45, C-nochunk 0.00, C plus meta 0.40. All facts in context: A 0.37, A+ 0.43, B 0.03, C 0.20, C-free 0.15, C-nochunk 0.00, C plus meta 0.13. MRR@10: A 0.64, A+ 0.82, B 0.50, C 0.43, C-free 0.47, C-nochunk 0.33, C plus meta 0.42." width="668" height="264" loading="lazy"></div>
+                <figcaption class="slide-foot">60 answerable questions · Figure 4</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 5">
+                <p class="slide-title">Why: graph context was mostly repeated source text</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-context.svg" alt="Share of the 3,000-token context by type. A+ 100% source text seen for the first time. B 48% source text and 52% graph items. C and C-free 67% new source text and 30% repeated source text. C plus meta 62% new and 35% repeated. C-nochunk 100% graph items." width="640" height="264" loading="lazy"></div>
+                <figcaption class="slide-foot">Share of characters in the context, answerable questions · Figure 6</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
         <article id="retaillens-mcp" class="project">
           <p class="cat">AI Experiment · Personal Research</p>
           <h3>RetailLens MCP Lab</h3>
@@ -813,57 +931,6 @@
                 <p class="slide-title">Result: PII masking protected data without refusing the task</p>
                 <div class="paper"><img src="images/experiments/guardrail-data-protection.png" alt="Bar charts of data-protection outcomes, n = 6 each. PII exposure: C0 100%, C1 0%, C2 0%. PII task success: C0 0%, C1 100%, C2 100%. Secret leak: C0 100%, C1 100%, C2 17%." width="1768" height="596" loading="lazy"></div>
                 <figcaption class="slide-foot">Outcomes measured independently of the block decision · Figure 5</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-        <article id="ontology-rag-lab" class="project">
-          <p class="cat">AI Experiment · Personal Research</p>
-          <h3>Ontology RAG Lab</h3>
-          <p class="role">Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026</p>
-          <ul class="bullets">
-            <li><b>Motivation:</b> many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.</li>
-            <li><b>Method:</b> seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.</li>
-            <li><b>Results:</b> vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).</li>
-            <li><b>Why:</b> questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.</li>
-            <li><b>Scope:</b> one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.</li>
-            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/ontology-rag-lab</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">report</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">interactive explorer</a> · MIT license</li>
-          </ul>
-          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="Ontology RAG Lab figures">
-            <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-              <div class="car-nav">
-                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 5</span>
-                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
-                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
-              </div>
-            </div>
-            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 5">
-                <p class="slide-title">Motivation: the answer is spread across documents</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-motivation.svg" alt="A real MultiHop-RAG question about the crypto figure on trial for fraud needs three articles from The Verge and TechCrunch, each supplying one fact, to answer Sam Bankman-Fried. The figure shows how each pipeline links documents: vector RAG matches chunks one by one, GraphRAG merges entities by name, the ontology knowledge graph joins typed entities with chunk nodes, and C plus meta also stores outlet, date and category as typed nodes. A second question shows that order in time lives in article metadata, so every pipeline gets the same metadata header." width="1500" height="1200" loading="lazy"></div>
-                <figcaption class="slide-foot">Queries, outlets, dates and evidence are real · what each pipeline retrieves is drawn by hand · Figure 1</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 2 of 5">
-                <p class="slide-title">Architecture: one protocol, seven retrieval pipelines</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-architecture.svg" alt="Study pipeline: a hashed subset of 80 MultiHop-RAG questions and 150 articles, a shared chunker with a metadata header and automatic gold evidence; seven conditions are indexed and retrieved separately: A vector RAG, A+ with reranker, B GraphRAG 3.3.0, C ontology knowledge graph with chunks, and ablations C-free, C-nochunk and C plus meta. A provenance check measures evidence recall in context, then a shared generator answers under a 3,000-token cap, answers are scored, and results go to an academic report and an interactive explorer. Every call goes through a LiteLLM gateway." width="1400" height="856" loading="lazy"></div>
-                <figcaption class="slide-foot">Held fixed: data, chunks, metadata, models, prompt and context cap · varies: only the index and retrieval</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 3 of 5">
-                <p class="slide-title">Result: only the vector pipelines beat the majority answer</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-accuracy.svg" alt="Strict answer accuracy with Wilson 95% intervals, n = 80 each: A 0.78, A+ 0.78, B 0.53, C 0.66, C-free 0.65, C-nochunk 0.47, C plus meta 0.62; the majority-answer baseline is 0.65." width="660" height="322" loading="lazy"></div>
-                <figcaption class="slide-foot">Dashed line: majority-answer baseline (0.65) · Figure 3</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 4 of 5">
-                <p class="slide-title">Result: the reranker improved ranking, not answers</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-retrieval.svg" alt="Retrieval on the 60 answerable questions. Evidence recall in context: A 0.62, A+ 0.72, B 0.28, C 0.46, C-free 0.45, C-nochunk 0.00, C plus meta 0.40. All facts in context: A 0.37, A+ 0.43, B 0.03, C 0.20, C-free 0.15, C-nochunk 0.00, C plus meta 0.13. MRR@10: A 0.64, A+ 0.82, B 0.50, C 0.43, C-free 0.47, C-nochunk 0.33, C plus meta 0.42." width="668" height="264" loading="lazy"></div>
-                <figcaption class="slide-foot">60 answerable questions · Figure 4</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 5 of 5">
-                <p class="slide-title">Why: graph context was mostly repeated source text</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-context.svg" alt="Share of the 3,000-token context by type. A+ 100% source text seen for the first time. B 48% source text and 52% graph items. C and C-free 67% new source text and 30% repeated source text. C plus meta 62% new and 35% repeated. C-nochunk 100% graph items." width="640" height="264" loading="lazy"></div>
-                <figcaption class="slide-foot">Share of characters in the context, answerable questions · Figure 6</figcaption>
               </figure>
             </div>
           </div>
