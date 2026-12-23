@@ -244,8 +244,6 @@
   .slide-title { margin-bottom: 8px; font-size: 16px; font-weight: 700; }
   .paper { background: var(--paper); border: 1px solid var(--line); cursor: zoom-in; }
   .paper img { display: block; width: 100%; height: auto; }
-  .paper.video { aspect-ratio: 16 / 9; cursor: default; }
-  .paper.video iframe { display: block; width: 100%; height: 100%; border: 0; }
   .slide-foot { margin-top: 8px; color: var(--muted); font-size: 13px; }
   .diagram-expand {
     height: 34px; font: inherit; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -278,7 +276,6 @@
     .dg-dialog[open] { display: flex; }
     .dialog-body { flex: 1; padding: 12px; }
     .dialog-body .paper { width: max-content; }
-    .dialog-body .paper.video { width: 100%; }
     .dialog-body .paper img { width: 900px; max-width: none; }
   }
 
@@ -485,39 +482,35 @@
             <li>Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captions (gemma-4-26B-A4B-it) and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual), embedded with bge-m3 into pgvector.</li>
             <li>Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.</li>
             <li>Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).</li>
+            <li><b>Demo:</b> <a href="https://youtu.be/NCT7d0LYQk0" target="_blank" rel="noopener">demo video</a> (YouTube).</li>
           </ul>
-          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
+          <div class="carousel" data-count="4" role="region" aria-roledescription="carousel" aria-label="InfoWeaver slides">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 5</span>
+                <span class="car-count" aria-live="polite">1 / 4</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 5">
-                <p class="slide-title">Demo video</p>
-                <div class="paper video"><iframe src="https://www.youtube-nocookie.com/embed/NCT7d0LYQk0?enablejsapi=1&amp;rel=0" title="InfoWeaver demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-                <figcaption class="slide-foot"><a href="https://youtu.be/NCT7d0LYQk0" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 2 of 5">
+              <figure class="slide" aria-label="Slide 1 of 4">
                 <p class="slide-title">Answering Questions That Span Multiple Files</p>
                 <div class="paper"><img src="images/slides/infoweaver-intro.svg" alt="Answering Questions That Span Multiple Files" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">21 formats · 1,900+ files · 40 GB+ · Public benchmark · 521 questions · vs. Agentic RAG (original Hermes agent)</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 5">
+              <figure class="slide" aria-label="Slide 2 of 4">
                 <p class="slide-title">Connecting Evidence Across Data Formats</p>
                 <div class="paper"><img src="images/slides/infoweaver-evidence.svg" alt="Connecting Evidence Across Data Formats" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">Illustrative example · My contribution: artifact design, link graph, bounded evidence search, evaluation</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 4 of 5">
+              <figure class="slide" aria-label="Slide 3 of 4">
                 <p class="slide-title">Higher Accuracy with Fewer Tokens</p>
                 <div class="paper"><img src="images/slides/infoweaver-results.svg" alt="Higher Accuracy with Fewer Tokens" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">521 questions · Thesis evaluation settings · Up and left is better · judge: gpt-oss-120b</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 5 of 5">
+              <figure class="slide" aria-label="Slide 4 of 4">
                 <p class="slide-title">Retrieval Quality: Text vs Media</p>
                 <div class="paper"><img src="images/slides/infoweaver-retrieval.svg" alt="Retrieval Quality: Text vs Media" width="1200" height="510" loading="lazy"></div>
                 <figcaption class="slide-foot">Gold files used for scoring only</figcaption>
@@ -735,60 +728,55 @@
             <li><b>Results:</b> Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).</li>
             <li><b>Why:</b> 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.</li>
             <li><b>Scope:</b> one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.</li>
-            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · MIT license</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/multi-rag-lab</a> · report (<a href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">case demo</a> · <a href="https://youtu.be/hAbgQgK6DQA" target="_blank" rel="noopener">demo video</a> · MIT license</li>
           </ul>
-          <div class="carousel" data-count="9" role="region" aria-roledescription="carousel" aria-label="Multi-RAG Lab figures">
+          <div class="carousel" data-count="8" role="region" aria-roledescription="carousel" aria-label="Multi-RAG Lab figures">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 9</span>
+                <span class="car-count" aria-live="polite">1 / 8</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 9">
-                <p class="slide-title">Demo video: three methods answering side by side</p>
-                <div class="paper video"><iframe src="https://www.youtube-nocookie.com/embed/hAbgQgK6DQA?enablejsapi=1&amp;rel=0" title="Multi-RAG Lab demo video" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
-                <figcaption class="slide-foot"><a href="https://youtu.be/hAbgQgK6DQA" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 2 of 9">
+              <figure class="slide" aria-label="Slide 1 of 8">
                 <p class="slide-title">Demo: text question on a slide deck without a text layer</p>
                 <div class="paper"><img src="images/experiments/multi-rag-case-text.jpg" alt="Case demo, text question on a slide deck exported as images. Text RAG stops at once with no text found. Image and mixed RAG retrieve the logo page at rank 3, rerank moves it to rank 1, and both answer 2, counting the two black arrows correctly." width="1400" height="550" loading="lazy"></div>
                 <figcaption class="slide-foot">case_10, d10-q01 · gold page outlined in green · rank before rerank in brackets</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 9">
+              <figure class="slide" aria-label="Slide 2 of 8">
                 <p class="slide-title">Demo: text + image question, finding the page is not enough</p>
                 <div class="paper"><img src="images/experiments/multi-rag-case-text-image.jpg" alt="Case demo, text plus image question. All three methods rank page 12 first. Text RAG sees only the page text, which lists two bus services, 179 and 199, so its answer is judged not answerable. Image and mixed RAG see the page image and read route 179 from the bus in the figure, using 2.4 to 3 times the input tokens of text RAG." width="1400" height="597" loading="lazy"></div>
                 <figcaption class="slide-foot">case_06, d06-q06 · cost per column: input↑ / output↓ tokens, time, model calls</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 4 of 9">
+              <figure class="slide" aria-label="Slide 3 of 8">
                 <p class="slide-title">Demo: image-only question, “which page shows this image?”</p>
                 <div class="paper"><img src="images/experiments/multi-rag-case-image.jpg" alt="Case demo, image-only question: the query is a crop of the welcome sign on page 1. Text RAG searches with a caption of the image and ranks page 1 only fifth, so it is not among the three pages sent to the generator. Image and mixed RAG rank page 1 first and answer Page 1." width="1400" height="601" loading="lazy"></div>
                 <figcaption class="slide-foot">case_06, d06-q08 · scored on the page number returned</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 5 of 9">
+              <figure class="slide" aria-label="Slide 4 of 8">
                 <p class="slide-title">Method: each method searches only its own index</p>
                 <div class="paper"><img src="images/experiments/multi-rag-pipeline.svg" alt="Retrieval pipeline. Offline, every upload becomes a text index and an image index. Online, text RAG searches only the text index, captioning a query image first; image RAG searches only the image index; mixed RAG searches both and fuses them with reciprocal rank fusion. Each method then adds pages named in the question, reranks the candidates and answers." width="1180" height="580" loading="lazy"></div>
                 <figcaption class="slide-foot">Shared generator, reranker, prompts and k · only the retrieved modality differs · Figure 1</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 6 of 9">
+              <figure class="slide" aria-label="Slide 5 of 8">
                 <p class="slide-title">Architecture: one service, every model call through LiteLLM</p>
                 <div class="paper"><img src="images/experiments/multi-rag-system.svg" alt="System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API." width="1010" height="320" loading="lazy"></div>
                 <figcaption class="slide-foot">Figure 2</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 7 of 9">
+              <figure class="slide" aria-label="Slide 6 of 8">
                 <p class="slide-title">Result: image RAG finds the right page on every input type</p>
                 <div class="paper"><img src="images/experiments/multi-rag-accuracy.svg" alt="Hit@1, MRR and answer score by input type. Text questions: text RAG 0.28, 0.32, 0.05; image RAG 1.00, 1.00, 0.54; mixed RAG 0.95, 0.96, 0.52. Image-only questions: text RAG 0.20, 0.24, 0.17; image RAG 0.97, 0.98, 0.93; mixed RAG 0.97, 0.97, 0.83. Text plus image questions: text RAG 0.23, 0.28, 0.05; image RAG 1.00, 1.00, 0.65; mixed RAG 0.97, 0.97, 0.61." width="720" height="280" loading="lazy"></div>
                 <figcaption class="slide-foot">100 questions on 10 PDFs, round 1 · Figure 3 of the report</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 8 of 9">
+              <figure class="slide" aria-label="Slide 7 of 8">
                 <p class="slide-title">Result: rerank is the biggest single gain</p>
                 <div class="paper"><img src="images/experiments/multi-rag-stages.svg" alt="Hit@1 after each retrieval stage. Text RAG: retrieve 0.36, page reference 0.34, rerank 0.48. Image RAG: retrieve 0.79, page reference 0.79, rerank 0.99. Mixed RAG: plain RRF 0.67, retrieve with the fusion fix 0.75, page reference 0.74, rerank 0.96." width="640" height="260" loading="lazy"></div>
                 <figcaption class="slide-foot">Measured stage by stage in one run · “retrieve plain”: mixed RAG before the fusion fix · Figure 7</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 9 of 9">
+              <figure class="slide" aria-label="Slide 8 of 8">
                 <p class="slide-title">Result: accuracy costs tokens, not time</p>
                 <div class="paper"><img src="images/experiments/multi-rag-cost.svg" alt="Accuracy against median input tokens per question. Text RAG: 3,942 tokens for overall Hit@1 0.24 (all 100 questions) and answer score 0.09. Image RAG: 9,870 tokens for overall Hit@1 0.99 and answer score 0.69. Mixed RAG: 10,696 tokens for overall Hit@1 0.96 and answer score 0.64." width="640" height="300" loading="lazy"></div>
                 <figcaption class="slide-foot">Filled: overall Hit@1 (all 100 questions) · hollow: answer score · line: middle half of questions · Figure 8</figcaption>
@@ -1189,13 +1177,6 @@
       if (disabled && hadFocus && fallback && !fallback.disabled && !fallback.hidden) fallback.focus();
     }
 
-    // YouTube iframes keep playing when scrolled or hidden out of view; needs enablejsapi=1 in the src.
-    function pauseVideos(scope) {
-      scope.querySelectorAll('iframe').forEach(function (f) {
-        f.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
-      });
-    }
-
     function setupCarousel(root) {
       var track = root.querySelector('.track');
       var slides = Array.prototype.slice.call(track.querySelectorAll('.slide'));
@@ -1214,7 +1195,6 @@
         shown = pos;
         if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
         bars.forEach(function (b, i) { b.classList.toggle('on', i === pos); });
-        slides.forEach(function (s, i) { if (i !== pos) pauseVideos(s); });
         setDisabled(prev, pos === 0, next);
         setDisabled(next, pos === slides.length - 1, prev);
       }
@@ -1267,7 +1247,6 @@
     }
     function openDialog(carousel, i) {
       open = { carousel: carousel, index: i };
-      carousel.slides.forEach(pauseVideos);
       showInDialog(i);
       dialog.showModal();
     }
@@ -1280,10 +1259,7 @@
       if (ev.key === 'ArrowRight') dlgNext.click();
       if (ev.key === 'ArrowLeft') dlgPrev.click();
     });
-    dialog.addEventListener('close', function () {
-      body.replaceChildren(); // a closed dialog would keep playing a video it holds
-      if (open) open.carousel.goTo(open.index);
-    });
+    dialog.addEventListener('close', function () { if (open) open.carousel.goTo(open.index); });
     dialog.querySelector('.dialog-close').addEventListener('click', function () { dialog.close(); });
     dialog.addEventListener('click', function (ev) { if (ev.target === dialog) dialog.close(); });
 

@@ -30,8 +30,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - Designed a multimodal RAG pipeline parsing 21 formats (1,900+ files, 40+ GB) with Docling, RapidOCR, VLM captions (gemma-4-26B-A4B-it) and Whisper into section-chunked Markdown artifacts joined by four link types (e.g., ad video ↔ manual), embedded with bge-m3 into pgvector.
 - Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.
 - Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).
-
-[![InfoWeaver demo video on YouTube](https://img.youtube.com/vi/NCT7d0LYQk0/hqdefault.jpg)](https://youtu.be/NCT7d0LYQk0)
+- **Demo:** [demo video](https://youtu.be/NCT7d0LYQk0) (YouTube).
 
 ### Medical RAG · Research Collaboration, 台北榮總眼科部 Taipei VGH Ophthalmology
 *RAG Developer · Feb 2025 – Oct 2025*
@@ -101,9 +100,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
 - **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
 - **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
-- **Links:** [github.com/MinKuanIsHere/multi-rag-lab](https://github.com/MinKuanIsHere/multi-rag-lab) · report ([English](https://minkuanishere.github.io/multi-rag-lab/report.html) · [繁體中文](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html)) · [case demo](https://minkuanishere.github.io/multi-rag-lab/) · MIT license
-
-[![Multi-RAG Lab demo video on YouTube](https://img.youtube.com/vi/hAbgQgK6DQA/hqdefault.jpg)](https://youtu.be/hAbgQgK6DQA)
+- **Links:** [github.com/MinKuanIsHere/multi-rag-lab](https://github.com/MinKuanIsHere/multi-rag-lab) · report ([English](https://minkuanishere.github.io/multi-rag-lab/report.html) · [繁體中文](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html)) · [case demo](https://minkuanishere.github.io/multi-rag-lab/) · [demo video](https://youtu.be/hAbgQgK6DQA) · MIT license
 
 ![Demo: text question on a slide deck without a text layer](images/experiments/multi-rag-case-text.jpg)
 
