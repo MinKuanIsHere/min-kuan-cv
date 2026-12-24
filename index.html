@@ -236,6 +236,7 @@
   .bullets { margin: 20px 0 32px; padding-left: 18px; font-size: 15.5px; }
   .bullets li { margin-bottom: 8px; }
   .bullets li::marker { color: var(--acc); }
+  .bullets ul { margin-top: 8px; padding-left: 18px; }
 
   .carousel { border-top: 3px solid var(--rule); padding-top: 12px; }
   .car-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
@@ -971,33 +972,47 @@
             <li><b>How I use it:</b> each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.</li>
             <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
             <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
-            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/u6vbeNXoUtc" target="_blank" rel="noopener">demo video</a> · CryptoCurrencyDataAPI (<a href="https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html" target="_blank" rel="noopener">demo</a>) · Prompt_for_portfolio (<a href="https://github.com/MinKuanIsHere/Prompt_for_portfolio" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/Prompt_for_portfolio/" target="_blank" rel="noopener">demo</a>)</li>
+            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/u6vbeNXoUtc" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese)
+              <ul>
+                <li>Projects recently updated with Orca:
+                  <ul>
+                    <li>CryptoCurrencyDataAPI (<a href="https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html" target="_blank" rel="noopener">demo</a>): view live and historical cryptocurrency candlestick charts in the browser.</li>
+                    <li>Prompt_for_portfolio (<a href="https://github.com/MinKuanIsHere/Prompt_for_portfolio" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/Prompt_for_portfolio/" target="_blank" rel="noopener">demo</a>): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).</li>
+                  </ul>
+                </li>
+              </ul>
+            </li>
           </ul>
-          <div class="carousel" data-count="3" role="region" aria-roledescription="carousel" aria-label="Multi-Agent Orca figures">
+          <div class="carousel" data-count="4" role="region" aria-roledescription="carousel" aria-label="Multi-Agent Orca figures">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 3</span>
+                <span class="car-count" aria-live="polite">1 / 4</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 3">
+              <figure class="slide" aria-label="Slide 1 of 4">
+                <p class="slide-title">Playbook: one project, one PM bot</p>
+                <div class="paper"><img src="images/notes/orca-playbook-cover.png" alt="Playbook cover in Traditional Chinese, titled “One project, one PM bot”, with a banner saying these are planning notes made beforehand, not a record of tested results, and that cases such as the login feature are fictional. A diagram shows a Product Owner above three PM bots (Agent Hub, InfoWeaver and Trading), each leading to a worker in its own Git worktree and then a branch." width="1760" height="990" loading="lazy"></div>
+                <figcaption class="slide-foot">Planning notes made beforehand, not a record of tested results; cases such as the login feature are fictional · in Traditional Chinese: progress is gathered in each project's PM bot, and the owner keeps the final decision · playbook page 1</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 4">
                 <p class="slide-title">Flow: workers report to the PM bot, and I make the decisions</p>
-                <div class="paper"><img src="images/notes/orca-decision-loop.png" alt="Sequence diagram with Chinese labels between Product Owner, PM Bot and Worker. 1: the owner makes a request. 2: the PM bot assigns a task to the worker. 3: the worker reports a blocker and waits for a decision. 4: the PM bot summarizes it and asks the owner to decide. 5: the owner confirms the decision. 6: the PM bot passes it on and the worker continues. 7: the worker reports completion and tests. 8: the PM bot compiles an acceptance report." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Illustration of the flow, not a record of tested results · labels in Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report</figcaption>
+                <div class="paper"><img src="images/notes/orca-decision-loop.png" alt="Sequence diagram with Traditional Chinese labels between Product Owner, PM Bot and Worker. 1: the owner makes a request. 2: the PM bot assigns a task to the worker. 3: the worker reports a blocker and waits for a decision. 4: the PM bot summarizes it and asks the owner to decide. 5: the owner confirms the decision. 6: the PM bot passes it on and the worker continues. 7: the worker reports completion and tests. 8: the PM bot compiles an acceptance report." width="1760" height="990" loading="lazy"></div>
+                <figcaption class="slide-foot">Illustration of the flow, not a record of tested results · labels in Traditional Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 2 of 3">
-                <p class="slide-title">Example: CryptoCurrencyDataAPI</p>
-                <div class="paper"><img src="images/notes/crypto-dashboard.png" alt="Bitfinex Market Dashboard screenshot: BTC/USD hourly candlestick chart with volume below, interval buttons, last price and 24-hour statistics." width="1760" height="1320" loading="lazy"></div>
-                <figcaption class="slide-foot">View live and historical cryptocurrency candlestick charts in the browser.</figcaption>
+              <figure class="slide" aria-label="Slide 3 of 4">
+                <p class="slide-title">Template: a general PM bot prompt</p>
+                <div class="paper"><img src="images/notes/orca-pm-template.png" alt="Playbook appendix with a PM bot prompt template, mostly in Traditional Chinese. Role: Technical Project Manager, with placeholders for the project name and repository path. It tells the bot to clarify requirements and propose acceptance criteria, assign work through the Orca Orchestration Skill, use a separate Git worktree per feature, run one or two workers at a time, get the Product Owner's approval for major changes, report in a fixed format and not claim completion without evidence." width="1760" height="990" loading="lazy"></div>
+                <figcaption class="slide-foot">Paste it into an Orca bot's SOUL.md and replace the project name and repository path · a suggested template; limits on important operations still need permissions and repository protection · English version in the article · playbook page 21</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 3">
-                <p class="slide-title">Example: Prompt_for_portfolio</p>
-                <div class="paper"><img src="images/notes/portfolio-allocation.png" alt="Result page screenshot, asset allocation ranges: cash and time deposits 60%–80%, investment-grade bonds 20%–40%, stocks and equity funds 0%, with a note that the values are for illustration only." width="1472" height="734" loading="lazy"></div>
-                <figcaption class="slide-foot">Fill in a risk questionnaire to get a risk level and an illustrative asset allocation. Values are illustrative, not investment advice.</figcaption>
+              <figure class="slide" aria-label="Slide 4 of 4">
+                <p class="slide-title">In Orca: my bot list</p>
+                <div class="paper"><img src="images/notes/orca-bots-overview.png" alt="Screenshot of the Bots list in Orca, with a Traditional Chinese interface, shown in two columns. Five bots are listed: personal CV website, PromptForPortfolio, CryptoCurrencyDataAPI, a general manager and RememberMe-skill. The first three have workers listed under their main chat: one, five and one." width="1760" height="990" loading="lazy"></div>
+                <figcaption class="slide-foot">Five bots, most named after the project they manage; three have workers listed under them · list shown in two columns · interface in Traditional Chinese</figcaption>
               </figure>
             </div>
           </div>
