@@ -177,6 +177,29 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 ![Data-protection outcomes by condition](images/experiments/guardrail-data-protection.png)
 
+## AI Field Notes
+
+### Multi-Agent Orca: A User's Field Notes · Field Note, Personal Writing
+*Managing several AI-agent projects through one PM bot per project · Dec 2026*
+
+- **Problem:** I work on several projects at once, each of which may have several AI agent sessions. I kept switching windows to find the session waiting for my reply, and forgot why I had opened some of them.
+- **How I use it:** each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.
+- **Trade-offs:** a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.
+- **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
+- **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/u6vbeNXoUtc) · CryptoCurrencyDataAPI ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)) · Prompt_for_portfolio ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/))
+
+![Flow: workers report to the PM bot, and I make the decisions](images/notes/orca-decision-loop.png)
+
+*Illustration of the flow, not a record of tested results · labels in Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report*
+
+![Example: CryptoCurrencyDataAPI](images/notes/crypto-dashboard.png)
+
+*View live and historical cryptocurrency candlestick charts in the browser.*
+
+![Example: Prompt_for_portfolio](images/notes/portfolio-allocation.png)
+
+*Fill in a risk questionnaire to get a risk level and an illustrative asset allocation. Values are illustrative, not investment advice.*
+
 ## Skills
 
 - **Programming:** Python, SQL, C/C++, JavaScript
