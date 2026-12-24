@@ -186,19 +186,26 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **How I use it:** each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.
 - **Trade-offs:** a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
-- **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/u6vbeNXoUtc) · CryptoCurrencyDataAPI ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)) · Prompt_for_portfolio ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/))
+- **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/u6vbeNXoUtc) · [playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (in Chinese)
+  - Projects recently updated with Orca:
+    - CryptoCurrencyDataAPI ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)): view live and historical cryptocurrency candlestick charts in the browser.
+    - Prompt_for_portfolio ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/)): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).
+
+![Playbook: one project, one PM bot](images/notes/orca-playbook-cover.png)
+
+*Planning notes made beforehand, not a record of tested results; cases such as the login feature are fictional · in Chinese: progress is gathered in each project's PM bot, and the owner keeps the final decision · playbook page 1*
 
 ![Flow: workers report to the PM bot, and I make the decisions](images/notes/orca-decision-loop.png)
 
 *Illustration of the flow, not a record of tested results · labels in Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report*
 
-![Example: CryptoCurrencyDataAPI](images/notes/crypto-dashboard.png)
+![Template: a general PM bot prompt](images/notes/orca-pm-template.png)
 
-*View live and historical cryptocurrency candlestick charts in the browser.*
+*Paste it into an Orca bot's SOUL.md and replace the project name and repository path · a suggested template; limits on important operations still need permissions and repository protection · English version in the article · playbook page 21*
 
-![Example: Prompt_for_portfolio](images/notes/portfolio-allocation.png)
+![In Orca: my bot list](images/notes/orca-bots-overview.png)
 
-*Fill in a risk questionnaire to get a risk level and an illustrative asset allocation. Values are illustrative, not investment advice.*
+*Five bots, most named after the project they manage; three have workers listed under them · interface in Chinese*
 
 ## Skills
 
