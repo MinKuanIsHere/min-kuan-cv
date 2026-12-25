@@ -186,10 +186,12 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **How I use it:** each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.
 - **Trade-offs:** a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
-- **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/4xWEkGJYmog) · [playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (in Traditional Chinese)
+- **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/4xWEkGJYmog) · [playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (in Traditional Chinese) · [PM bot kit](https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html) (in Traditional Chinese, prompts also in English)
   - Projects recently updated with Orca:
     - CryptoCurrencyDataAPI ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)): view live and historical cryptocurrency candlestick charts in the browser.
     - Prompt_for_portfolio ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/)): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).
+    - Multi-RAG Lab ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
+    - Ontology RAG Lab ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).
 
 ![Playbook: one project, one PM bot](images/notes/orca-playbook-cover.png)
 
@@ -202,6 +204,10 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![Template: a general PM bot prompt](images/notes/orca-pm-template.png)
 
 *Paste it into an Orca bot's SOUL.md and replace the project name and repository path · a suggested template; limits on important operations still need permissions and repository protection · English version in the article · playbook page 21*
+
+![PM bot kit: two PM bots and three shared skills](images/notes/orca-pm-bot-kit.png)
+
+*Labels in Traditional Chinese: the owner talks only to the two PM bots; the incubator PM hands proposals to the project PM through HANDOFF.md, and the project PM assigns work to workers through Orca Orchestration · I currently use the project PM's SOUL.md and skills in the two RAG labs*
 
 ![In Orca: my bot list](images/notes/orca-bots-overview.png)
 

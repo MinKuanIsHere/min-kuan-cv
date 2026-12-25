@@ -972,44 +972,51 @@
             <li><b>How I use it:</b> each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.</li>
             <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
             <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
-            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese)
+            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese) · <a href="https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html" target="_blank" rel="noopener" hreflang="zh-Hant">PM bot kit</a> (in Traditional Chinese, prompts also in English)
               <ul>
                 <li>Projects recently updated with Orca:
                   <ul>
                     <li>CryptoCurrencyDataAPI (<a href="https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html" target="_blank" rel="noopener">demo</a>): view live and historical cryptocurrency candlestick charts in the browser.</li>
                     <li>Prompt_for_portfolio (<a href="https://github.com/MinKuanIsHere/Prompt_for_portfolio" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/Prompt_for_portfolio/" target="_blank" rel="noopener">demo</a>): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).</li>
+                    <li>Multi-RAG Lab (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
+                    <li>Ontology RAG Lab (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).</li>
                   </ul>
                 </li>
               </ul>
             </li>
           </ul>
-          <div class="carousel" data-count="4" role="region" aria-roledescription="carousel" aria-label="Multi-Agent Orca figures">
+          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="Multi-Agent Orca figures">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 4</span>
+                <span class="car-count" aria-live="polite">1 / 5</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 4">
+              <figure class="slide" aria-label="Slide 1 of 5">
                 <p class="slide-title">Playbook: one project, one PM bot</p>
                 <div class="paper"><img src="images/notes/orca-playbook-cover.png" alt="Playbook cover in Traditional Chinese, titled “One project, one PM bot”, with a banner saying these are planning notes made beforehand, not a record of tested results, and that cases such as the login feature are fictional. A diagram shows a Product Owner above three PM bots (Agent Hub, InfoWeaver and Trading), each leading to a worker in its own Git worktree and then a branch." width="1760" height="990" loading="lazy"></div>
                 <figcaption class="slide-foot">Planning notes made beforehand, not a record of tested results; cases such as the login feature are fictional · in Traditional Chinese: progress is gathered in each project's PM bot, and the owner keeps the final decision · playbook page 1</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 2 of 4">
+              <figure class="slide" aria-label="Slide 2 of 5">
                 <p class="slide-title">Flow: workers report to the PM bot, and I make the decisions</p>
                 <div class="paper"><img src="images/notes/orca-decision-loop.png" alt="Sequence diagram with Traditional Chinese labels between Product Owner, PM Bot and Worker. 1: the owner makes a request. 2: the PM bot assigns a task to the worker. 3: the worker reports a blocker and waits for a decision. 4: the PM bot summarizes it and asks the owner to decide. 5: the owner confirms the decision. 6: the PM bot passes it on and the worker continues. 7: the worker reports completion and tests. 8: the PM bot compiles an acceptance report." width="1760" height="990" loading="lazy"></div>
                 <figcaption class="slide-foot">Illustration of the flow, not a record of tested results · labels in Traditional Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 4">
+              <figure class="slide" aria-label="Slide 3 of 5">
                 <p class="slide-title">Template: a general PM bot prompt</p>
                 <div class="paper"><img src="images/notes/orca-pm-template.png" alt="Playbook appendix with a PM bot prompt template, mostly in Traditional Chinese. Role: Technical Project Manager, with placeholders for the project name and repository path. It tells the bot to clarify requirements and propose acceptance criteria, assign work through the Orca Orchestration Skill, use a separate Git worktree per feature, run one or two workers at a time, get the Product Owner's approval for major changes, report in a fixed format and not claim completion without evidence." width="1760" height="990" loading="lazy"></div>
                 <figcaption class="slide-foot">Paste it into an Orca bot's SOUL.md and replace the project name and repository path · a suggested template; limits on important operations still need permissions and repository protection · English version in the article · playbook page 21</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 4 of 4">
+              <figure class="slide" aria-label="Slide 4 of 5">
+                <p class="slide-title">PM bot kit: two PM bots and three shared skills</p>
+                <div class="paper"><img src="images/notes/orca-pm-bot-kit.png" alt="Architecture diagram of the PM bot kit with Traditional Chinese labels. The Product Owner talks to two PM bots in Orca: an incubator PM shared by all ideas and a project PM for each project. The incubator PM keeps idea folders with IDEA.md, PRD.md and HANDOFF.md, and passes proposals to the project PM through HANDOFF.md. The project PM assigns work through Orca Orchestration to Worker A and an optional Worker B, each with its own worktree and branch. Below, three shared skills are installed once in ~/.claude/skills: handoff-brief for both PMs, and research-experiment and legacy-audit for the project PM. Superpowers is an optional plugin for PMs and workers." width="1760" height="990" loading="lazy"></div>
+                <figcaption class="slide-foot">Labels in Traditional Chinese: the owner talks only to the two PM bots; the incubator PM hands proposals to the project PM through HANDOFF.md, and the project PM assigns work to workers through Orca Orchestration · I currently use the project PM's SOUL.md and skills in the two RAG labs</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 5">
                 <p class="slide-title">In Orca: my bot list</p>
                 <div class="paper"><img src="images/notes/orca-bots-overview.png" alt="Screenshot of the Bots list in Orca, with a Traditional Chinese interface, shown in two columns. Five bots are listed: personal CV website, PromptForPortfolio, CryptoCurrencyDataAPI, a general manager and RememberMe-skill. The first three have workers listed under their main chat: one, five and one." width="1760" height="990" loading="lazy"></div>
                 <figcaption class="slide-foot">Five bots, most named after the project they manage; three have workers listed under them · list shown in two columns · interface in Traditional Chinese</figcaption>
