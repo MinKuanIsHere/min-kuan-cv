@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 592" width="900" height="592" role="img" aria-label="Method: one news corpus, two separate experiments" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"><title>Method: one news corpus, two separate experiments</title><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#555"/></marker></defs><rect width="900" height="592" fill="#ffffff"/>
+<text x="450" y="30" font-size="19" fill="#191919" font-weight="600" text-anchor="middle">One news corpus, two separate experiments</text>
+<rect x="20" y="46" width="860" height="48" rx="8" fill="#f2f2f2" stroke="#bbbbbb" stroke-width="1.2"/>
+<text x="450" y="76" font-size="15" fill="#191919" font-weight="600" text-anchor="middle">Shared: 150 news articles · 813 text chunks · one answering model (Qwen4-35B-A3B)</text>
+<path d="M235 94V112" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<path d="M665 94V112" stroke="#555" stroke-width="1.6" marker-end="url(#a)"/>
+<rect x="20" y="116" width="420" height="82" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.6"/>
+<text x="34" y="140" font-size="16" fill="#191919" font-weight="600" text-anchor="start">First study: 80 questions, 7 pipelines</text>
+<text x="34" y="162" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">MultiHop-RAG, 20 each: inference, comparison,</text>
+<text x="34" y="183" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">temporal, null (no answer exists)</text>
+<rect x="20" y="210" width="420" height="104" rx="8" fill="#e8f1fc" stroke="#257de0" stroke-width="1.6"/>
+<text x="34" y="231" font-size="13" fill="#1b64be" font-weight="700" text-anchor="start">VECTOR METHODS</text>
+<text x="34" y="254" font-size="14" fill="#191919" font-weight="700" text-anchor="start">A</text>
+<text x="132" y="254" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">vector search (Qdrant)</text>
+<text x="34" y="277" font-size="14" fill="#191919" font-weight="700" text-anchor="start">A+</text>
+<text x="132" y="277" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">vector search + reranker</text>
+<rect x="20" y="326" width="420" height="152" rx="8" fill="#e6f5ef" stroke="#0b7a5e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="34" y="347" font-size="13" fill="#0b7a5e" font-weight="700" text-anchor="start">GRAPH METHODS</text>
+<text x="34" y="370" font-size="14" fill="#191919" font-weight="700" text-anchor="start">B</text>
+<text x="132" y="370" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">GraphRAG local search</text>
+<text x="34" y="393" font-size="14" fill="#191919" font-weight="700" text-anchor="start">C</text>
+<text x="132" y="393" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">ontology-guided graph + text chunks</text>
+<text x="34" y="416" font-size="14" fill="#191919" font-weight="700" text-anchor="start">C-free</text>
+<text x="132" y="416" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">C without the ontology</text>
+<text x="34" y="439" font-size="14" fill="#191919" font-weight="700" text-anchor="start">C-nochunk</text>
+<text x="132" y="439" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">C without the text chunks</text>
+<text x="34" y="462" font-size="14" fill="#191919" font-weight="700" text-anchor="start">C+meta</text>
+<text x="132" y="462" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">C plus outlet, date, category nodes</text>
+<rect x="20" y="490" width="420" height="58" rx="8" fill="#f8f8f8" stroke="#bbbbbb" stroke-width="1.2"/>
+<text x="34" y="514" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">Every pipeline sends at most 3,000 tokens</text>
+<text x="34" y="535" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">of context, with the same prompt</text>
+<rect x="460" y="116" width="420" height="82" rx="8" fill="#ffffff" stroke="#191919" stroke-width="1.6"/>
+<text x="474" y="140" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Follow-up: 160 new questions, 6 methods</text>
+<text x="474" y="162" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">40 each: direct lookup, hidden link, list across</text>
+<text x="474" y="183" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">all articles, date or outlet limit</text>
+<rect x="460" y="210" width="420" height="104" rx="8" fill="#e8f1fc" stroke="#257de0" stroke-width="1.6"/>
+<text x="474" y="231" font-size="13" fill="#1b64be" font-weight="700" text-anchor="start">VECTOR METHODS</text>
+<text x="474" y="254" font-size="14" fill="#191919" font-weight="700" text-anchor="start">A+</text>
+<text x="572" y="254" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">as in the first study</text>
+<text x="474" y="277" font-size="14" fill="#191919" font-weight="700" text-anchor="start">A+filter</text>
+<text x="572" y="277" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">A+ with a date or outlet filter</text>
+<text x="474" y="300" font-size="14" fill="#191919" font-weight="700" text-anchor="start">A-wide</text>
+<text x="572" y="300" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">reads about 240 chunks (lists only)</text>
+<rect x="460" y="326" width="420" height="152" rx="8" fill="#e6f5ef" stroke="#0b7a5e" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="474" y="347" font-size="13" fill="#0b7a5e" font-weight="700" text-anchor="start">GRAPH METHODS</text>
+<text x="474" y="370" font-size="14" fill="#191919" font-weight="700" text-anchor="start">B-local</text>
+<text x="572" y="370" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">B of the first study</text>
+<text x="474" y="393" font-size="14" fill="#191919" font-weight="700" text-anchor="start">C</text>
+<text x="572" y="393" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">as in the first study</text>
+<text x="474" y="416" font-size="14" fill="#191919" font-weight="700" text-anchor="start">B-global</text>
+<text x="572" y="416" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">GraphRAG global search: reads 330</text>
+<text x="474" y="439" font-size="14" fill="#191919" font-weight="700" text-anchor="start"></text>
+<text x="572" y="439" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">community summaries (lists only)</text>
+<rect x="460" y="490" width="420" height="58" rx="8" fill="#f8f8f8" stroke="#bbbbbb" stroke-width="1.2"/>
+<text x="474" y="514" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">Decision rules fixed before scoring</text>
+<text x="474" y="535" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">A-wide and B-global read about 122,000 tokens</text>
+<text x="450" y="576" font-size="14" fill="#191919" font-weight="600" text-anchor="middle">Different questions, so scores are not comparable between the two experiments.</text>
+</svg>

@@ -59,16 +59,26 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![ai-experiment-study workflow: 12 phases with six approval gates](images/skills/ai-experiment-study-workflow.svg)
 
 ### ci-triage · Agent Skill, Personal Open Source
-*GitHub Actions failure triage · MIT · Dec 2026*
+*GitHub Actions failure triage: which steps need an LLM, and which need only code? · MIT · Dec 2026*
 
-- **Purpose:** when a GitHub Actions run fails, deterministic code reads the checks, job logs and diff and hands Claude Code compact JSON evidence instead of raw logs; a proof of concept of Cloudflare's System 1 / System 2 split.
-- **Benchmark:** 13 failures (10 injected, 3 real PRs), 117 runs with Claude Haiku 5.5; median input tokens −38% (132k to 82k), cost −43%, answer correctness 91–92% in every group. One model, one session, a small author-built benchmark.
-- **Works with:** agents that support the open SKILL.md standard, built here for Claude Code; needs the `gh` CLI and Python.
-- **Repository:** [github.com/MinKuanIsHere/ci-triage-skill](https://github.com/MinKuanIsHere/ci-triage-skill) · MIT license
+- **Motivation:** when a CI run fails, a coding agent usually lists the checks, downloads logs and reads the diff itself; each step is another model turn over a growing context. Cloudflare proposes giving bounded choices and field extraction to small models (System 1) and open-ended reasoning to a large model (System 2). How much does each part help in CI triage?
+- **Method:** an agent skill in which plain code fetches the checks, job logs and diff, extracts the errors with regex and gives Claude Code compact JSON evidence; two small Cloudflare models, Clairic (extraction) and Clef (decisions), can be switched on. Compared Claude Code without the skill, with code only, and with code + small models on 13 failures (10 injected, 3 real PRs from httpx and pydantic), 3 runs each, 117 runs with Claude Haiku 5.5.
+- **Results:** with code only, the median run used 38% fewer input tokens (132k → 82k), cost 43% less and took 5 turns instead of 7; tokens were lower in all 13 cases. Overall correctness was 91–92% in every group: the skill named the failure category correctly more often (35 vs. 31 of 39) and the culprit file less often (27 vs. 30 of 30).
+- **Small models:** adding Clef and Clairic as advice saved nothing further. Clef was right every time it was at least 90% confident, but that covers only 9–10 distinct cases, so it is a signal, not a measured accuracy.
+- **Scope:** one model, one agent and a small benchmark built and labeled by the author; explanation and fix quality were not measured. Needs the `gh` CLI and Python; tested only in Claude Code.
+- **Links:** [github.com/MinKuanIsHere/ci-triage-skill](https://github.com/MinKuanIsHere/ci-triage-skill) · report ([English](https://github.com/MinKuanIsHere/ci-triage-skill/blob/main/docs/report.md) · [繁體中文](https://github.com/MinKuanIsHere/ci-triage-skill/blob/main/docs/report.zh-TW.md)) · MIT license
 
-![How the ci-triage skill splits the work](images/skills/ci-triage-diagram_architecture.png)
+![Motivation: every step is a model turn](images/skills/ci-triage-diagram_agent_vs_pipeline.png)
+
+![System 1 and System 2: who does what](images/skills/ci-triage-diagram_system1_vs_system2.png)
+
+![How the skill splits the work](images/skills/ci-triage-diagram_architecture.png)
 
 ![Tokens and cost fell; accuracy was similar](images/skills/ci-triage-fig1_summary.png)
+
+![Fewer input tokens in all 13 cases](images/skills/ci-triage-fig2_per_case.png)
+
+![Clef was right when confident, on few cases](images/skills/ci-triage-fig5_clef_confidence.png)
 
 ### tw-salary · Agent Skill, Personal Open Source
 *Taiwan listed-company salary lookup · MIT · Dec 2026*
@@ -120,24 +130,29 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 ![Result: overall Hit@1 (all 100 questions) and answer score against input tokens](images/experiments/multi-rag-cost.svg)
 
 ### Ontology RAG Lab · AI Experiment, Personal Research
-*Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026*
+*Cross-document RAG: which questions need a knowledge graph, and which only need vector search? · MIT · Dec 2026*
 
-- **Motivation:** many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.
-- **Method:** seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.
-- **Results:** vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).
-- **Why:** questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.
-- **Scope:** one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.
-- **Links:** [github.com/MinKuanIsHere/ontology-rag-lab](https://github.com/MinKuanIsHere/ontology-rag-lab) · [report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+- **Motivation:** when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
+- **Method:** two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.
+- **First study:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).
+- **Follow-up:** no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.
+- **Why:** the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
+- **Limitations:** 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.
+- **Links:** [github.com/MinKuanIsHere/ontology-rag-lab](https://github.com/MinKuanIsHere/ontology-rag-lab) · [report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [follow-up report](https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md) · [interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) (first study) · MIT license
 
-![Motivation: the answer is spread across documents](images/experiments/ontology-rag-motivation.svg)
+![Explorer, path view: how one question becomes an answer](images/experiments/ontology-rag-explorer-path.png)
 
-![Architecture: one protocol, seven retrieval pipelines](images/experiments/ontology-rag-architecture.svg)
+![Explorer, knowledge graph: what is connected](images/experiments/ontology-rag-explorer-graph.png)
 
-![Result: strict answer accuracy](images/experiments/ontology-rag-accuracy.svg)
+![Explorer, vector space: what is similar](images/experiments/ontology-rag-explorer-space.png)
 
-![Result: retrieval metrics](images/experiments/ontology-rag-retrieval.svg)
+![Method: one corpus, two experiments](images/experiments/ontology-rag-method.svg)
 
-![Why: where the graph context goes](images/experiments/ontology-rag-context.svg)
+![First study: only vector retrieval was clearly above the baseline](images/experiments/ontology-rag-accuracy.svg)
+
+![Follow-up: no graph method was clearly better on any kind of question](images/experiments/ontology-rag-followup.svg)
+
+![Why: the ontology graph sent mostly article text, some of it repeated](images/experiments/ontology-rag-context.svg)
 
 ### RetailLens MCP Lab · AI Experiment, Personal Research
 *Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers · MIT · Dec 2026*
@@ -190,7 +205,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/4xWEkGJYmog) · [playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (in Traditional Chinese) · [PM bot kit](https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html) (in Traditional Chinese, prompts also in English)
 - **Projects built with Orca:**
   - [Multi-RAG Lab](#multi-rag-lab--ai-experiment-personal-research) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
-  - [Ontology RAG Lab](#ontology-rag-lab--ai-experiment-personal-research) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).
+  - [Ontology RAG Lab](#ontology-rag-lab--ai-experiment-personal-research) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
   - [CryptoCurrencyDataAPI](#other-projects): live and historical crypto candlestick charts.
   - [Prompt_for_portfolio](#other-projects): risk questionnaire with an example asset allocation.
 

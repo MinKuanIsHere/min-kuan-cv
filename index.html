@@ -659,33 +659,55 @@
         <article id="ci-triage" class="project">
           <p class="cat">Agent Skill · Personal Open Source</p>
           <h3>ci-triage</h3>
-          <p class="role">GitHub Actions failure triage · MIT · Dec 2026</p>
+          <p class="role">GitHub Actions failure triage: which steps need an LLM, and which need only code? · MIT · Dec 2026</p>
           <ul class="bullets">
-            <li><b>Purpose:</b> when a GitHub Actions run fails, deterministic code reads the checks, job logs and diff and hands Claude Code compact JSON evidence instead of raw logs; a proof of concept of Cloudflare's System 1 / System 2 split.</li>
-            <li><b>Benchmark:</b> 13 failures (10 injected, 3 real PRs), 117 runs with Claude Haiku 5.5; median input tokens −38% (132k to 82k), cost −43%, answer correctness 91–92% in every group. One model, one session, a small author-built benchmark.</li>
-            <li><b>Works with:</b> agents that support the open SKILL.md standard, built here for Claude Code; needs the <code>gh</code> CLI and Python.</li>
-            <li><b>Repository:</b> <a href="https://github.com/MinKuanIsHere/ci-triage-skill" target="_blank" rel="noopener">github.com/MinKuanIsHere/ci-triage-skill</a> · MIT license</li>
+            <li><b>Motivation:</b> when a CI run fails, a coding agent usually lists the checks, downloads logs and reads the diff itself; each step is another model turn over a growing context. Cloudflare proposes giving bounded choices and field extraction to small models (System 1) and open-ended reasoning to a large model (System 2). How much does each part help in CI triage?</li>
+            <li><b>Method:</b> an agent skill in which plain code fetches the checks, job logs and diff, extracts the errors with regex and gives Claude Code compact JSON evidence; two small Cloudflare models, Clairic (extraction) and Clef (decisions), can be switched on. Compared Claude Code without the skill, with code only, and with code + small models on 13 failures (10 injected, 3 real PRs from httpx and pydantic), 3 runs each, 117 runs with Claude Haiku 5.5.</li>
+            <li><b>Results:</b> with code only, the median run used 38% fewer input tokens (132k → 82k), cost 43% less and took 5 turns instead of 7; tokens were lower in all 13 cases. Overall correctness was 91–92% in every group: the skill named the failure category correctly more often (35 vs. 31 of 39) and the culprit file less often (27 vs. 30 of 30).</li>
+            <li><b>Small models:</b> adding Clef and Clairic as advice saved nothing further. Clef was right every time it was at least 90% confident, but that covers only 9–10 distinct cases, so it is a signal, not a measured accuracy.</li>
+            <li><b>Scope:</b> one model, one agent and a small benchmark built and labeled by the author; explanation and fix quality were not measured. Needs the <code>gh</code> CLI and Python; tested only in Claude Code.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/ci-triage-skill" target="_blank" rel="noopener">github.com/MinKuanIsHere/ci-triage-skill</a> · report (<a href="https://github.com/MinKuanIsHere/ci-triage-skill/blob/main/docs/report.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ci-triage-skill/blob/main/docs/report.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · MIT license</li>
           </ul>
-          <div class="carousel" data-count="2" role="region" aria-roledescription="carousel" aria-label="ci-triage figures">
+          <div class="carousel" data-count="6" role="region" aria-roledescription="carousel" aria-label="ci-triage figures">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 2</span>
+                <span class="car-count" aria-live="polite">1 / 6</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 2">
-                <p class="slide-title">How the skill splits the work</p>
-                <div class="paper"><img src="images/skills/ci-triage-diagram_architecture.png" alt="Architecture: Claude Code (System 2) runs the ci-triage pipeline once; gh reads checks, job logs and the diff from GitHub Actions, regex parsers extract fields, optional Clairic-Flash and Clef-Flash small models add fields and a decision, and compact JSON evidence without raw logs returns to Claude Code, which answers with the category, rerun or fix, and culprit file." width="1900" height="1016" loading="lazy"></div>
-                <figcaption class="slide-foot">Green: deterministic code · Blue: small models (Skill-S1 only) · Orange: large model</figcaption>
+              <figure class="slide" aria-label="Slide 1 of 6">
+                <p class="slide-title">Motivation: every step is a model turn</p>
+                <div class="paper"><img src="images/skills/ci-triage-diagram_agent_vs_pipeline.png" alt="Schematic. Typical agent: the large model lists the checks, downloads the log, reads the diff and answers, and the context it re-reads grows each turn. This project: code fetches and parses the logs into compact JSON evidence, optionally with Clef and Clairic, and the large model reasons on it, reading a log excerpt only if needed." width="1528" height="1147" loading="lazy"></div>
+                <figcaption class="slide-foot">Schematic only: step count and block sizes are not measurements</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 2 of 2">
+              <figure class="slide" aria-label="Slide 2 of 6">
+                <p class="slide-title">System 1 and System 2: who does what</p>
+                <div class="paper"><img src="images/skills/ci-triage-diagram_system1_vs_system2.png" alt="System 1, small specialized models Clef and Clairic, picks from options and extracts typed fields. System 2, a large language model, here Claude Haiku 5.5, does open-ended reasoning. Deterministic code belongs to neither: it sends log and diff parts to System 1 and passes JSON evidence to System 2." width="1528" height="1118" loading="lazy"></div>
+                <figcaption class="slide-foot">Small models pick and extract · the large model reasons · plain code is neither</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 6">
+                <p class="slide-title">How the skill splits the work</p>
+                <div class="paper"><img src="images/skills/ci-triage-diagram_architecture.png" alt="Architecture: Claude Code (System 2) runs the ci-triage pipeline once; gh reads checks, job logs and the diff from GitHub Actions, regex parsers extract fields, optional Clairic-Flash and Clef-Flash small models add fields and a decision, and compact JSON evidence returns to Claude Code, which answers with the category, rerun or fix, and culprit file." width="1900" height="1016" loading="lazy"></div>
+                <figcaption class="slide-foot">Green: plain code · Blue: optional small models · Orange: large model</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 6">
                 <p class="slide-title">Tokens and cost fell; accuracy was similar</p>
                 <div class="paper"><img src="images/skills/ci-triage-fig1_summary.png" alt="Bar charts for Baseline, Skill-Regex and Skill-S1. Median Claude input tokens: 132k, 82k, 82k. Median cost per run: $0.0063, $0.0036, $0.0036. Answers correct: 92%, 91%, 92%." width="1820" height="742" loading="lazy"></div>
-                <figcaption class="slide-foot">39 runs per group, 13 cases, Claude Haiku 5.5 in Claude Code · single benchmark session</figcaption>
+                <figcaption class="slide-foot">39 runs per group, 13 cases, Claude Haiku 5.5 · Skill-Regex: code only · Skill-S1: code + small models</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 6">
+                <p class="slide-title">Fewer input tokens in all 13 cases</p>
+                <div class="paper"><img src="images/skills/ci-triage-fig2_per_case.png" alt="Per-case medians of Claude input tokens and turns for Baseline, Skill-Regex and Skill-S1. Both skill groups use fewer input tokens than Baseline in all 13 cases, from almost equal in c04-config to 686k against 342k and 447k in r02-pydantic-14513. Turns are lower in 10 cases, higher in 2 and tied in 1." width="1703" height="1108" loading="lazy"></div>
+                <figcaption class="slide-foot">Median of 3 runs per case, log scale · c: injected failure, r: real PR</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 6 of 6">
+                <p class="slide-title">Clef was right when confident, on few cases</p>
+                <div class="paper"><img src="images/skills/ci-triage-fig5_clef_confidence.png" alt="Clef-Flash decisions by confidence in 39 Skill-S1 runs. At confidence 0.9 or higher, 30 of 30 action and 27 of 27 category decisions are correct, from 10 and 9 distinct cases. The wrong ones are at about 0.71 for action and 0.48 for category." width="1821" height="624" loading="lazy"></div>
+                <figcaption class="slide-foot">39 Skill-S1 runs · repeated runs of a case are not independent</figcaption>
               </figure>
             </div>
           </div>
@@ -814,50 +836,61 @@
         <article id="ontology-rag-lab" class="project">
           <p class="cat">AI Experiment · Personal Research</p>
           <h3>Ontology RAG Lab</h3>
-          <p class="role">Cross-document RAG: do knowledge graphs and ontologies help when the evidence is spread over several articles? · MIT · Dec 2026</p>
+          <p class="role">Cross-document RAG: which questions need a knowledge graph, and which only need vector search? · MIT · Dec 2026</p>
           <ul class="bullets">
-            <li><b>Motivation:</b> many questions need several articles plus their outlets and dates. Graph-based RAG and ontology-guided knowledge graphs are the usual proposal for such multi-hop questions, but published evidence is mixed, so this study compares them under one protocol.</li>
-            <li><b>Method:</b> seven pipelines (vector RAG on Qdrant, with and without a reranker; Microsoft GraphRAG; an ontology-guided knowledge graph with source chunks, plus three single-change ablations) on 80 MultiHop-RAG questions over 150 news articles, with the same metadata, generator, prompt and 3,000-token context cap; every LLM call logged through a LiteLLM gateway; Wilson 95% CIs and exact McNemar tests with Holm correction.</li>
-            <li><b>Results:</b> vector retrieval answered 0.78 of questions with or without the reranker, which raised MRR@10 from 0.64 to 0.82 but not accuracy. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector) and the ontology knowledge graph 0.66, no different from the same graph without an ontology (0.65) and equal to a majority-answer baseline (0.65); removing source chunks dropped it to 0.47 (Holm p = 0.007).</li>
-            <li><b>Why:</b> questions named their outlets, so each hop was a direct passage lookup; the ontology only typed entities that retrieval never used; 97% of the graph context was chunk text, repeated once per linked entity.</li>
-            <li><b>Scope:</b> one run, 80 questions, a sample-learned ontology; shows that graph structure did not replace retrieving the right passages in this setting, not that ontologies never help.</li>
-            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/ontology-rag-lab</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">report</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">interactive explorer</a> · MIT license</li>
+            <li><b>Motivation:</b> when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.</li>
+            <li><b>Method:</b> two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.</li>
+            <li><b>First study:</b> vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).</li>
+            <li><b>Follow-up:</b> no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.</li>
+            <li><b>Why:</b> the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.</li>
+            <li><b>Limitations:</b> 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">github.com/MinKuanIsHere/ontology-rag-lab</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">report</a> · <a href="https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md" target="_blank" rel="noopener">follow-up report</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">interactive explorer</a> (first study) · MIT license</li>
           </ul>
-          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="Ontology RAG Lab figures">
+          <div class="carousel" data-count="7" role="region" aria-roledescription="carousel" aria-label="Ontology RAG Lab figures">
             <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="car-nav">
                 <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 5</span>
+                <span class="car-count" aria-live="polite">1 / 7</span>
                 <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
                 <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
               </div>
             </div>
             <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 5">
-                <p class="slide-title">Motivation: the answer is spread across documents</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-motivation.svg" alt="A real MultiHop-RAG question about the crypto figure on trial for fraud needs three articles from The Verge and TechCrunch, each supplying one fact, to answer Sam Bankman-Fried. The figure shows how each pipeline links documents: vector RAG matches chunks one by one, GraphRAG merges entities by name, the ontology knowledge graph joins typed entities with chunk nodes, and C plus meta also stores outlet, date and category as typed nodes. A second question shows that order in time lives in article metadata, so every pipeline gets the same metadata header." width="1500" height="1200" loading="lazy"></div>
-                <figcaption class="slide-foot">Queries, outlets, dates and evidence are real · what each pipeline retrieves is drawn by hand · Figure 1</figcaption>
+              <figure class="slide" aria-label="Slide 1 of 7">
+                <p class="slide-title">Explorer, path view: how one question becomes an answer</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-explorer-path.png" alt="Path view of the explorer for question m35, answered by the ontology graph: does the Sporting News article suggest that the Seattle Seahawks are on a losing streak, in contrast to the Essentially Sports article about the Houston Astros' earlier successful streak? Six columns run from the question through chunks, graph entities, ontology types and the context sent to the answer, Yes, marked correct. Both gold evidence chunks, d062#2 and d140#3, reach the context and are cited." width="1980" height="1136" loading="lazy"></div>
+                <figcaption class="slide-foot">Question m35, ontology graph (C) · orange = gold evidence · top part of the view</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 2 of 5">
-                <p class="slide-title">Architecture: one protocol, seven retrieval pipelines</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-architecture.svg" alt="Study pipeline: a hashed subset of 80 MultiHop-RAG questions and 150 articles, a shared chunker with a metadata header and automatic gold evidence; seven conditions are indexed and retrieved separately: A vector RAG, A+ with reranker, B GraphRAG 3.3.0, C ontology knowledge graph with chunks, and ablations C-free, C-nochunk and C plus meta. A provenance check measures evidence recall in context, then a shared generator answers under a 3,000-token cap, answers are scored, and results go to an academic report and an interactive explorer. Every call goes through a LiteLLM gateway." width="1400" height="856" loading="lazy"></div>
-                <figcaption class="slide-foot">Held fixed: data, chunks, metadata, models, prompt and context cap · varies: only the index and retrieval</figcaption>
+              <figure class="slide" aria-label="Slide 2 of 7">
+                <p class="slide-title">Explorer, knowledge graph: what is connected</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-explorer-graph.png" alt="Knowledge graph view for the same question: ten entities with their ontology types, such as Essentially Sports, Organization, and three text chunks. Solid lines are relations between entities, dashed lines join entities to their source chunk. The two gold evidence chunks, d140#3 and d062#2, sit in separate parts that are not connected to each other." width="1416" height="400" loading="lazy"></div>
+                <figcaption class="slide-foot">Same question · circles = entities, squares = text chunks, orange = gold evidence · positions carry no meaning</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 3 of 5">
-                <p class="slide-title">Result: only the vector pipelines beat the majority answer</p>
+              <figure class="slide" aria-label="Slide 3 of 7">
+                <p class="slide-title">Explorer, vector space: what is similar</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-explorer-space.png" alt="Vector space view for the same question: 813 text chunks as grey dots on a 2D map of their embeddings, with the question as a star. Three blue dots are the chunks sent to the model; two of them have an orange ring for gold evidence and lie in different regions of the map." width="1800" height="1120" loading="lazy"></div>
+                <figcaption class="slide-foot">Same question (★) · grey = all chunks, blue = chunks sent, orange ring = gold evidence · 2D PCA, distances are only a rough guide</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 7">
+                <p class="slide-title">Method: one corpus, two experiments</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-method.svg" alt="Method: 150 news articles, 813 text chunks and one answering model are shared by two experiments. First study, 80 MultiHop-RAG questions and seven pipelines: vector methods A and A+ with a reranker; graph methods B, GraphRAG local search, C, an ontology-guided graph with text chunks, C-free without the ontology, C-nochunk without the text chunks and C+meta with metadata nodes. Follow-up, 160 new questions and six methods: vector methods A+, A+filter and A-wide; graph methods B-local, C and B-global. Scores are not comparable between the two." width="900" height="592" loading="lazy"></div>
+                <figcaption class="slide-foot">Same 150 articles and answering model · the two question sets are scored separately</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 7">
+                <p class="slide-title">First study: only vector retrieval was clearly above the baseline</p>
                 <div class="paper"><img src="images/experiments/ontology-rag-accuracy.svg" alt="Strict answer accuracy with Wilson 95% intervals, n = 80 each: A 0.78, A+ 0.78, B 0.53, C 0.66, C-free 0.65, C-nochunk 0.47, C plus meta 0.62; the majority-answer baseline is 0.65." width="660" height="322" loading="lazy"></div>
-                <figcaption class="slide-foot">Dashed line: majority-answer baseline (0.65) · Figure 3</figcaption>
+                <figcaption class="slide-foot">80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 4</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 4 of 5">
-                <p class="slide-title">Result: the reranker improved ranking, not answers</p>
-                <div class="paper"><img src="images/experiments/ontology-rag-retrieval.svg" alt="Retrieval on the 60 answerable questions. Evidence recall in context: A 0.62, A+ 0.72, B 0.28, C 0.46, C-free 0.45, C-nochunk 0.00, C plus meta 0.40. All facts in context: A 0.37, A+ 0.43, B 0.03, C 0.20, C-free 0.15, C-nochunk 0.00, C plus meta 0.13. MRR@10: A 0.64, A+ 0.82, B 0.50, C 0.43, C-free 0.47, C-nochunk 0.33, C plus meta 0.42." width="668" height="264" loading="lazy"></div>
-                <figcaption class="slide-foot">60 answerable questions · Figure 4</figcaption>
+              <figure class="slide" aria-label="Slide 6 of 7">
+                <p class="slide-title">Follow-up: no graph method was clearly better on any kind of question</p>
+                <div class="paper"><img src="images/experiments/ontology-rag-followup.svg" alt="Correct answers out of 40 by kind of question. Direct lookup: vector A+ 40; graph B-local 40, C 37. Hidden link between two articles: vector A+ 6; graph B-local 8, C 0. List across all articles: vector A+ 5, A-wide 29; graph B-local 4, B-global 12, C 2. Date or outlet limit: vector A+ 36, A+filter 39; graph B-local 23, C 25. A-wide and B-global read about 122,000 tokens of text, the others at most 3,000." width="900" height="436" loading="lazy"></div>
+                <figcaption class="slide-foot">40 questions of each kind · not comparable with the first study · method names as on slide 4</figcaption>
               </figure>
-              <figure class="slide" aria-label="Slide 5 of 5">
-                <p class="slide-title">Why: graph context was mostly repeated source text</p>
+              <figure class="slide" aria-label="Slide 7 of 7">
+                <p class="slide-title">Why: the ontology graph sent mostly article text, some of it repeated</p>
                 <div class="paper"><img src="images/experiments/ontology-rag-context.svg" alt="Share of the 3,000-token context by type. A+ 100% source text seen for the first time. B 48% source text and 52% graph items. C and C-free 67% new source text and 30% repeated source text. C plus meta 62% new and 35% repeated. C-nochunk 100% graph items." width="640" height="264" loading="lazy"></div>
-                <figcaption class="slide-foot">Share of characters in the context, answerable questions · Figure 6</figcaption>
+                <figcaption class="slide-foot">First study · share of characters in the context, answerable questions</figcaption>
               </figure>
             </div>
           </div>
@@ -980,7 +1013,7 @@
             <li><b>Projects built with Orca:</b>
               <ul>
                 <li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
-                <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).</li>
+                <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
                 <li><a href="#op-crypto-data">CryptoCurrencyDataAPI</a>: live and historical crypto candlestick charts.</li>
                 <li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
               </ul>
