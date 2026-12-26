@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 436" width="900" height="436" role="img" aria-label="Follow-up: correct answers out of 40 by kind of question and method" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"><title>Follow-up: correct answers out of 40 by kind of question and method</title><defs><pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#d3eee4"/><rect width="3" height="7" fill="#0b7a5e"/></pattern></defs><rect width="900" height="436" fill="#ffffff"/>
+<text x="20" y="28" font-size="19" fill="#191919" font-weight="600" text-anchor="start">Correct answers out of 40, by kind of question</text>
+<rect x="20" y="44" width="22" height="14" fill="#257de0"/>
+<text x="50" y="56" font-size="14" fill="#191919" font-weight="normal" text-anchor="start">vector method</text>
+<rect x="176" y="44" width="22" height="14" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="206" y="56" font-size="14" fill="#191919" font-weight="normal" text-anchor="start">graph method (striped)</text>
+<text x="392" y="56" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">* model reads about 122,000 tokens of text; others at most 3,000</text>
+<path d="M20 78H440" stroke="#191919" stroke-width="1.5"/>
+<text x="20" y="101" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Direct lookup</text>
+<text x="440" y="101" font-size="13" fill="#444444" font-weight="normal" text-anchor="end">40 questions</text>
+<text x="20" y="129" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A+</text>
+<text x="112" y="129" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="166" y="114" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="114" width="200" height="20" fill="#257de0"/>
+<text x="376" y="129" font-size="14" fill="#191919" font-weight="600" text-anchor="start">40 / 40</text>
+<text x="20" y="157" font-size="14" fill="#191919" font-weight="600" text-anchor="start">B-local</text>
+<text x="112" y="157" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="166" y="142" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="142" width="200" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="376" y="157" font-size="14" fill="#191919" font-weight="600" text-anchor="start">40 / 40</text>
+<text x="20" y="185" font-size="14" fill="#191919" font-weight="600" text-anchor="start">C</text>
+<text x="112" y="185" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="166" y="170" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="170" width="185" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="376" y="185" font-size="14" fill="#191919" font-weight="600" text-anchor="start">37 / 40</text>
+<path d="M460 78H880" stroke="#191919" stroke-width="1.5"/>
+<text x="460" y="101" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Hidden link between two articles</text>
+<text x="880" y="101" font-size="13" fill="#444444" font-weight="normal" text-anchor="end">40 questions</text>
+<text x="460" y="129" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A+</text>
+<text x="552" y="129" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="606" y="114" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="114" width="30" height="20" fill="#257de0"/>
+<text x="816" y="129" font-size="14" fill="#191919" font-weight="600" text-anchor="start">6 / 40</text>
+<text x="460" y="157" font-size="14" fill="#191919" font-weight="600" text-anchor="start">B-local</text>
+<text x="552" y="157" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="606" y="142" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="142" width="40" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="816" y="157" font-size="14" fill="#191919" font-weight="600" text-anchor="start">8 / 40</text>
+<text x="460" y="185" font-size="14" fill="#191919" font-weight="600" text-anchor="start">C</text>
+<text x="552" y="185" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="606" y="170" width="200" height="20" fill="#f2f2f2"/>
+<text x="816" y="185" font-size="14" fill="#191919" font-weight="600" text-anchor="start">0 / 40</text>
+<path d="M20 224H440" stroke="#191919" stroke-width="1.5"/>
+<text x="20" y="247" font-size="16" fill="#191919" font-weight="600" text-anchor="start">List across all articles</text>
+<text x="440" y="247" font-size="13" fill="#444444" font-weight="normal" text-anchor="end">40 questions</text>
+<text x="20" y="275" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A+</text>
+<text x="112" y="275" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="166" y="260" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="260" width="25" height="20" fill="#257de0"/>
+<text x="376" y="275" font-size="14" fill="#191919" font-weight="600" text-anchor="start">5 / 40</text>
+<text x="20" y="303" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A-wide *</text>
+<text x="112" y="303" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="166" y="288" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="288" width="145" height="20" fill="#257de0"/>
+<text x="376" y="303" font-size="14" fill="#191919" font-weight="600" text-anchor="start">29 / 40</text>
+<text x="20" y="331" font-size="14" fill="#191919" font-weight="600" text-anchor="start">B-local</text>
+<text x="112" y="331" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="166" y="316" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="316" width="20" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="376" y="331" font-size="14" fill="#191919" font-weight="600" text-anchor="start">4 / 40</text>
+<text x="20" y="359" font-size="14" fill="#191919" font-weight="600" text-anchor="start">B-global *</text>
+<text x="112" y="359" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="166" y="344" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="344" width="60" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="376" y="359" font-size="14" fill="#191919" font-weight="600" text-anchor="start">12 / 40</text>
+<text x="20" y="387" font-size="14" fill="#191919" font-weight="600" text-anchor="start">C</text>
+<text x="112" y="387" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="166" y="372" width="200" height="20" fill="#f2f2f2"/>
+<rect x="166" y="372" width="10" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="376" y="387" font-size="14" fill="#191919" font-weight="600" text-anchor="start">2 / 40</text>
+<path d="M460 224H880" stroke="#191919" stroke-width="1.5"/>
+<text x="460" y="247" font-size="16" fill="#191919" font-weight="600" text-anchor="start">Date or outlet limit</text>
+<text x="880" y="247" font-size="13" fill="#444444" font-weight="normal" text-anchor="end">40 questions</text>
+<text x="460" y="275" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A+</text>
+<text x="552" y="275" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="606" y="260" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="260" width="180" height="20" fill="#257de0"/>
+<text x="816" y="275" font-size="14" fill="#191919" font-weight="600" text-anchor="start">36 / 40</text>
+<text x="460" y="303" font-size="14" fill="#191919" font-weight="600" text-anchor="start">A+filter</text>
+<text x="552" y="303" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">vector</text>
+<rect x="606" y="288" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="288" width="195" height="20" fill="#257de0"/>
+<text x="816" y="303" font-size="14" fill="#191919" font-weight="600" text-anchor="start">39 / 40</text>
+<text x="460" y="331" font-size="14" fill="#191919" font-weight="600" text-anchor="start">B-local</text>
+<text x="552" y="331" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="606" y="316" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="316" width="115" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="816" y="331" font-size="14" fill="#191919" font-weight="600" text-anchor="start">23 / 40</text>
+<text x="460" y="359" font-size="14" fill="#191919" font-weight="600" text-anchor="start">C</text>
+<text x="552" y="359" font-size="13" fill="#444444" font-weight="normal" text-anchor="start">graph</text>
+<rect x="606" y="344" width="200" height="20" fill="#f2f2f2"/>
+<rect x="606" y="344" width="125" height="20" fill="url(#h)" stroke="#0b7a5e" stroke-width="1.5"/>
+<text x="816" y="359" font-size="14" fill="#191919" font-weight="600" text-anchor="start">25 / 40</text>
+<text x="20" y="420" font-size="14" fill="#444444" font-weight="normal" text-anchor="start">No graph method met the rule for a clear gain over A+ (at least 0.20 more accurate, corrected p &lt; 0.05).</text>
+</svg>
