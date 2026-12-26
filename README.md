@@ -37,6 +37,7 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 
 - Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.
 - Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.
+- **Demo:** [demo video](https://youtu.be/RnTZWaZz3Dg) (YouTube).
 
 ### Compose → K8s · Side Project, KnowledgeDeck
 *Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026*
@@ -187,11 +188,11 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **Trade-offs:** a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
 - **Links:** article ([English](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md) · [繁體中文](https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md)) · [demo video](https://youtu.be/4xWEkGJYmog) · [playbook](https://minkuanishere.github.io/ai-field-notes/orca/playbook.html) (in Traditional Chinese) · [PM bot kit](https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html) (in Traditional Chinese, prompts also in English)
-  - Projects recently updated with Orca:
-    - CryptoCurrencyDataAPI ([repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)): view live and historical cryptocurrency candlestick charts in the browser.
-    - Prompt_for_portfolio ([repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [demo](https://minkuanishere.github.io/Prompt_for_portfolio/)): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).
-    - Multi-RAG Lab ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
-    - Ontology RAG Lab ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).
+- **Projects built with Orca:**
+  - [Multi-RAG Lab](#multi-rag-lab--ai-experiment-personal-research) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
+  - [Ontology RAG Lab](#ontology-rag-lab--ai-experiment-personal-research) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).
+  - [CryptoCurrencyDataAPI](#other-projects): live and historical crypto candlestick charts.
+  - [Prompt_for_portfolio](#other-projects): risk questionnaire with an example asset allocation.
 
 ![Playbook: one project, one PM bot](images/notes/orca-playbook-cover.png)
 
@@ -236,6 +237,14 @@ M.S. in Computer Science, delivering on-premises Generative AI from requirements
 - **FinTech Intern, Financial Service Platform Dept. · 將來銀行 NEXT Bank** · *Jan 2021 – Feb 2021* — Improved UI/UX and tested 10+ core mobile banking features, enhancing customer onboarding.
 
 ## Other Projects
+
+- **CryptoCurrencyDataAPI** (Side Project) — Live and historical cryptocurrency candlestick charts in the browser. [Repo](https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI) · [Demo](https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html)
+
+  ![Dashboard: BTC / USD hourly candles](images/projects/crypto-data-dashboard.png)
+
+- **Prompt_for_portfolio** (Side Project) — A risk questionnaire gives a risk level and an example asset allocation (illustrative, not investment advice). [Repo](https://github.com/MinKuanIsHere/Prompt_for_portfolio) · [Demo](https://minkuanishere.github.io/Prompt_for_portfolio/)
+
+  ![Example result: asset allocation ranges](images/projects/prompt-portfolio-allocation.png)
 
 - **Algorithmic Trading Thesis** (Master's Thesis, National Chengchi University) — Quantile Regression Forests for option settlement price returns; 88.7% accuracy and a 61.5% win rate.
 - **HAPPY: Heatmap Analysis via PON/POD Yield** (Journal Paper, National Chengchi University) — RF / XGBoost / LightGBM options framework; 63.3% accuracy, 62.4% precision.

@@ -223,6 +223,7 @@
   .op { padding: 22px 0; border-bottom: 1px solid var(--line); }
   .op h3 { font-size: 20px; margin-bottom: 6px; }
   .op .desc { color: var(--fg); font-size: 15.5px; max-width: 720px; }
+  .op .carousel { max-width: 420px; margin-top: 16px; }
 
   .project { padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid var(--line); }
   .project:last-child { border-bottom: 0; margin-bottom: 0; }
@@ -352,6 +353,8 @@
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
+      <a class="toc-sub" href="#op-crypto-data">CryptoCurrencyDataAPI</a>
+      <a class="toc-sub" href="#op-prompt-portfolio">Prompt_for_portfolio</a>
       <a class="toc-sub" href="#op-algo-thesis">Algorithmic Trading Thesis</a>
       <a class="toc-sub" href="#op-happy">HAPPY (Options Trading)</a>
       <a class="toc-sub" href="#op-tpex">TPEx Trading Supervision</a>
@@ -554,6 +557,7 @@
           <ul class="bullets">
             <li>Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.</li>
             <li>Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.</li>
+            <li><b>Demo:</b> <a href="https://youtu.be/RnTZWaZz3Dg" target="_blank" rel="noopener">demo video</a> (YouTube).</li>
           </ul>
           <div class="carousel" data-count="2" role="region" aria-roledescription="carousel" aria-label="Medical RAG slides">
             <div class="car-head">
@@ -972,16 +976,13 @@
             <li><b>How I use it:</b> each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.</li>
             <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
             <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
-            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese) · <a href="https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html" target="_blank" rel="noopener" hreflang="zh-Hant">PM bot kit</a> (in Traditional Chinese, prompts also in English)
+            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese) · <a href="https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html" target="_blank" rel="noopener" hreflang="zh-Hant">PM bot kit</a> (in Traditional Chinese, prompts also in English)</li>
+            <li><b>Projects built with Orca:</b>
               <ul>
-                <li>Projects recently updated with Orca:
-                  <ul>
-                    <li>CryptoCurrencyDataAPI (<a href="https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html" target="_blank" rel="noopener">demo</a>): view live and historical cryptocurrency candlestick charts in the browser.</li>
-                    <li>Prompt_for_portfolio (<a href="https://github.com/MinKuanIsHere/Prompt_for_portfolio" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/Prompt_for_portfolio/" target="_blank" rel="noopener">demo</a>): fill in a risk questionnaire to get a risk level and an example asset allocation (illustrative, not investment advice).</li>
-                    <li>Multi-RAG Lab (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
-                    <li>Ontology RAG Lab (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).</li>
-                  </ul>
-                </li>
+                <li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
+                <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on multi-hop news questions (update in progress).</li>
+                <li><a href="#op-crypto-data">CryptoCurrencyDataAPI</a>: live and historical crypto candlestick charts.</li>
+                <li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
               </ul>
             </li>
           </ul>
@@ -1067,6 +1068,42 @@
 
       <section id="other-projects" class="sec">
         <h2>Other Projects</h2>
+        <article id="op-crypto-data" class="op">
+          <p class="cat">Side Project</p>
+          <h3>CryptoCurrencyDataAPI</h3>
+          <p class="desc">Live and historical cryptocurrency candlestick charts in the browser. <a href="https://github.com/MinKuanIsHere/CryptoCurrencyDataAPI" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/CryptoCurrencyDataAPI/dashboard.html" target="_blank" rel="noopener">demo</a></p>
+          <div class="carousel" data-count="1" role="region" aria-label="CryptoCurrencyDataAPI screenshot">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge CryptoCurrencyDataAPI screenshot">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Dashboard: BTC / USD hourly candles</p>
+                <div class="paper"><img src="images/projects/crypto-data-dashboard.png" alt="Bitfinex Market Dashboard in a browser: BTC / USD hourly candlestick chart with volume bars for 14 to 24 December 2026, last price 47,826 USD, with interval buttons from 1 minute to 1 week and a CSV export." width="2560" height="1920" loading="lazy"></div>
+              </figure>
+            </div>
+          </div>
+        </article>
+        <article id="op-prompt-portfolio" class="op">
+          <p class="cat">Side Project</p>
+          <h3>Prompt_for_portfolio</h3>
+          <p class="desc">A risk questionnaire gives a risk level and an example asset allocation (illustrative, not investment advice). <a href="https://github.com/MinKuanIsHere/Prompt_for_portfolio" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/Prompt_for_portfolio/" target="_blank" rel="noopener">demo</a></p>
+          <div class="carousel" data-count="1" role="region" aria-label="Prompt_for_portfolio screenshot">
+            <div class="car-head">
+              <div class="car-nav">
+                <button type="button" class="diagram-expand" aria-label="Enlarge Prompt_for_portfolio screenshot">Enlarge</button>
+              </div>
+            </div>
+            <div class="track">
+              <figure class="slide">
+                <p class="slide-title">Example result: asset allocation ranges</p>
+                <div class="paper"><img src="images/projects/prompt-portfolio-allocation.png" alt="Asset allocation ranges table, marked as for illustration only: cash and time deposits 60 to 80% (NT$600,000 to 800,000), investment-grade bonds 20 to 40% (NT$200,000 to 400,000), stocks and equity funds 0%." width="1376" height="738" loading="lazy"></div>
+              </figure>
+            </div>
+          </div>
+        </article>
         <article id="op-algo-thesis" class="op">
           <p class="cat">Master's Thesis · National Chengchi University</p>
           <h3>Algorithmic Trading Thesis</h3>
