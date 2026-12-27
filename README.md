@@ -290,7 +290,7 @@ MIT · Dec 2026
 - **Method:** vector search, GraphRAG and an ontology-guided knowledge graph on 150 news articles, with 80 benchmark questions and a follow-up of 160 new ones.
 - **Result:** in the follow-up, with 40 questions of each kind, what worked depended on the kind of question.
   - **Direct lookup, or a date or outlet limit:** vector search with a reranker. It got 40 and 36 of 40 right; the graph methods got at most 40 and 25.
-  - **Lists across all articles:** read widely. A vector method that reads about 240 text chunks per question got 29 of 40, against 12 for GraphRAG global search and 5 for vector search with a reranker. Reading that widely took about ten times the tokens of vector search with a reranker.
+  - **Lists across all articles:** read widely. A vector method that read about 30% of the collection got 29 of 40, against 12 for GraphRAG global search and 5 for vector search with a reranker, at about ten times the tokens of the last one. In a larger collection, the same budget would cover less.
   - **Hidden links between articles:** no method solved these (at most 8 of 40).
   - **Knowledge graph:** not clearly better than vector search with a reranker on any kind of question.
 - **Limit:** one run per question and a weak ontology learned from 10 articles, so a good ontology may still help.
@@ -311,9 +311,9 @@ Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
 
 **Key numbers**
 
-- **0.78** — first study (80 questions, not the follow-up): vector search, share answered correctly
-- **0.53** — first study: GraphRAG (Holm p < 0.001 vs. reranked vector search)
-- **0.66** — first study: ontology graph (p = 0.09, not significant)
+- **0.78** — vector search, share answered correctly (80 benchmark questions)
+- **0.53** — GraphRAG, same 80 questions (Holm p < 0.001 vs. reranked vector search)
+- **0.66** — ontology graph, same 80 questions (p = 0.09, not significant)
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
 
@@ -431,7 +431,7 @@ MIT · Dec 2026
   - **Injection or personal data in the prompt:** input layer. Alone it reached 42.9% recall over all injection and leak prompts, and it masked personal data in 6 of 6 prompts that were still answered.
   - **Secrets in the model's reply:** output layer. It caught 5 of 6 leaks, none of which the input layer caught.
   - **Obfuscated or paraphrased attacks:** keyword and regex rules are not enough. They missed both injection prompts of this kind.
-- **Limit:** a small self-made dataset and a mock model, so the results show feasibility only.
+- **Limit:** a small self-made dataset and a mock model, so the results show feasibility only; the output layer's added gain was not statistically significant (p = 0.0625).
 
 <details>
 <summary>Read full details</summary>
@@ -491,7 +491,7 @@ MIT · Dec 2026
   - **Fetching checks, logs and diff, and extracting errors:** plain code. The skill built on it cut median input tokens by 38% and cost by 43%, with correctness at 91–92% in every group.
   - **Finding the root cause:** the large model, on that compact evidence. Check the culprit file yourself: with the skill it was named correctly less often (27 vs. 30 of 30).
   - **Small models as advice:** not worth adding yet; they saved nothing further.
-- **Limit:** one model and a small self-built benchmark.
+- **Limit:** one model and a small self-built benchmark; the quality of the root-cause explanation was not scored.
 
 <details>
 <summary>Read full details</summary>
