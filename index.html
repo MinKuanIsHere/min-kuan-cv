@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Min-Kuan Chen 陳旻寬</title>
-<meta name="description" content="Min-Kuan Chen (陳旻寬), with masters in computer science and financial engineering, builds measurable LLM systems: an on-premises fan-selection agent (~60× faster), InfoWeaver multimodal RAG (2.52× accuracy), and a medical RAG chatbot (87.6% citation recall).">
+<meta name="description" content="On-premises AI agents and RAG, from PoC to real use in industry and healthcare. AI Fan-Selection Agent: ~60× workflow speedup. InfoWeaver: 2.52× answer accuracy vs. Agentic RAG. Medical RAG: 87.6% citation recall.">
 <link rel="canonical" href="https://minkuanishere.github.io/min-kuan-cv/">
 <link rel="icon" href="data:,">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://minkuanishere.github.io/min-kuan-cv/">
 <meta property="og:title" content="Min-Kuan Chen 陳旻寬">
-<meta property="og:description" content="Min-Kuan Chen (陳旻寬), with masters in computer science and financial engineering, builds measurable LLM systems: an on-premises fan-selection agent (~60× faster), InfoWeaver multimodal RAG (2.52× accuracy), and a medical RAG chatbot (87.6% citation recall).">
+<meta property="og:description" content="On-premises AI agents and RAG, from PoC to real use in industry and healthcare. AI Fan-Selection Agent: ~60× workflow speedup. InfoWeaver: 2.52× answer accuracy vs. Agentic RAG. Medical RAG: 87.6% citation recall.">
 <meta property="og:image" content="https://minkuanishere.github.io/min-kuan-cv/images/og-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="First screen of the website: Masters in Computer Science and Financial Engineering, with three headline results.">
+<meta property="og:image:alt" content="First screen of the website: On-premises AI agents and RAG, from PoC to real use in industry and healthcare. Three headline results: ~60×, 2.52× and 87.6%.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="fonts/IBMPlexSans-Regular-Latin1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/IBMPlexSans-Bold-Latin1.woff2" as="font" type="font/woff2" crossorigin>
@@ -80,12 +80,17 @@ a { color:var(--accent-strong); }
 img { max-width:100%; }
 code { font-family:var(--font-mono); font-size:.88em; background:var(--surface2); color:var(--ink);
   padding:1px 6px; border-radius:4px; overflow-wrap:anywhere; }
-html:not(.js) :is(.switch, .tree-toggle, .mb-btn, .index-panel, .fig-controls) { display:none; }
+html:not(.js) :is(.switch, .tree-toggle, .icon-btn, .fig-controls) { display:none; }
 a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
 
 /* desktop sidebar */
 .sidebar { position:fixed; inset:0 auto 0 0; width:276px; z-index:60; display:flex; flex-direction:column;
   padding:30px 22px 22px; background:var(--surface); border-right:1px solid var(--line); }
+.icon-btn { width:44px; height:44px; padding:0; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;
+  border:0; border-radius:6px; background:transparent; color:var(--ink); }
+.icon-btn:hover { background:var(--surface2); }
+.icon-btn svg { width:24px; height:24px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+.drawer-close, .scrim { display:none; }
 .brand-name { font-size:1.28rem; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
 .brand-name a { color:var(--ink); text-decoration:none; }
 .brand-zh { color:var(--muted); font-size:.95rem; margin-left:8px; font-weight:500; }
@@ -95,7 +100,7 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
 .side-foot > a { display:inline-block; font-weight:600; text-decoration:none; padding:6px 0; font-size:.92rem; }
 .side-foot > a:hover { text-decoration:underline; }
 
-/* navigation tree: sidebar and mobile index */
+/* navigation tree */
 .tree, .tree-sub { list-style:none; margin:0; padding:0; }
 .tree-sec { border-top:1px solid var(--line); }
 .tree-sec:last-child { border-bottom:1px solid var(--line); }
@@ -116,7 +121,7 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
   font-size:.92rem; line-height:1.45; }
 .tree-sub a:hover { color:var(--ink); background:var(--surface2); }
 .tree-sub a[aria-current] { color:var(--accent-strong); font-weight:700; background:var(--accent-soft); }
-.sidebar .tree-row :focus-visible, .sidebar .tree-sub :focus-visible, .index-panel :focus-visible { outline-offset:-3px; }
+.sidebar .tree-row :focus-visible, .sidebar .tree-sub :focus-visible { outline-offset:-3px; }
 
 /* theme and light / dark switches */
 .appearance-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
@@ -145,16 +150,16 @@ main { max-width:940px; margin:0 auto; padding:44px clamp(20px,4vw,48px) 70px; }
 h1 { font-size:clamp(2.1rem,5vw,2.9rem); line-height:1.16; margin:0 0 6px; letter-spacing:-.015em; }
 h1 span { color:var(--accent-strong); font-size:.58em; white-space:nowrap; letter-spacing:0; }
 h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em; }
-.group-head { font-size:1.12rem; line-height:1.4; margin:30px 0 14px; }
+.group-head { font-size:1.12rem; line-height:1.4; margin:32px 0 4px; }
+.sec-lead { color:var(--muted); margin:0 0 18px; max-width:44em; }
+.sub-lead { color:var(--muted); margin:0 0 16px; font-size:.95rem; max-width:46em; }
 
 /* profile */
-.degree-line { color:var(--muted); font-weight:600; margin:0 0 14px; }
-.positioning { font-size:1.22rem; font-weight:600; margin:0 0 10px; max-width:34em; line-height:1.5; }
-.summary { color:var(--muted); max-width:42em; margin:0 0 20px; }
-.summary strong { color:var(--ink); }
-.profile-links { display:flex; flex-wrap:wrap; gap:8px 26px; margin:0 0 30px; }
-.profile-links a { font-weight:700; text-decoration:none; padding:8px 0; border-bottom:2px solid var(--accent); }
-.profile-links a:hover { color:var(--accent); }
+.positioning { font-size:1.22rem; font-weight:600; margin:12px 0 10px; max-width:34em; line-height:1.5; }
+.summary { color:var(--muted); max-width:44em; margin:0 0 12px; }
+.contact { list-style:none; margin:18px 0 28px; padding:0; }
+.contact li { overflow-wrap:anywhere; color:var(--muted); }
+.contact a { display:inline-block; padding:5px 0; font-weight:600; text-decoration-thickness:1px; text-underline-offset:3px; }
 .stat-row { display:grid; grid-template-columns:repeat(3,1fr); border-top:2px solid var(--ink); border-bottom:1px solid var(--line); }
 .stat-row a { text-decoration:none; color:var(--ink); padding:16px 18px 16px 0; display:block; }
 .stat-row a + a { border-left:1px solid var(--line); padding-left:18px; }
@@ -173,9 +178,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 .skill-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 40px; }
 .skill-group { padding:14px 0; border-top:1px solid var(--line); }
 .skill-group h3 { margin:0 0 7px; font-size:.86rem; letter-spacing:.06em; color:var(--accent-strong); text-transform:uppercase; }
-.tags { list-style:none; margin:0; padding:0; font-family:var(--font-mono); font-size:.88rem; line-height:1.9; }
-.tags li { display:inline; }
-.tags li:not(:last-child)::after { content:" · "; color:var(--muted); }
+.terms { margin:0; font-family:var(--font-mono); font-size:.88rem; line-height:1.9; }
 
 /* one item: name, organisation / role / time, text, key numbers, links, figures */
 .item { padding:34px 0; border-top:1px solid var(--line); scroll-margin-top:calc(var(--land) - 34px); }
@@ -192,6 +195,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 .points b { color:var(--ink); }
 .points ul { margin:8px 0 0; padding-left:1.1em; }
 .points ul li + li { margin-top:6px; }
+.tags { margin:2px 0 16px; color:var(--muted); font-size:.85rem; line-height:1.7; font-family:var(--font-mono); }
 .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px 32px; margin:12px 0 0; padding:16px 0;
   border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
 .metric b { display:block; font-size:1.55rem; color:var(--accent-strong); line-height:1.2; font-variant-numeric:tabular-nums; }
@@ -263,26 +267,22 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 .viewer [hidden] { display:none; }
 
 @media (max-width:920px) {
-  :root { --land:calc(var(--bar,146px) + 14px); }
-  .sidebar { display:none; }
+  :root { --land:72px; }
   .content { margin-left:0; }
-  .mobilebar { display:block; position:sticky; top:0; z-index:70; background:var(--surface); border-bottom:1px solid var(--line); }
-  .mb-row { display:flex; align-items:center; gap:10px; padding:10px 16px 4px; }
-  .mb-name { font-weight:700; font-size:.98rem; flex:1; min-width:0; white-space:nowrap; color:var(--ink); text-decoration:none; }
-  .mb-btn { min-height:42px; padding:7px 13px; border:1px solid var(--line); border-radius:6px; background:transparent;
-    color:var(--accent-strong); font-weight:700; font-size:.88rem; white-space:nowrap; }
-  .mb-btn i { display:inline-block; font-style:normal; margin-left:5px; transform:rotate(90deg); transition:transform .18s; }
-  .mb-btn[aria-expanded="true"] i { transform:rotate(-90deg); }
-  .tabs { display:flex; flex-wrap:wrap; padding:2px 8px 0; }
-  .tabs a { flex:1 1 auto; text-align:center; padding:9px 6px 8px; min-height:42px; color:var(--muted); font-weight:600;
-    font-size:.86rem; line-height:1.3; text-decoration:none; border-bottom:3px solid transparent; white-space:nowrap; }
-  .tabs a[aria-current] { color:var(--accent-strong); border-bottom-color:var(--accent); font-weight:700; }
-  .tabs a:focus-visible { outline-offset:-3px; }
-  .index-panel { display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100dvh - var(--bar,146px));
-    overflow-y:auto; overscroll-behavior:contain; padding:6px 16px 18px; background:var(--surface);
-    border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
-  .index-panel.open { display:block; }
-  .index-panel .appearance-row { margin-top:14px; padding-top:10px; justify-content:flex-start; gap:28px; }
+  .mobilebar { position:sticky; top:0; z-index:50; display:flex; align-items:center; gap:8px; height:58px; padding:0 16px 0 8px;
+    background:var(--surface); border-bottom:1px solid var(--line); }
+  .mb-name { flex:1; min-width:0; padding:8px 0; font-weight:700; white-space:nowrap; color:var(--ink); text-decoration:none; }
+  html:not(.js) .mobilebar { display:none; }
+  html:not(.js) .sidebar { position:static; width:auto; border-right:0; border-bottom:1px solid var(--line); }
+
+  /* the sidebar as a drawer */
+  .js .sidebar { width:min(320px,86vw); padding-bottom:max(14px,env(safe-area-inset-bottom,0px)); transform:translateX(-100%); visibility:hidden;
+    transition:transform .2s ease, visibility 0s linear .2s; }
+  .js.drawer-open .sidebar { transform:none; visibility:visible; transition:transform .2s ease, visibility 0s; }
+  .js.drawer-open { overflow:hidden; }
+  .drawer-open .scrim { display:block; position:fixed; inset:0; z-index:55; background:rgba(10,16,26,.55); touch-action:none; }
+  .drawer-close { display:inline-flex; position:absolute; top:12px; right:12px; }
+  .brand { padding-right:36px; }
   main { padding:30px 18px 60px; }
   .block { margin-top:48px; }
   .stat-row { grid-template-columns:1fr; }
@@ -304,7 +304,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   .fig-dots { order:9; flex:1 0 100%; gap:4px; }
   .fig-dots button { min-width:40px; padding:5px 4px; }
   /* a diagram is unreadable at phone width, so the enlarged one can be panned */
-  .viewer-body img { width:900px; }
+  .viewer-body img { width:var(--zoom,900px); }
   .viewer-foot p { flex-basis:100%; }
 }
 @media (prefers-reduced-motion:reduce) {
@@ -314,14 +314,23 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   .sidebar, .mobilebar, .fig-controls { display:none !important; }
   .content { margin-left:0; }
 }
+@media (max-width:920px) and (max-height:520px) {
+  .sidebar { padding-top:14px; }
+  .sidebar nav { margin-top:8px; }
+  .side-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:0; padding-top:4px; }
+  .side-foot > a { display:none; }
+  .side-foot .appearance-row { flex:1; margin:0; padding:0; border:0; }
+}
 </style>
 </head>
 <body>
 
-<aside class="sidebar">
-  <div>
+<div class="scrim"></div>
+<aside class="sidebar" id="sidebar" aria-label="Contents and settings">
+  <button type="button" class="icon-btn drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="brand">
     <div class="brand-name"><a href="#profile">Min-Kuan Chen</a><span class="brand-zh" lang="zh-Hant">陳旻寬</span></div>
-    <p class="brand-sub">Masters in Computer Science and Financial Engineering.<br>Measurable LLM systems for industry, research, and healthcare.</p>
+    <p class="brand-sub">On-premises AI agents and RAG</p>
   </div>
   <nav aria-label="Contents">
   <ul class="tree">
@@ -406,24 +415,21 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     </div>
   </div>
 </aside>
+<script>
+  /* open the categories the visitor left open, before the first paint; first visit: Profile */
+  (function () {
+    var open = ['profile'];
+    try { var saved = JSON.parse(localStorage.getItem('nav-open')); if (Array.isArray(saved)) open = saved; } catch (e) {}
+    document.querySelectorAll('.tree-sec').forEach(function (sec) {
+      sec.classList.toggle('open', open.indexOf(sec.dataset.sec) >= 0);
+    });
+  })();
+</script>
 
 <header class="mobilebar">
-  <div class="mb-row">
-    <a class="mb-name" href="#profile">Min-Kuan Chen</a>
-    <button type="button" class="mb-btn" id="indexBtn" aria-expanded="false" aria-controls="indexPanel">Index<i aria-hidden="true">›</i></button>
-    <button type="button" class="switch mode-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark mode"><span class="sw-off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
-  </div>
-  <nav class="tabs" aria-label="Categories">
-    <a href="#profile">Profile</a>
-    <a href="#featured-projects">Featured</a>
-    <a href="#ai-lab">AI Lab</a>
-    <a href="#agent-skills">Agent Skills</a>
-    <a href="#publications">Publications</a>
-    <a href="#experience">Experience</a>
-    <a href="#ml-projects">ML</a>
-    <a href="#finance-projects">Finance</a>
-  </nav>
-  <nav class="index-panel" id="indexPanel" aria-label="Index"></nav>
+  <button type="button" class="icon-btn menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="mb-name" href="#profile">Min-Kuan Chen</a>
+  <button type="button" class="switch mode-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark mode"><span class="sw-off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
 </header>
 
 <div class="content">
@@ -431,16 +437,14 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 
 <section class="block" id="profile">
 <h1>Min-Kuan Chen <span lang="zh-Hant">陳旻寬</span></h1>
-<p class="degree-line">Masters in Computer Science and Financial Engineering</p>
-<p class="positioning">Building measurable LLM systems for industry, research, and healthcare.</p>
-<p class="summary">I build <strong>AI agents, multimodal RAG pipelines, and on-premises LLM serving</strong> for real users — fan engineers selecting parts, enterprise documents spanning 21 formats, and an ophthalmology chatbot physicians can trust.</p>
-<p class="profile-links">
-  <a href="#featured-projects">Featured Projects</a>
-  <a href="#ai-lab">AI Lab</a>
-  <a href="mailto:minkuanchen99@gmail.com">minkuanchen99@gmail.com</a>
-  <a class="out" href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">GitHub</a>
-  <a class="out" href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">LinkedIn</a>
-</p>
+<p class="positioning">On-premises AI agents and RAG, from PoC to real use in industry and healthcare.</p>
+<p class="summary">M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Led an AI agent platform used by ~30 engineers at AVC, and built the RAG for a medical chatbot used by patients at Taipei Veterans General Hospital.</p>
+<p class="summary">Hands-on with system integration, AI agents, MCP tools and agent skills, RAG evaluation and multi-RAG comparison (text, image, mixed), multi-agent project management with Orca, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.</p>
+<ul class="contact">
+  <li>Email: <a href="mailto:minkuanchen99@gmail.com">minkuanchen99@gmail.com</a></li>
+  <li>GitHub: <a href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">https://github.com/MinKuanIsHere</a></li>
+  <li>LinkedIn: <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">https://www.linkedin.com/in/min-kuan-chen-89a525236/</a></li>
+</ul>
 <div class="stat-row">
   <a href="#avc"><b>~60×</b><span><strong>AI Fan-Selection Agent</strong> — workflow speedup, 10 min → 10 s</span></a>
   <a href="#infoweaver"><b>2.52×</b><span><strong>InfoWeaver</strong> — answer accuracy vs. Agentic RAG, −81.7% tokens</span></a>
@@ -481,16 +485,18 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 <section class="block" id="core-stack"><span id="skills" class="old-anchor"></span>
 <h2>Core Stack</h2>
 <div class="skill-groups">
-  <div class="skill-group"><h3>Programming</h3><ul class="tags"><li>Python</li><li>SQL</li><li>C/C++</li><li>JavaScript</li></ul></div>
-  <div class="skill-group"><h3>AI / LLM</h3><ul class="tags"><li>LLM</li><li>RAG</li><li>AI Agents</li><li>LangChain</li><li>LangGraph</li><li>Model Context Protocol (MCP)</li><li>Hermes agent</li><li>VLM</li><li>PyTorch</li><li>Fine-tuning (LoRA, LLaMA-Factory)</li><li>vLLM</li><li>Model Serving</li><li>Inference Optimization (KV Cache, Continuous Batching)</li></ul></div>
-  <div class="skill-group"><h3>Backend</h3><ul class="tags"><li>FastAPI</li><li>Django</li><li>Celery</li><li>REST APIs</li><li>Redis</li></ul></div>
-  <div class="skill-group"><h3>Data</h3><ul class="tags"><li>Vector Search</li><li>Embeddings</li><li>Hybrid Search (BM25)</li><li>pgvector</li><li>FAISS</li><li>Qdrant</li><li>PostgreSQL</li></ul></div>
-  <div class="skill-group"><h3>DevOps</h3><ul class="tags"><li>Linux</li><li>Docker</li><li>Kubernetes</li><li>Helm</li><li>Prometheus</li><li>Grafana</li><li>CI/CD (GitHub, GitLab)</li><li>Git</li></ul></div>
+  <div class="skill-group"><h3>Programming</h3><p class="terms">Python&nbsp;· SQL&nbsp;· C/C++&nbsp;· JavaScript</p></div>
+  <div class="skill-group"><h3>AI Agents</h3><p class="terms">AI Agents&nbsp;· Multi-agent / multi-project management (Orca)&nbsp;· LangChain&nbsp;· LangGraph&nbsp;· Model Context Protocol (MCP)&nbsp;· Agent Skills (SKILL.md)&nbsp;· Hermes agent&nbsp;· Claude Code&nbsp;· Codex CLI&nbsp;· Cursor (Grok Build)</p></div>
+  <div class="skill-group"><h3>LLM / RAG</h3><p class="terms">LLM&nbsp;· Retrieval-Augmented Generation (RAG)&nbsp;· Multimodal RAG&nbsp;· GraphRAG&nbsp;· Knowledge Graph&nbsp;· Reranking&nbsp;· LLM Evaluation (LLM-as-a-Judge)&nbsp;· LLM Guardrails (LiteLLM)&nbsp;· VLM&nbsp;· PyTorch&nbsp;· Fine-tuning (LoRA, LLaMA-Factory)&nbsp;· vLLM&nbsp;· Ollama</p></div>
+  <div class="skill-group"><h3>Backend</h3><p class="terms">FastAPI&nbsp;· Django&nbsp;· Django Ninja&nbsp;· Celery&nbsp;· Redis&nbsp;· REST APIs&nbsp;· MinIO&nbsp;· Access Control (RBAC, ACL)</p></div>
+  <div class="skill-group"><h3>Data</h3><p class="terms">Vector Search&nbsp;· Embeddings&nbsp;· Hybrid Search (BM25)&nbsp;· pgvector&nbsp;· FAISS&nbsp;· Qdrant&nbsp;· PostgreSQL</p></div>
+  <div class="skill-group"><h3>DevOps</h3><p class="terms">Linux&nbsp;· Docker&nbsp;· Kubernetes&nbsp;· Helm&nbsp;· KEDA&nbsp;· Prometheus&nbsp;· Grafana&nbsp;· CI/CD (GitHub Actions, GitLab)&nbsp;· Git</p></div>
 </div>
 </section>
 
 <section class="block" id="featured-projects"><span id="projects" class="old-anchor"></span>
 <h2>Featured Projects</h2>
+<p class="sec-lead">Systems built for industry, thesis research and healthcare, plus a self-directed Kubernetes migration.</p>
 <article class="item" id="avc">
   <h3 class="item-name">AI Fan-Selection Agent</h3>
   <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
@@ -501,6 +507,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li>Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.</li>
     <li>Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).</li>
   </ul>
+  <p class="tags">LangGraph&nbsp;· LangChain&nbsp;· MCP&nbsp;· vLLM&nbsp;· Django</p>
   <div class="metrics">
     <div class="metric"><b>~60×</b><span>workflow speedup, 10 min → 10 s</span></div>
     <div class="metric"><b>500+</b><span>fan models searchable</span></div>
@@ -552,6 +559,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li>Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.</li>
     <li>Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).</li>
   </ul>
+  <p class="tags">Multimodal RAG&nbsp;· pgvector&nbsp;· bge-m3&nbsp;· Docling&nbsp;· Whisper&nbsp;· Hermes agent</p>
   <div class="metrics">
     <div class="metric"><b>2.52×</b><span>answer accuracy vs. Agentic RAG</span></div>
     <div class="metric"><b>−81.7%</b><span>token consumption</span></div>
@@ -601,6 +609,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li>Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.</li>
     <li>Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.</li>
   </ul>
+  <p class="tags">FAISS + BM25&nbsp;· RRF&nbsp;· LoRA&nbsp;· LLM judge</p>
   <div class="metrics">
     <div class="metric"><b>87.6%</b><span>citation recall, on par with GPT-4o-mini</span></div>
     <div class="metric"><b>61.2% → 12.5%</b><span>physician low scores after judge alignment</span></div>
@@ -640,6 +649,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li>Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.</li>
     <li>Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.</li>
   </ul>
+  <p class="tags">Kubernetes&nbsp;· Helm&nbsp;· KEDA&nbsp;· Prometheus&nbsp;· Grafana</p>
   <div class="metrics">
     <div class="metric"><b>125 s → 46 s</b><span>200 jobs drained, KEDA vs. CPU HPA</span></div>
     <div class="metric"><b>32 → 1</b><span>errors during node drain with PDB</span></div>
@@ -676,7 +686,9 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 
 <section class="block" id="ai-lab"><span id="ai-experiments" class="old-anchor"></span>
 <h2>AI Lab</h2>
+<p class="sec-lead">Small personal experiments, each with its method, results and limits.</p>
 <h3 class="group-head">Retrieval &amp; RAG</h3>
+<p class="sub-lead">How should evidence be represented: page images or text, graphs or plain passages?</p>
 <article class="item" id="multi-rag-lab">
   <h4 class="item-name">Multi-RAG Lab</h4>
   <p class="cat">AI Experiment · Personal Research</p>
@@ -689,6 +701,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Why:</b> 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.</li>
     <li><b>Scope:</b> one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.</li>
   </ul>
+  <p class="tags">Text, image and mixed RAG&nbsp;· Reranking&nbsp;· LiteLLM&nbsp;· MMLongBench-Doc</p>
   <div class="metrics">
     <div class="metric"><b>0.99 vs. 0.24</b><span>Hit@1 after rerank, image RAG vs. text RAG (100 questions, 10 PDFs)</span></div>
     <div class="metric"><b>0.79 → 0.99</b><span>image RAG Hit@1, before → after rerank</span></div>
@@ -767,6 +780,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Why:</b> the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.</li>
     <li><b>Limitations:</b> 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.</li>
   </ul>
+  <p class="tags">Vector search&nbsp;· GraphRAG&nbsp;· Ontology knowledge graph&nbsp;· MultiHop-RAG</p>
   <div class="metrics">
     <div class="metric"><b>0.78</b><span>vector search, share answered correctly (first study, 80 questions)</span></div>
     <div class="metric"><b>0.53</b><span>GraphRAG (Holm p &lt; 0.001 vs. reranked vector search)</span></div>
@@ -781,6 +795,11 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </p>
   <div class="gallery" role="region" aria-label="Ontology RAG Lab figures">
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
+      <figure class="slide">
+        <p class="fig-title">Four methods compared: how each one connects the documents</p>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-connect.svg" alt="One question about a person in the crypto industry needs three articles from The Verge and TechCrunch; the answer is Sam Bankman-Fried. Below, how each method links the articles. A / A+, vector RAG: nothing, each chunk is matched on its own. B, GraphRAG: one entity node shared by all articles, with the alias SBF not merged. C, ontology knowledge graph with chunks: typed entities and relations with chunk nodes pointing back to text. C + meta: also outlets and dates as typed nodes. Two columns on the right say when each is expected to help and to fail; they are expectations from before the run, not findings." width="1500" height="878" data-zoom="1500" loading="lazy"></div>
+        <figcaption>Question, outlets and dates are real; retrieval is drawn by hand · the two right columns are expectations before the run, not results · Figure 1 of the report</figcaption>
+      </figure>
       <figure class="slide">
         <p class="fig-title">Explorer, path view: how one question becomes an answer</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-path.png" alt="Path view of the explorer for question m35, answered by the ontology graph: does the Sporting News article suggest that the Seattle Seahawks are on a losing streak, in contrast to the Essentially Sports article about the Houston Astros&#x27; earlier successful streak? Six columns run from the question through chunks, graph entities, ontology types and the context sent to the answer, Yes, marked correct. Both gold evidence chunks, d062#2 and d140#3, reach the context and are cited." width="1980" height="1136" loading="lazy"></div>
@@ -804,12 +823,12 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
       <figure class="slide">
         <p class="fig-title">First study: only vector retrieval was clearly above the baseline</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-accuracy.svg" alt="Strict answer accuracy with Wilson 95% intervals, n = 80 each: A 0.78, A+ 0.78, B 0.53, C 0.66, C-free 0.65, C-nochunk 0.47, C plus meta 0.62; the majority-answer baseline is 0.65." width="660" height="322" loading="lazy"></div>
-        <figcaption>80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 4</figcaption>
+        <figcaption>80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Follow-up: no graph method was clearly better on any kind of question</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-followup.svg" alt="Correct answers out of 40 by kind of question. Direct lookup: vector A+ 40; graph B-local 40, C 37. Hidden link between two articles: vector A+ 6; graph B-local 8, C 0. List across all articles: vector A+ 5, A-wide 29; graph B-local 4, B-global 12, C 2. Date or outlet limit: vector A+ 36, A+filter 39; graph B-local 23, C 25. A-wide and B-global read about 122,000 tokens of text, the others at most 3,000." width="900" height="436" loading="lazy"></div>
-        <figcaption>40 questions of each kind · not comparable with the first study · method names as on slide 4</figcaption>
+        <figcaption>40 questions of each kind · not comparable with the first study · method names as on slide 5</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Why: the ontology graph sent mostly article text, some of it repeated</p>
@@ -819,14 +838,15 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Explorer, path view: how one question becomes an answer" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, knowledge graph: what is connected">2</button><button type="button" aria-label="Figure 3: Explorer, vector space: what is similar">3</button><button type="button" aria-label="Figure 4: Method: one corpus, two experiments">4</button><button type="button" aria-label="Figure 5: First study: only vector retrieval was clearly above the baseline">5</button><button type="button" aria-label="Figure 6: Follow-up: no graph method was clearly better on any kind of question">6</button><button type="button" aria-label="Figure 7: Why: the ontology graph sent mostly article text, some of it repeated">7</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: First study: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Follow-up: no graph method was clearly better on any kind of question">7</button><button type="button" aria-label="Figure 8: Why: the ontology graph sent mostly article text, some of it repeated">8</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
-      <span class="fig-count" aria-live="polite">1 / 7</span>
+      <span class="fig-count" aria-live="polite">1 / 8</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
   </div>
 </article>
 <h3 class="group-head">Agent behaviour &amp; safety</h3>
+<p class="sub-lead">Does role guidance fit answers to the asker, what do gateway guardrails stop, and which CI triage steps need an LLM?</p>
 <article class="item" id="retaillens-mcp">
   <h4 class="item-name">RetailLens MCP Lab</h4>
   <p class="cat">AI Experiment · Personal Research</p>
@@ -839,6 +859,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Prerequisites:</b> permission controls held under every test: 299/299 automated tests, 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, and 8/8 agent scenarios in both English and Chinese.</li>
     <li><b>Scope:</b> synthetic data, five cases, one question and one model, with the guidance written for those cases; shows feasibility, not generalisation or production security.</li>
   </ul>
+  <p class="tags">MCP&nbsp;· RBAC&nbsp;· Claude Haiku</p>
   <div class="metrics">
     <div class="metric"><b>6/20 → 20/20</b><span>answers that fit the asker, before → after role guidance</span></div>
     <div class="metric"><b>11 of 12</b><span>claims supported; H4 was not</span></div>
@@ -898,6 +919,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Results:</b> recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p &lt; 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.</li>
     <li><b>Limits:</b> small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.</li>
   </ul>
+  <p class="tags">LiteLLM Proxy&nbsp;· Injection detection&nbsp;· PII masking</p>
   <div class="metrics">
     <div class="metric"><b>0% → 78.6%</b><span>recall, no guardrails → input + output layers (95% CI 52.4–92.4%, mock LLM)</span></div>
     <div class="metric"><b>42.9%</b><span>recall with the input layer only</span></div>
@@ -958,6 +980,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Small models:</b> adding Clef and Clairic as advice saved nothing further. Clef was right every time it was at least 90% confident, but that covers only 9–10 distinct cases, so it is a signal, not a measured accuracy.</li>
     <li><b>Scope:</b> one model, one agent and a small benchmark built and labeled by the author; explanation and fix quality were not measured. Needs the <code>gh</code> CLI and Python; tested only in Claude Code.</li>
   </ul>
+  <p class="tags">GitHub Actions&nbsp;· gh CLI&nbsp;· Python&nbsp;· Claude Code</p>
   <div class="metrics">
     <div class="metric"><b>−38%</b><span>median input tokens, 132k → 82k, code only vs. no skill</span></div>
     <div class="metric"><b>−43%</b><span>cost, code only vs. no skill</span></div>
@@ -1015,7 +1038,9 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 
 <section class="block" id="agent-skills">
 <h2>Agent Skills</h2>
+<p class="sec-lead">Installable skills for AI agents.</p>
 <h3 class="group-head">Workflow skills</h3>
+<p class="sub-lead">How agents are managed, and how experiments are run.</p>
 <article class="item" id="orca-pm-kit"><span id="ai-field-notes" class="old-anchor"></span><span id="multi-agent-orca" class="old-anchor"></span>
   <h4 class="item-name">orca-pm-kit</h4>
   <p class="cat">Agent Skill · Personal Open Source</p>
@@ -1036,6 +1061,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 <li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
 </ul></li>
   </ul>
+  <p class="tags">Orca&nbsp;· Claude Code&nbsp;· SOUL.md&nbsp;· Python</p>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit" target="_blank" rel="noopener">Repository</a>
     <a class="out" href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Meet Orca</a>
@@ -1072,12 +1098,17 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
         <div class="fig-paper"><img src="images/skills/orca-pm-kit-setup.png" alt="Setup steps 2 and 3, with chat messages. 2: open a new chat with the bot and say “Set yourself up as the project PM”; the bot asks to confirm the project name and repository path before changing any file. 3: read the diff, which changes SOUL.md and adds 3 skills; after the answer “Yes” the bot reports that setup is done, the check says OK and the original SOUL.md is backed up." width="2000" height="1214" loading="lazy"></div>
         <figcaption>Step 1, not shown, installs the skill · conversation from one test, shortened</figcaption>
       </figure>
+      <figure class="slide">
+        <p class="fig-title">Open Orca and see who is waiting for you</p>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-bots-list.png" alt="Orca’s Bots list, in Traditional Chinese, with five bots and four numbered markers. 1, Bot: mostly one per project, its PM. 2, Needs you: “1 item needs you”, something waits for your decision. 3, Main chat: where you talk to the PM. 4, Worker: work the PM has dispatched, each in its own session." width="1982" height="1764" loading="lazy"></div>
+        <figcaption>Bots list in Orca, one PM bot for most projects · interface in Traditional Chinese</figcaption>
+      </figure>
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Before and after: one PM per project" aria-current="true">1</button><button type="button" aria-label="Figure 2: Architecture: Orca connects, the agent thinks">2</button><button type="button" aria-label="Figure 3: Decision loop: a blocker comes back to me">3</button><button type="button" aria-label="Figure 4: Workflow: set the standard first, verify against the same one">4</button><button type="button" aria-label="Figure 5: Setup: say one sentence, then approve the changes">5</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Before and after: one PM per project" aria-current="true">1</button><button type="button" aria-label="Figure 2: Architecture: Orca connects, the agent thinks">2</button><button type="button" aria-label="Figure 3: Decision loop: a blocker comes back to me">3</button><button type="button" aria-label="Figure 4: Workflow: set the standard first, verify against the same one">4</button><button type="button" aria-label="Figure 5: Setup: say one sentence, then approve the changes">5</button><button type="button" aria-label="Figure 6: Open Orca and see who is waiting for you">6</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
-      <span class="fig-count" aria-live="polite">1 / 5</span>
+      <span class="fig-count" aria-live="polite">1 / 6</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
   </div>
@@ -1093,6 +1124,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Example:</b> distilled from <a href="#guardrail-lab">LiteLLM Guardrail Lab</a> in AI Lab above.</li>
     <li><b>Works with:</b> agents that read the SKILL.md format (Claude Code, Codex, Hermes Agent); the template scripts use only the Python standard library.</li>
   </ul>
+  <p class="tags">SKILL.md&nbsp;· Python&nbsp;· Wilson 95% CI&nbsp;· McNemar test</p>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/ai-experiment-study" target="_blank" rel="noopener">Repository</a>
     <span>MIT license</span>
@@ -1111,6 +1143,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </div>
 </article>
 <h3 class="group-head">Data &amp; knowledge skills</h3>
+<p class="sub-lead">Meeting records and salary data that can be traced to their source.</p>
 <article class="item" id="meeting-record">
   <h4 class="item-name">meeting-record</h4>
   <p class="cat">Agent Skill · Personal Open Source</p>
@@ -1123,6 +1156,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Samples:</b> four public clips (three Mandarin AISHELL-4 meetings and a Guiyang dialect WIKITONGUES conversation) run end to end, shown on an Obsidian-style demo site. Each meeting sample is the first 240 seconds and the conversation is about the first 90 seconds; every draft stays in draft status until a human approves it.</li>
     <li><b>Works with:</b> built for Hermes Agent; the scripts also work from Claude Code or any agent that can run Python.</li>
   </ul>
+  <p class="tags">faster-whisper&nbsp;· Obsidian&nbsp;· Python</p>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/meeting-record-skill" target="_blank" rel="noopener">Repository</a>
     <a class="out" href="https://minkuanishere.github.io/meeting-record-skill/" target="_blank" rel="noopener">Live demo</a>
@@ -1136,7 +1170,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
         <figcaption>Local by default · attachments are linked by path, never read</figcaption>
       </figure>
       <figure class="slide">
-        <p class="fig-title">Live demo result: the vault index of four draft meetings</p>
+        <p class="fig-title">Live demo result: the vault index of four draft notes</p>
         <div class="fig-paper"><img src="images/skills/meeting-record-demo-vault-index.jpg" alt="Meeting vault index in an Obsidian-style page, in Traditional Chinese. A table of recent meetings lists three AISHELL-4 samples and one WIKITONGUES sample with date, category, summary, tags, open actions and missing information; the sidebar shows status: draft." width="1360" height="920" loading="lazy"></div>
         <figcaption>Live demo screenshot · three AISHELL-4 meetings (first 240 s each) and one WIKITONGUES Guiyang conversation (first ~90 s), all status: draft · interface in Traditional Chinese</figcaption>
       </figure>
@@ -1153,7 +1187,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Pipeline: from audio to a reviewed Obsidian note" aria-current="true">1</button><button type="button" aria-label="Figure 2: Live demo result: the vault index of four draft meetings">2</button><button type="button" aria-label="Figure 3: Live demo result: draft metadata, status stays draft">3</button><button type="button" aria-label="Figure 4: Live demo result: summary with transcript timestamps">4</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Pipeline: from audio to a reviewed Obsidian note" aria-current="true">1</button><button type="button" aria-label="Figure 2: Live demo result: the vault index of four draft notes">2</button><button type="button" aria-label="Figure 3: Live demo result: draft metadata, status stays draft">3</button><button type="button" aria-label="Figure 4: Live demo result: summary with transcript timestamps">4</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 4</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
@@ -1170,6 +1204,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     <li><b>Data source:</b> Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.</li>
     <li><b>Works with:</b> any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.</li>
   </ul>
+  <p class="tags">MOPS&nbsp;· TWSE / TPEx OpenAPI&nbsp;· Python</p>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/tw-salary-skill" target="_blank" rel="noopener">Repository</a>
     <span>MIT license</span>
@@ -1347,12 +1382,6 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   function all(sel, from) { return Array.prototype.slice.call((from || document).querySelectorAll(sel)); }
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
-  /* The mobile index shows the same tree as the sidebar. */
-  var panel = document.getElementById('indexPanel');
-  var sideNav = document.querySelector('.sidebar nav');
-  panel.prepend(sideNav.querySelector('.tree').cloneNode(true));
-  panel.append(document.querySelector('.side-foot .appearance-row').cloneNode(true));
-
   /* theme and light / dark */
   function syncSwitches() {
     all('.tone-switch').forEach(function (b) { b.setAttribute('aria-checked', String(root.dataset.tone === 'warm')); });
@@ -1382,71 +1411,89 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   });
   syncSwitches();
 
-  /* height of the sticky mobile bar; its tabs wrap, so it is measured */
+  /* On narrow screens the sidebar is a drawer behind the menu button. */
   var bar = document.querySelector('.mobilebar');
-  function measureBar() {
-    var h = bar.getBoundingClientRect().height;
-    if (h) root.style.setProperty('--bar', h + 'px');
+  var side = document.getElementById('sidebar');
+  var sideNav = side.querySelector('nav');
+  var content = document.querySelector('.content');
+  var menuBtn = document.querySelector('.menu-btn');
+  var closeBtn = document.querySelector('.drawer-close');
+  function drawerOpen() { return root.classList.contains('drawer-open'); }
+  function setDrawer(open) {
+    if (open === drawerOpen()) return;
+    root.classList.toggle('drawer-open', open);
+    menuBtn.setAttribute('aria-expanded', String(open));
+    bar.inert = content.inert = open;
+    if (open) {
+      side.setAttribute('role', 'dialog');
+      side.setAttribute('aria-modal', 'true');
+      reveal();
+      closeBtn.focus();
+    } else {
+      side.removeAttribute('role');
+      side.removeAttribute('aria-modal');
+      menuBtn.focus({ preventScroll: true });
+    }
   }
-  measureBar();
-
-  /* mobile index */
-  var indexBtn = document.getElementById('indexBtn');
-  function setIndex(open) {
-    panel.classList.toggle('open', open);
-    indexBtn.setAttribute('aria-expanded', String(open));
-    if (!open) return;
-    var link = panel.querySelector('[aria-current]');
-    panel.scrollTop = 0;
-    if (link) panel.scrollTop = link.getBoundingClientRect().top - panel.getBoundingClientRect().top - panel.clientHeight / 2;
-  }
-  indexBtn.addEventListener('click', function () { setIndex(!panel.classList.contains('open')); });
+  menuBtn.addEventListener('click', function () { setDrawer(true); });
+  closeBtn.addEventListener('click', function () { setDrawer(false); });
+  document.querySelector('.scrim').addEventListener('click', function () { setDrawer(false); });
   document.addEventListener('keydown', function (ev) {
-    if (ev.key !== 'Escape' || !panel.classList.contains('open')) return;
-    setIndex(false);
-    indexBtn.focus();
+    if (!drawerOpen()) return;
+    if (ev.key === 'Escape') setDrawer(false);
+    if (ev.key !== 'Tab') return;
+    var stops = all('a, button', side).filter(function (el) { return el.getClientRects().length; });
+    var edge = ev.shiftKey ? stops[0] : stops[stops.length - 1];
+    if (document.activeElement !== edge && side.contains(document.activeElement)) return;
+    ev.preventDefault();
+    (ev.shiftKey ? stops[stops.length - 1] : stops[0]).focus();
   });
-  document.addEventListener('pointerdown', function (ev) {
-    if (panel.classList.contains('open') && !bar.contains(ev.target)) setIndex(false);
-  });
+  matchMedia('(max-width: 920px)').addEventListener('change', function () { setDrawer(false); });
 
-  /* navigation tree: only one category is open at a time */
-  function openSection(tree, id) {
-    all('.tree-sec', tree).forEach(function (sec) {
-      var open = sec.dataset.sec === id;
-      sec.classList.toggle('open', open);
-      var toggle = sec.querySelector('.tree-toggle');
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', (open ? 'Collapse ' : 'Expand ') + sec.querySelector('.tree-main').textContent);
-    });
+  /* Navigation tree. Only the visitor opens and closes categories; scrolling never does. */
+  function setOpen(sec, open) {
+    sec.classList.toggle('open', open);
+    var toggle = sec.querySelector('.tree-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', (open ? 'Collapse ' : 'Expand ') + sec.querySelector('.tree-main').textContent);
   }
-  all('.tree').forEach(function (tree) {
-    all('.tree-toggle', tree).forEach(function (toggle) {
-      toggle.addEventListener('click', function () {
-        var sec = toggle.closest('.tree-sec');
-        openSection(tree, sec.classList.contains('open') ? '' : sec.dataset.sec);
-      });
+  function openAndStore(sec, open) {
+    setOpen(sec, open);
+    store('nav-open', JSON.stringify(all('.tree-sec.open').map(function (s) { return s.dataset.sec; })));
+    highlight();
+  }
+  function secOf(id) { return sideNav.querySelector('.tree-sec[data-sec="' + id + '"]'); }
+  all('.tree-sec').forEach(function (sec) {
+    setOpen(sec, sec.classList.contains('open'));
+    sec.querySelector('.tree-toggle').addEventListener('click', function () {
+      openAndStore(sec, !sec.classList.contains('open'));
     });
+    sec.querySelector('.tree-main').addEventListener('click', function () { openAndStore(sec, true); });
   });
 
   var targets = all('.tree a', sideNav).map(function (a) {
     return { id: a.hash.slice(1), sec: a.closest('.tree-sec').dataset.sec, el: document.getElementById(a.hash.slice(1)) };
   });
-  var shownId = null;
-  var shownSec = null;
-  function mark(target) {
-    if (target.id === shownId) return;
-    shownId = target.id;
-    all('.tree a, .tabs a').forEach(function (a) {
-      var on = a.hash === '#' + (a.closest('.tabs') ? target.sec : target.id);
-      if (on) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
+  var shown = null;
+  /* an item inside a closed category is shown by highlighting the category */
+  function highlight() {
+    if (!shown) return;
+    var id = secOf(shown.sec).classList.contains('open') ? shown.id : shown.sec;
+    all('.tree a').forEach(function (a) {
+      if (a.hash === '#' + id) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
     });
-    all('.tree-sec').forEach(function (sec) { sec.classList.toggle('current', sec.dataset.sec === target.sec); });
-    if (target.sec !== shownSec) {
-      shownSec = target.sec;
-      all('.tree').forEach(function (tree) { openSection(tree, target.sec); });
-    }
+    all('.tree-sec').forEach(function (sec) { sec.classList.toggle('current', sec.dataset.sec === shown.sec); });
+  }
+  function mark(target) {
+    if (target === shown) return;
+    shown = target;
+    highlight();
+    reveal();
+  }
+  /* keep the highlighted link in view inside the tree */
+  function reveal() {
     var link = sideNav.querySelector('[aria-current]');
+    if (!link) return;
     var box = sideNav.getBoundingClientRect();
     var r = link.getBoundingClientRect();
     if (box.height && (r.top < box.top || r.bottom > box.bottom)) sideNav.scrollTop += r.top - box.top - (box.height - r.height) / 2;
@@ -1468,7 +1515,6 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   });
   function jump(target) {
     mark(target);
-    openSection(sideNav, target.sec);
     pinned = target;
     pinnedAt = document.readyState === 'complete' ? Date.now() : Infinity;
     target.el.tabIndex = -1;
@@ -1476,8 +1522,8 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     align();
     requestAnimationFrame(align);
   }
-  new ResizeObserver(function () { measureBar(); align(); }).observe(document.querySelector('main'));
-  new ResizeObserver(function () { measureBar(); align(); }).observe(bar);
+  new ResizeObserver(align).observe(document.querySelector('main'));
+  window.addEventListener('resize', reveal);
   window.addEventListener('load', function () { pinnedAt = Date.now(); align(); });
   document.fonts.ready.then(align);
 
@@ -1516,7 +1562,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     var target = find(a.hash);
     if (!target) return;
     ev.preventDefault();
-    setIndex(false);
+    setDrawer(false);
     if (location.hash !== a.hash) history.pushState(null, '', a.hash);
     jump(target);
   });
@@ -1525,7 +1571,10 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   var nav = performance.getEntriesByType('navigation')[0];
   var restored = nav && (nav.type === 'reload' || nav.type === 'back_forward');
   var first = find(location.hash);
-  if (first && !restored) jump(first); else spy();
+  if (first && !restored) {
+    openAndStore(secOf(first.sec), true);
+    jump(first);
+  } else spy();
   window.addEventListener('load', function () { if (!pinned) spy(); });
 
   /* figures */
@@ -1596,6 +1645,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     var s = opened.slides[opened.at()];
     var img = s.querySelector('img').cloneNode();
     img.loading = 'eager';
+    if (img.dataset.zoom) img.style.setProperty('--zoom', img.dataset.zoom + 'px');
     vBody.replaceChildren(img);
     vBody.scrollTo(0, 0);
     vTitle.textContent = s.querySelector('.fig-title').textContent;
