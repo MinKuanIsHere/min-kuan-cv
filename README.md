@@ -267,12 +267,12 @@ Same generator, reranker, prompt template and number of pages · Figure 1 of the
 ![Four scatter plots of Hit@1 against cost. Offline time per page: text RAG Hit@1 0.77 at 4.24 s, image RAG 1.00 at 1.32 s, mixed RAG 0.96 at 5.14 s. Offline embedding tokens per page: text RAG 267, image RAG 1,647, mixed RAG 1,913. Online time per question: text RAG 7.5 s, image RAG 9.7 s, mixed RAG 13.9 s. Online input tokens per question: text RAG 3,622, image RAG 9,871, mixed RAG 11,811.](images/experiments/multi-rag-hit1-cost.svg)
 
 *Result: image RAG is the most accurate; text RAG uses the fewest tokens*  
-Higher and further left is better · the Hit@1 axis starts at 0.50, not 0 · 100 questions, with OCR · Figure 2 of the report
+Higher and further left is better · all axes start at 0 · 100 questions, with OCR · Figure 2 of the report
 
 ![Left, a scatter plot of Hit@1 against answer score on all 100 questions: text RAG 0.77 and 0.41, image RAG 1.00 and 0.70, mixed RAG 0.96 and 0.67. Right, a bar chart of the answer score in two groups. On the 77 questions where text RAG had the correct page first: text RAG 0.51, image RAG 0.73, mixed RAG 0.73. On the 23 questions where its first page was wrong: text RAG 0.04, image RAG 0.59, mixed RAG 0.43.](images/experiments/multi-rag-hit1-answer.svg)
 
 *Result: finding the right page is not enough*  
-Left, the Hit@1 axis starts at 0.70, not 0 · right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report
+Right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report
 
 ![System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API.](images/experiments/multi-rag-system.svg)
 
