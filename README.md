@@ -212,73 +212,72 @@ Personal experiments on RAG, MCP with RBAC, guardrails and continuous integratio
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*Text, image and mixed RAG on uploaded documents: do page images beat extracted text?*
+*Text, image and mixed RAG on uploaded documents: do page images beat text, even with OCR?*
 
-- **Background:** real PDFs are often slide decks or scans with charts, which text extraction can miss. Inspired by PixelRAG, I tested whether retrieving page images finds the right page more often.
-- **Method:** text, image and mixed RAG side by side on 100 questions over 10 PDFs; only the retrieved modality differs.
-- **Result:** image RAG ranked the right page first for **99%** of questions, text RAG for **24%**, at about 2.5× the input tokens. Half of the PDFs are slide decks with no text layer.
-- **Limit:** one public sample and one generator.
+- **Background:** real PDFs are often slide decks or scans with charts, which text extraction can miss. Inspired by PixelRAG, I tested whether searching page images beats searching page text, and how much OCR helps.
+- **Method:** text, image and mixed RAG side by side on 100 questions over 10 PDFs, with the same generator, reranker and prompt template; evaluated without and with OCR.
+- **Result:** on this sample, the best choice depends on the documents and the budget.
+  - **Charts, tables, slides or pages without a text layer:** image RAG. It ranked the right page first on all 100 questions, had the best answer score (0.70) and needed the least time to prepare a page (1.32 s).
+  - **Tight token or time budget per question:** text RAG with OCR. It used 3,622 input tokens per question against 9,871 for image RAG and was the fastest, but its answer score was only 0.41 (0.08 without OCR).
+  - **Mixed RAG:** no clear reason to choose it here. It cost more than image RAG on all four measures and scored about the same (0.67).
+- **Limit:** a small, chart-heavy public sample; the result cannot be generalised to documents that are mostly text.
 
 <details>
 <summary>Read full details</summary>
 
-- **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?
-- **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.
-- **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
-- **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
-- **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
+- **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Searching page images keeps the charts, tables and layout that text extraction loses. How much accuracy does that add, what does it cost, and does OCR close the gap?
+- **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, showing every step with its time and tokens. All three share the generator, reranker, prompt template and number of pages. Evaluated on 100 MMLongBench-Doc questions (40 text, 30 text + image, 30 image-only) over 10 PDFs with 311 pages, 214 of them without a text layer, in 3 rounds.
+- **Accuracy:** Hit@1 after rerank was 0.77 for text RAG, 1.00 for image RAG and 0.96 for mixed RAG; answer scores were 0.41, 0.70 and 0.67. Finding the right page was not enough: image RAG always ranked it first but still scored 0.70. On the 77 questions where all three methods had the right page first, text RAG scored 0.51 and the other two 0.73.
+- **Effect of OCR:** text RAG went from 0.24 to 0.77 in Hit@1 and from 0.08 to 0.41 in answer score. Almost all of the gain (32 of 33 points) came from the 58 questions whose correct page has no text layer. Image RAG uses no OCR text and served as the control: its answer score stayed at 0.70.
+- **Cost:** text RAG sent the fewest input tokens (median 3,622, against 9,871 for image and 11,811 for mixed RAG) and was the fastest per question (7.5 s, 9.7 s and 13.9 s). Preparing documents is the other way round: 4.24 s per page for text RAG with OCR on a CPU, against 1.32 s for image RAG.
+- **Scope:** one person, one generator and no statistical test. Repeating the run can move an answer score by about 0.04, and the OCR models were chosen on these same documents, so read the numbers as observations.
 
 </details>
 
-Text, image and mixed RAG · Reranking · LiteLLM · MMLongBench-Doc
+Text, image and mixed RAG · OCR · Reranking · LiteLLM · MMLongBench-Doc
 
 **Key numbers**
 
-- **0.99 vs. 0.24** — Hit@1 after rerank, image RAG vs. text RAG (100 questions, 10 PDFs)
-- **0.79 → 0.99** — image RAG Hit@1, before → after rerank
-- **~2.5×** — input tokens of image and mixed RAG vs. text RAG
+- **0.70 vs. 0.41** — answer score, image RAG vs. text RAG with OCR (100 questions, 10 PDFs)
+- **0.08 → 0.41** — text RAG answer score, without → with OCR
+- **~2.7×** — median input tokens per question, image RAG vs. text RAG
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/multi-rag-lab) · [Report (English)](https://minkuanishere.github.io/multi-rag-lab/report.html) · [Report (繁體中文)](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html) · [Case demo](https://minkuanishere.github.io/multi-rag-lab/) · [Demo video (YouTube)](https://youtu.be/hAbgQgK6DQA) · MIT license
 
-![Demo: text question on a slide deck without a text layer](images/experiments/multi-rag-case-text.jpg)
+![Case demo, text question: what is the average session duration for desktop? The slide deck has no text layer, so text and mixed RAG search text read by OCR. All three methods rank the correct page, 14, first and answer 00:04:14 with answer score 1.00. Text RAG used 2,581 input tokens and 4.4 s, image RAG 6,904 and 5.9 s, mixed RAG 9,265 and 7.2 s.](images/experiments/multi-rag-demo-ocr.png)
 
-*Demo: text question on a slide deck without a text layer*  
-case_10, d10-q01 · gold page outlined in green · rank before rerank in brackets
+*Demo: OCR finds the answer*  
+Case demo, case_02, d02-q01 · correct page outlined in green · without OCR, text RAG scored 0 on this question
 
-![Demo: text + image question, finding the page is not enough](images/experiments/multi-rag-case-text-image.jpg)
+![Case demo, text question: how many black arrows are part of the DISCIPLINED AGILE logo? The correct answer is 2, on page 1. Text RAG ranks page 1 second, but the OCR text does not describe the logo, so it answers “Not found in the document” and scores 0.00. Image RAG ranks page 1 first, answers 2 and then adds “Not found in the document”; it scores 1.00. Mixed RAG ranks page 1 first, answers two and scores 1.00.](images/experiments/multi-rag-demo-picture.png)
 
-*Demo: text + image question, finding the page is not enough*  
-case_06, d06-q06 · cost per column: input↑ / output↓ tokens, time, model calls
+*Demo: the answer is only in the picture*  
+Case demo, case_10, d10-q01 · image RAG gives 2 and then adds “Not found in the document”; the first answer was scored
 
-![Demo: image-only question, “which page shows this image?”](images/experiments/multi-rag-case-image.jpg)
+![Embedding map with two scatter plots for the same question. Left, the text index: 42 text chunks as bge-m3 vectors. Right, the image index: 41 page images as voyage-multimodal-3.5 vectors. In both, a black star marks the question, lines lead to its top 5 numbered by rank, and the correct page, ringed in green, is rank 1.](images/experiments/multi-rag-demo-map.png)
 
-*Demo: image-only question, “which page shows this image?”*  
-case_06, d06-q08 · scored on the page number returned
+*Demo: Embedding map, what each index holds*  
+Case demo, case_02, d02-q01 · 2D distance is not similarity: 1,024 dimensions are squeezed into two, so go by the rank numbers
 
-![Method: each method searches only its own index](images/experiments/multi-rag-pipeline.svg)
+![Retrieval pipeline. Offline, every upload becomes a text index and an image index; OCR reads PDF pages without a text layer. Online, text RAG searches only the text index, turning a query image into text by OCR and a caption; image RAG searches only the image index; mixed RAG searches both and fuses them with reciprocal rank fusion (k = 60). Each method takes its top 10 pages, adds pages named in the question, reranks the candidates and answers from the top 3 pages.](images/experiments/multi-rag-pipeline.svg)
 
 *Method: each method searches only its own index*  
-Shared generator, reranker, prompts and k · only the retrieved modality differs · Figure 1
+Same generator, reranker, prompt template and number of pages · Figure 1 of the report
 
-![Architecture: one service, every model call through LiteLLM](images/experiments/multi-rag-system.svg)
+![Four scatter plots of Hit@1 against cost. Offline time per page: text RAG Hit@1 0.77 at 4.24 s, image RAG 1.00 at 1.32 s, mixed RAG 0.96 at 5.14 s. Offline embedding tokens per page: text RAG 267, image RAG 1,647, mixed RAG 1,913. Online time per question: text RAG 7.5 s, image RAG 9.7 s, mixed RAG 13.9 s. Online input tokens per question: text RAG 3,622, image RAG 9,871, mixed RAG 11,811.](images/experiments/multi-rag-hit1-cost.svg)
+
+*Result: image RAG is the most accurate; text RAG uses the fewest tokens*  
+Higher and further left is better · the Hit@1 axis starts at 0.50, not 0 · 100 questions, with OCR · Figure 2 of the report
+
+![Left, a scatter plot of Hit@1 against answer score on all 100 questions: text RAG 0.77 and 0.41, image RAG 1.00 and 0.70, mixed RAG 0.96 and 0.67. Right, a bar chart of the answer score in two groups. On the 77 questions where text RAG had the correct page first: text RAG 0.51, image RAG 0.73, mixed RAG 0.73. On the 23 questions where its first page was wrong: text RAG 0.04, image RAG 0.59, mixed RAG 0.43.](images/experiments/multi-rag-hit1-answer.svg)
+
+*Result: finding the right page is not enough*  
+Left, the Hit@1 axis starts at 0.70, not 0 · right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report
+
+![System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API.](images/experiments/multi-rag-system.svg)
 
 *Architecture: one service, every model call through LiteLLM*  
-Figure 2
-
-![Result: image RAG finds the right page on every input type](images/experiments/multi-rag-accuracy.svg)
-
-*Result: image RAG finds the right page on every input type*  
-100 questions on 10 PDFs, round 1 · Figure 3 of the report
-
-![Result: rerank is the biggest single gain](images/experiments/multi-rag-stages.svg)
-
-*Result: rerank is the biggest single gain*  
-Measured stage by stage in one run · “retrieve plain”: mixed RAG before the fusion fix · Figure 7
-
-![Result: accuracy costs tokens, not time](images/experiments/multi-rag-cost.svg)
-
-*Result: accuracy costs tokens, not time*  
-Filled: overall Hit@1 (all 100 questions) · hollow: answer score · line: middle half of questions · Figure 8
+Figure 4 of the report
 
 ### Ontology RAG Lab
 
@@ -289,7 +288,11 @@ MIT · Dec 2026
 
 - **Background:** an answer is often spread over several articles. Graph-based RAG is often suggested for this, but published evidence is mixed, so I tested which kinds of question need a graph.
 - **Method:** vector search, GraphRAG and an ontology-guided knowledge graph on 150 news articles, with 80 benchmark questions and a follow-up of 160 new ones.
-- **Result:** on the 80 questions, vector search answered **0.78** correctly, GraphRAG **0.53** and the ontology graph **0.66** (not significantly different from vector search). In the follow-up, no graph method was clearly better.
+- **Result:** in the follow-up, with 40 questions of each kind, what worked depended on the kind of question.
+  - **Direct lookup, or a date or outlet limit:** vector search with a reranker. It got 40 and 36 of 40 right; the graph methods got at most 40 and 25.
+  - **Lists across all articles:** read widely. A vector method that read about 30% of the collection got 29 of 40, against 12 for GraphRAG global search and 5 for vector search with a reranker, at about ten times the tokens of the last one. In a larger collection, the same budget would cover less.
+  - **Hidden links between articles:** no method solved these (at most 8 of 40).
+  - **Knowledge graph:** not clearly better than vector search with a reranker on any kind of question.
 - **Limit:** one run per question and a weak ontology learned from 10 articles, so a good ontology may still help.
 
 <details>
@@ -308,9 +311,9 @@ Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
 
 **Key numbers**
 
-- **0.78** — vector search, share answered correctly (80 questions)
-- **0.53** — GraphRAG (Holm p < 0.001 vs. reranked vector search)
-- **0.66** — ontology graph (p = 0.09, not significant)
+- **0.78** — vector search, share answered correctly (80 benchmark questions)
+- **0.53** — GraphRAG, same 80 questions (Holm p < 0.001 vs. reranked vector search)
+- **0.66** — ontology graph, same 80 questions (p = 0.09, not significant)
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
 
@@ -363,8 +366,11 @@ MIT · Dec 2026
 
 - **Background:** staff ask one AI agent vague questions such as “How are sales doing?”. The agent does not know who is asking, so two regional managers got two different numbers.
 - **Method:** three department MCP servers with RBAC add guidance for the caller's role to their tool descriptions; 50 conversations, before and after.
-- **Result:** answers that fit the asker rose from **6/20 to 20/20**, and all 13 out-of-scope or malicious requests were blocked.
-- **Limit:** synthetic data, one question and one model; only 10/20 answers stated tool, source and meaning.
+- **Result:** role guidance made answers to a vague question fit the asker, but only half of them explained where the number came from.
+  - **Several roles ask one agent the same vague question:** add guidance for the caller's role to the tool descriptions. Answers that fit the asker rose from 6/20 to 20/20.
+  - **Access must be limited:** keep the checks in the server. Its login, role, row and argument checks blocked all 13 out-of-scope or malicious requests.
+  - **Every answer must show its source:** guidance is not enough yet. Only 10/20 answers stated tool, source and meaning (0/20 before).
+- **Limit:** synthetic data, one question and one model.
 
 <details>
 <summary>Read full details</summary>
@@ -421,8 +427,11 @@ MIT · Dec 2026
 
 - **Background:** prompt injection, personal data in prompts and secret leakage start in different places. How much can simple rules on an AI gateway stop, and at what cost?
 - **Method:** no guardrails, an input layer (injection detection, PII masking) and an added output layer (leak detection), compared over 270 requests.
-- **Result:** recall rose from **0% to 42.9% to 78.6%**, with 12.5% false positives; the output layer caught 5 of the 6 leaks that the input layer missed.
-- **Limit:** a small self-made dataset and a mock model; the rules failed on obfuscated and paraphrased injection.
+- **Result:** each layer covers a different risk; together they raised recall from 0% to 78.6%, with 12.5% false positives.
+  - **Injection or personal data in the prompt:** input layer. Alone it reached 42.9% recall over all injection and leak prompts, and it masked personal data in 6 of 6 prompts that were still answered.
+  - **Secrets in the model's reply:** output layer. It caught 5 of 6 leaks, none of which the input layer caught.
+  - **Obfuscated or paraphrased attacks:** keyword and regex rules are not enough. They missed both injection prompts of this kind.
+- **Limit:** a small self-made dataset and a mock model, so the results show feasibility only; the output layer's added gain was not statistically significant (p = 0.0625).
 
 <details>
 <summary>Read full details</summary>
@@ -478,8 +487,11 @@ MIT · Dec 2026
 
 - **Background:** when a CI run fails, a coding agent usually spends a model turn on each step: checks, logs and diff. Following Cloudflare's split between small and large models, I tested which steps need an LLM.
 - **Method:** Claude Code without the skill, with code that prepares compact evidence, and with two small models added; 13 CI failures, 117 runs.
-- **Result:** code alone cut median input tokens by **38%** and cost by **43%**, with correctness at 91–92% in every group; the small models saved nothing further.
-- **Limit:** one model and a small self-built benchmark; the skill named the culprit file less often (27 vs. 30 of 30).
+- **Result:** in this benchmark, it paid to use code for the fixed steps and the LLM for the reasoning.
+  - **Fetching checks, logs and diff, and extracting errors:** plain code. The skill built on it cut median input tokens by 38% and cost by 43%, with correctness at 91–92% in every group.
+  - **Finding the root cause:** the large model, on that compact evidence. Check the culprit file yourself: with the skill it was named correctly less often (27 vs. 30 of 30).
+  - **Small models as advice:** not worth adding yet; they saved nothing further.
+- **Limit:** one model and a small self-built benchmark; the quality of the root-cause explanation was not scored.
 
 <details>
 <summary>Read full details</summary>
@@ -558,7 +570,7 @@ MIT · Dec 2026
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
 - **Scope:** tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.
 - **Projects built with Orca:**
-  - [Multi-RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
+  - [Multi-RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
 
 </details>
