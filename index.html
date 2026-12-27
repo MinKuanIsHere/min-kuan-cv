@@ -640,7 +640,7 @@
             <li><b>The skill:</b> I packaged this way of working as a skill: say one sentence to an Orca bot, and it sets up its own PM role and the skills that role needs, after showing the changes for approval.</li>
             <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
             <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
-            <li><b>Scope:</b> tested on Linux with Claude Code. A full setup on a real bot is not tested yet, and whether results improve is not measured.</li>
+            <li><b>Scope:</b> tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.</li>
             <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/orca-pm-kit" target="_blank" rel="noopener">github.com/MinKuanIsHere/orca-pm-kit</a> · <a href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Meet Orca</a> · <a href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-usage.html#en" target="_blank" rel="noopener">Usage and prompts</a> · field note (<a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · MIT license</li>
             <li><b>Projects built with Orca:</b>
               <ul>
@@ -685,7 +685,7 @@
               <figure class="slide" aria-label="Slide 5 of 5">
                 <p class="slide-title">Setup: say one sentence, then approve the changes</p>
                 <div class="paper"><img src="images/skills/orca-pm-kit-setup.png" alt="Setup steps 2 and 3, with chat messages. 2: open a new chat with the bot and say “Set yourself up as the project PM”; the bot asks to confirm the project name and repository path before changing any file. 3: read the diff, which changes SOUL.md and adds 3 skills; after the answer “Yes” the bot reports that setup is done, the check says OK and the original SOUL.md is backed up." width="2000" height="1214" loading="lazy"></div>
-                <figcaption class="slide-foot">Step 1, not shown, installs the skill · conversation from one test, shortened; not yet run in full on a real bot</figcaption>
+                <figcaption class="slide-foot">Step 1, not shown, installs the skill · conversation from one test, shortened</figcaption>
               </figure>
             </div>
           </div>
