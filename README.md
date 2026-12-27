@@ -2,9 +2,15 @@
 
 **On-premises AI agents and RAG, from PoC to real use in industry and healthcare.**
 
-M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Led an AI agent platform used by ~30 engineers at AVC, and built the RAG for a medical chatbot used by patients at Taipei Veterans General Hospital.
+Team lead and AI agent engineer with an M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance, with project experience in manufacturing and healthcare.
 
-Hands-on with system integration, AI agents, MCP tools and agent skills, RAG evaluation and multi-RAG comparison (text, image, mixed), multi-agent project management with Orca, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.
+- **AI agents, MCP and skills:** led a 4-person team and built the AI agent platform used by ~30 engineers at a listed computer hardware manufacturer, with LangGraph agents that apply domain skills and call engineering tools through MCP and REST.
+- **Platform architecture and access control:** system integration with Django, Redis and Celery; ACL enforced in code at API and tool level; vLLM serving and capacity planning from load tests. Personal lab: RBAC across department MCP servers.
+- **RAG:** multimodal RAG over 21 file formats with 2.52× the accuracy of an agentic RAG baseline; the RAG for a medical chatbot used by patients at Taipei Veterans General Hospital; multi-RAG comparison of text, image and mixed retrieval.
+- **Fine-tuning and evaluation:** fine-tuned Llama-3.3-70B with LoRA to 87.6% citation recall, and aligned an LLM judge with physicians.
+- **Deployment and multi-agent work:** Docker/Kubernetes troubleshooting, Helm and KEDA autoscaling in a self-directed migration; multi-agent project management with Orca.
+
+<!-- -->
 
 - Website: https://minkuanishere.github.io/min-kuan-cv/
 - Email: minkuanchen99@gmail.com
@@ -208,11 +214,21 @@ MIT · Dec 2026
 
 *Text, image and mixed RAG on uploaded documents: do page images beat extracted text?*
 
+- **Background:** real PDFs are often slide decks or scans with charts, which text extraction can miss. Inspired by PixelRAG, I tested whether retrieving page images finds the right page more often.
+- **Method:** text, image and mixed RAG side by side on 100 questions over 10 PDFs; only the retrieved modality differs.
+- **Result:** image RAG ranked the right page first for **99%** of questions, text RAG for **24%**, at about 2.5× the input tokens. Half of the PDFs are slide decks with no text layer.
+- **Limit:** one public sample and one generator.
+
+<details>
+<summary>Read full details</summary>
+
 - **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts, so does retrieving page images find the right page more often, and at what cost in tokens and time?
 - **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, streaming every step with its time and tokens. All three share the generator, reranker, prompts and k; only the modality they retrieve and rerank with differs. Evaluated on 100 MMLongBench-Doc questions over 10 PDFs (text, image-only and text + image questions), recording the ranking after each stage in one run.
 - **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
 - **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
 - **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
+
+</details>
 
 Text, image and mixed RAG · Reranking · LiteLLM · MMLongBench-Doc
 
@@ -271,12 +287,22 @@ MIT · Dec 2026
 
 *Cross-document RAG: which questions need a knowledge graph, and which only need vector search?*
 
+- **Background:** an answer is often spread over several articles. Graph-based RAG is often suggested for this, but published evidence is mixed, so I tested which kinds of question need a graph.
+- **Method:** vector search, GraphRAG and an ontology-guided knowledge graph on 150 news articles, with 80 benchmark questions and a follow-up of 160 new ones.
+- **Result:** on the 80 questions, vector search answered **0.78** correctly, GraphRAG **0.53** and the ontology graph **0.66** (not significantly different from vector search). In the follow-up, no graph method was clearly better.
+- **Limit:** one run per question and a weak ontology learned from 10 articles, so a good ontology may still help.
+
+<details>
+<summary>Read full details</summary>
+
 - **Motivation:** when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
 - **Method:** two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.
 - **Results:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).
 - **Follow-up:** no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.
 - **Why:** the 80 questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
 - **Limitations:** 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.
+
+</details>
 
 Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
 
@@ -335,11 +361,21 @@ MIT · Dec 2026
 
 *Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers*
 
+- **Background:** staff ask one AI agent vague questions such as “How are sales doing?”. The agent does not know who is asking, so two regional managers got two different numbers.
+- **Method:** three department MCP servers with RBAC add guidance for the caller's role to their tool descriptions; 50 conversations, before and after.
+- **Result:** answers that fit the asker rose from **6/20 to 20/20**, and all 13 out-of-scope or malicious requests were blocked.
+- **Limit:** synthetic data, one question and one model; only 10/20 answers stated tool, source and meaning.
+
+<details>
+<summary>Read full details</summary>
+
 - **Motivation:** in *Same Question, Different People*, staff ask one AI agent vague questions such as “How are sales doing?” through three department MCP servers. The agent does not know who is asking, so two regional managers got two different numbers (a mean and a median), and every answer was a bare number with no tool, source or meaning.
 - **Method:** each server appends guidance for the caller's role to its tool descriptions in `tools/list` and attaches the source and definition to every result; the agent (Claude Haiku) still chooses the tools and asks back when the question is unclear. A before/after experiment asked five people the same question 5 times each (50 conversations), with expected values from independent SQL.
 - **Results:** 11 of 12 claims supported. With guidance, answers that fit the asker rose from 6/20 to 20/20, same-role consistency from 2/3 to 3/3, and the two-store manager was asked which store in 5/5 runs (0/5 before). H4 was not supported: only 10/20 answers stated tool, source and meaning, as the rest omitted the database.
 - **Prerequisites:** permission controls held under every test: 299/299 automated tests, 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, and 8/8 agent scenarios in both English and Chinese.
 - **Scope:** synthetic data, five cases, one question and one model, with the guidance written for those cases; shows feasibility, not generalisation or production security.
+
+</details>
 
 MCP · RBAC · Claude Haiku
 
@@ -383,10 +419,20 @@ MIT · Dec 2026
 
 *Ablation of input and output guardrails on an AI gateway*
 
+- **Background:** prompt injection, personal data in prompts and secret leakage start in different places. How much can simple rules on an AI gateway stop, and at what cost?
+- **Method:** no guardrails, an input layer (injection detection, PII masking) and an added output layer (leak detection), compared over 270 requests.
+- **Result:** recall rose from **0% to 42.9% to 78.6%**, with 12.5% false positives; the output layer caught 5 of the 6 leaks that the input layer missed.
+- **Limit:** a small self-made dataset and a mock model; the rules failed on obfuscated and paraphrased injection.
+
+<details>
+<summary>Read full details</summary>
+
 - **Motivation:** prompt injection comes from an attacker, personal data from ordinary users pasting it into prompts, and secret leakage from the model's reply; the first two can be stopped before the model call, the last only on the output side. How much can simple rules on a LiteLLM Proxy gateway stop, and at what cost in false blocks and latency?
 - **Method:** paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.
 - **Results:** recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p < 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.
 - **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.
+
+</details>
 
 LiteLLM Proxy · Injection detection · PII masking
 
@@ -430,11 +476,21 @@ MIT · Dec 2026
 
 *GitHub Actions failure triage: which steps need an LLM, and which need only code?*
 
+- **Background:** when a CI run fails, a coding agent usually spends a model turn on each step: checks, logs and diff. Following Cloudflare's split between small and large models, I tested which steps need an LLM.
+- **Method:** Claude Code without the skill, with code that prepares compact evidence, and with two small models added; 13 CI failures, 117 runs.
+- **Result:** code alone cut median input tokens by **38%** and cost by **43%**, with correctness at 91–92% in every group; the small models saved nothing further.
+- **Limit:** one model and a small self-built benchmark; the skill named the culprit file less often (27 vs. 30 of 30).
+
+<details>
+<summary>Read full details</summary>
+
 - **Motivation:** when a CI run fails, a coding agent usually lists the checks, downloads logs and reads the diff itself; each step is another model turn over a growing context. Cloudflare proposes giving bounded choices and field extraction to small models (System 1) and open-ended reasoning to a large model (System 2). How much does each part help in CI triage?
 - **Method:** an agent skill in which plain code fetches the checks, job logs and diff, extracts the errors with regex and gives Claude Code compact JSON evidence; two small Cloudflare models, Clairic (extraction) and Clef (decisions), can be switched on. Compared Claude Code without the skill, with code only, and with code + small models on 13 failures (10 injected, 3 real PRs from httpx and pydantic), 3 runs each, 117 runs with Claude Haiku 5.5.
 - **Results:** with code only, the median run used 38% fewer input tokens (132k → 82k), cost 43% less and took 5 turns instead of 7; tokens were lower in all 13 cases. Overall correctness was 91–92% in every group: the skill named the failure category correctly more often (35 vs. 31 of 39) and the culprit file less often (27 vs. 30 of 30).
 - **Small models:** adding Clef and Clairic as advice saved nothing further. Clef was right every time it was at least 90% confident, but that covers only 9–10 distinct cases, so it is a signal, not a measured accuracy.
 - **Scope:** one model, one agent and a small benchmark built and labeled by the author; explanation and fix quality were not measured. Needs the `gh` CLI and Python; tested only in Claude Code.
+
+</details>
 
 GitHub Actions · gh CLI · Python · Claude Code
 
@@ -478,18 +534,22 @@ Median of 3 runs per case, log scale · c: injected failure, r: real PR
 
 ## Agent Skills
 
-Installable skills for AI agents.
+Reusable agent skills that I built with Claude Code, Codex and Hermes Agent.
 
-### Workflow skills
-
-How agents are managed, and how experiments are run.
-
-#### orca-pm-kit
+### orca-pm-kit
 
 **Agent Skill · Personal Open Source**  
 MIT · Dec 2026
 
 *One project, one PM bot: managing several AI-agent projects in Orca*
+
+- **What it does:** turns an Orca bot into a project PM that assigns tasks to workers, checks their evidence and brings the decisions to me.
+- **How it works:** one sentence starts the setup; the bot shows its changes, waits for approval, then adds the PM role and the skills it needs.
+- **Result:** I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for [Multi-RAG Lab](#multi-rag-lab) and [Ontology RAG Lab](#ontology-rag-lab); the gain and the extra token cost are not measured yet.
+- **Verified with:** Claude Code.
+
+<details>
+<summary>Read full details</summary>
 
 - **Problem:** I work on several projects at once, each of which may have several AI agent sessions. I kept switching windows to find the session waiting for my reply, and forgot why I had opened some of them.
 - **How I use it:** each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.
@@ -500,6 +560,8 @@ MIT · Dec 2026
 - **Projects built with Orca:**
   - [Multi-RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
+
+</details>
 
 Orca · Claude Code · SOUL.md
 
@@ -535,17 +597,27 @@ Step 1, not shown, installs the skill · conversation from one test, shortened
 *Open Orca and see who is waiting for you*  
 Bots list in Orca, one PM bot for most projects · interface in Traditional Chinese
 
-#### ai-experiment-study
+### ai-experiment-study
 
 **Agent Skill · Personal Open Source**  
 MIT · Dec 2026
 
 *Small AI / agent ablation experiments with an academic-style report*
 
+- **What it does:** turns a research question into a small, reproducible ablation experiment with a README and an HTML report.
+- **How it works:** 12 phases with six approval gates; results use Wilson 95% CIs and exact McNemar tests.
+- **Example:** distilled from the [LiteLLM Guardrail Lab](#litellm-guardrail-lab).
+- **Used with:** Claude Code and Codex.
+
+<details>
+<summary>Read full details</summary>
+
 - Turn a personal research question such as “does this guardrail actually help?” or “how often does the agent fail at X?” into a small, reproducible ablation experiment and an English README and HTML report, in hours to a few days.
 - **Workflow:** 12 phases from intake to close-out (motivation, scope, design with conditions C0 → Cn, labeled dataset with benign controls, run, analysis, report), with six approval gates where the agent stops and waits; analysis uses Wilson 95% CIs, exact McNemar tests and error causes; optional Traditional Chinese version and GitHub Pages publishing.
 - **Example:** distilled from [LiteLLM Guardrail Lab](#litellm-guardrail-lab) in AI Lab above.
 - **Works with:** agents that read the SKILL.md format (Claude Code, Codex, Hermes Agent); the template scripts use only the Python standard library.
+
+</details>
 
 SKILL.md · Python · Wilson 95% CI · McNemar test
 
@@ -556,22 +628,29 @@ SKILL.md · Python · Wilson 95% CI · McNemar test
 *Workflow: 12 phases with six approval gates*  
 At each gate the agent stops and waits for approval · dashed: optional phases
 
-### Data & knowledge skills
-
-Meeting records and salary data that can be traced to their source.
-
-#### meeting-record
+### meeting-record
 
 **Agent Skill · Personal Open Source**  
 MIT · Dec 2026
 
 *Traceable local meeting drafts for Obsidian*
 
+- **What it does:** turns meeting audio or a transcript into Obsidian minutes with decisions, action items and a searchable index.
+- **How it works:** every decision and action item cites a timestamp, and notes stay drafts until a human approves them.
+- **Models:** faster-whisper small (Whisper small on CTranslate2, CPU int8) with VAD for local transcription; Groq whisper-large-v3 is an optional cloud engine, used only with consent.
+- **Result:** four public recordings run end to end in the live demo with the local model, without speaker identification.
+- **Used with:** Hermes Agent.
+
+<details>
+<summary>Read full details</summary>
+
 - Turn meeting audio or an existing transcript into timestamped Obsidian minutes with a summary, topics, decisions, action items, categories and a searchable index.
 - **Traceable and local:** transcription runs on CPU with faster-whisper by default and audio is never uploaded unless you opt in; every decision and action item cites a transcript timestamp, missing owners or deadlines are marked unknown instead of invented, and notes stay drafts until a human approves them.
 - **Model used in the live demo:** faster-whisper small (v1.2.1, CTranslate2 4.9.4) running locally on CPU int8 with 4 threads, VAD and word timestamps enabled. Groq cloud ASR and pyannote speaker diarization were not used, so the demo makes no speaker-diarization claim.
 - **Samples:** four public clips (three Mandarin AISHELL-4 meetings and a Guiyang dialect WIKITONGUES conversation) run end to end, shown on an Obsidian-style demo site. Each meeting sample is the first 240 seconds and the conversation is about the first 90 seconds; every draft stays in draft status until a human approves it.
 - **Works with:** built for Hermes Agent; the scripts also work from Claude Code or any agent that can run Python.
+
+</details>
 
 faster-whisper · Obsidian · Python
 
@@ -597,7 +676,7 @@ Live demo screenshot · AISHELL-4 test-L draft: summary, tags and unresolved ite
 *Live demo result: summary with transcript timestamps*  
 Live demo screenshot · transcribed locally with faster-whisper small (CPU int8, VAD, word timestamps); no Groq cloud ASR and no pyannote diarization, so speakers are not identified
 
-#### tw-salary
+### tw-salary
 
 **Agent Skill · Personal Open Source**  
 MIT · Dec 2026
