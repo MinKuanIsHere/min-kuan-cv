@@ -50,8 +50,6 @@ Hands-on with system integration, AI agents, MCP tools and agent skills, RAG eva
 
 ## Featured Projects
 
-Systems built for industry, thesis research and healthcare, plus a self-directed Kubernetes migration.
-
 ### AI Fan-Selection Agent
 
 **Industry Project · 奇鋐 AVC**  
@@ -201,13 +199,9 @@ Prove each layer before guessing: placement → scheduler decision → rollout b
 
 ## AI Lab
 
-Small personal experiments, each with its method, results and limits.
+Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).
 
-### Retrieval & RAG
-
-How should evidence be represented: page images or text, graphs or plain passages?
-
-#### Multi-RAG Lab
+### Multi-RAG Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -270,7 +264,7 @@ Measured stage by stage in one run · “retrieve plain”: mixed RAG before the
 *Result: accuracy costs tokens, not time*  
 Filled: overall Hit@1 (all 100 questions) · hollow: answer score · line: middle half of questions · Figure 8
 
-#### Ontology RAG Lab
+### Ontology RAG Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -279,20 +273,20 @@ MIT · Dec 2026
 
 - **Motivation:** when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
 - **Method:** two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.
-- **First study:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).
+- **Results:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).
 - **Follow-up:** no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.
-- **Why:** the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
+- **Why:** the 80 questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
 - **Limitations:** 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.
 
 Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
 
 **Key numbers**
 
-- **0.78** — vector search, share answered correctly (first study, 80 questions)
+- **0.78** — vector search, share answered correctly (80 questions)
 - **0.53** — GraphRAG (Holm p < 0.001 vs. reranked vector search)
 - **0.66** — ontology graph (p = 0.09, not significant)
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Follow-up report](https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md) · [Interactive explorer (first study)](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
 
 ![Four methods compared: how each one connects the documents](images/experiments/ontology-rag-connect.svg)
 
@@ -319,26 +313,22 @@ Same question (★) · grey = all chunks, blue = chunks sent, orange ring = gold
 *Method: one corpus, two experiments*  
 Same 150 articles and answering model · the two question sets are scored separately
 
-![First study: only vector retrieval was clearly above the baseline](images/experiments/ontology-rag-accuracy.svg)
+![Results: only vector retrieval was clearly above the baseline](images/experiments/ontology-rag-accuracy.svg)
 
-*First study: only vector retrieval was clearly above the baseline*  
+*Results: only vector retrieval was clearly above the baseline*  
 80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5
 
 ![Follow-up: no graph method was clearly better on any kind of question](images/experiments/ontology-rag-followup.svg)
 
 *Follow-up: no graph method was clearly better on any kind of question*  
-40 questions of each kind · not comparable with the first study · method names as on slide 5
+40 questions of each kind · not comparable with the 80-question results · method names as on slide 5
 
 ![Why: the ontology graph sent mostly article text, some of it repeated](images/experiments/ontology-rag-context.svg)
 
 *Why: the ontology graph sent mostly article text, some of it repeated*  
-First study · share of characters in the context, answerable questions
+80-question experiment · share of characters in the context, answerable questions
 
-### Agent behaviour & safety
-
-Does role guidance fit answers to the asker, what do gateway guardrails stop, and which CI triage steps need an LLM?
-
-#### RetailLens MCP Lab
+### RetailLens MCP Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -386,7 +376,7 @@ Blue: permission gates (RBAC) · orange: new role guidance and source · Figure 
 *Result: 11 of 12 claims supported; H4 was not*  
 Passed / total with Wilson 95% intervals · H: hypotheses · P: prerequisites
 
-#### LiteLLM Guardrail Lab
+### LiteLLM Guardrail Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -433,7 +423,7 @@ Only the output layer stops leaks that come from the model's context · Figure 4
 *Result: PII masking protected data without refusing the task*  
 Outcomes measured independently of the block decision · Figure 5
 
-#### ci-triage Lab
+### ci-triage Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -510,12 +500,10 @@ MIT · Dec 2026
 - **Projects built with Orca:**
   - [Multi-RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents (update in progress).
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
-  - [CryptoCurrencyDataAPI](#cryptocurrencydataapi): live and historical crypto candlestick charts.
-  - [Prompt_for_portfolio](#prompt_for_portfolio): risk questionnaire with an example asset allocation.
 
-Orca · Claude Code · SOUL.md · Python
+Orca · Claude Code · SOUL.md
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/orca-pm-kit) · [Meet Orca](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en) · [Usage and prompts](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-usage.html#en) · [Field note (English)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.md) · [Field note (繁體中文)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md) · [Demo video (YouTube)](https://youtu.be/4xWEkGJYmog) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/orca-pm-kit) · [Orca guide](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en) · [Field note (繁體中文)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md) · [Demo video (YouTube)](https://youtu.be/4xWEkGJYmog) · MIT license
 
 ![Before and after: one PM per project](images/skills/orca-pm-kit-before-after.png)
 
