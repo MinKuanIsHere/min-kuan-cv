@@ -80,7 +80,7 @@ a { color:var(--accent-strong); }
 img { max-width:100%; }
 code { font-family:var(--font-mono); font-size:.88em; background:var(--surface2); color:var(--ink);
   padding:1px 6px; border-radius:4px; overflow-wrap:anywhere; }
-html:not(.js) :is(.switch, .tree-toggle, .icon-btn, .fig-controls) { display:none; }
+html:not(.js) :is(.switch, .tones, .side-foot,.tree-toggle, .icon-btn, .fig-controls) { display:none; }
 a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
 
 /* desktop sidebar */
@@ -94,11 +94,8 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
 .brand-name { font-size:1.28rem; font-weight:700; line-height:1.3; letter-spacing:-.01em; }
 .brand-name a { color:var(--ink); text-decoration:none; }
 .brand-zh { color:var(--muted); font-size:.95rem; margin-left:8px; font-weight:500; }
-.brand-sub { color:var(--muted); font-size:.88rem; margin:6px 0 0; line-height:1.55; }
 .sidebar nav { margin-top:20px; flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; }
-.side-foot { margin-top:18px; padding-top:14px; border-top:1px solid var(--line); }
-.side-foot > a { display:inline-block; font-weight:600; text-decoration:none; padding:6px 0; font-size:.92rem; }
-.side-foot > a:hover { text-decoration:underline; }
+.side-foot { margin-top:18px; padding-top:12px; border-top:1px solid var(--line); }
 
 /* navigation tree */
 .tree, .tree-sub { list-style:none; margin:0; padding:0; }
@@ -125,7 +122,6 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
 
 /* theme and light / dark switches */
 .appearance-row { display:flex; align-items:center; justify-content:space-between; gap:6px; }
-.side-foot .appearance-row { margin-top:8px; padding-top:12px; border-top:1px solid var(--line); }
 .switch { display:inline-flex; align-items:center; gap:5px; min-height:44px; padding:6px 0; border:0;
   background:transparent; white-space:nowrap; font-size:.8rem; font-weight:600; color:var(--muted); }
 .switch > span { display:flex; align-items:center; }
@@ -137,8 +133,21 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; }
   background:var(--accent); transition:transform .18s; }
 .switch[aria-checked="true"] .sw-thumb { transform:translateX(14px); }
 .switch:hover .sw-track { border-color:var(--accent); }
-.tone-switch .sw-thumb { background:linear-gradient(135deg,#eef0f0 50%,#141f2f 50%); border:1px solid rgba(0,0,0,.28); }
-.tone-switch[aria-checked="true"] .sw-thumb { background:linear-gradient(135deg,#f5efe3 50%,#261e17 50%); }
+/* one swatch per theme, in that theme's own accent colour; the ring marks the chosen one */
+.tones { display:flex; }
+.tones label { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 5px 0 0; font-size:.8rem; font-weight:400;
+  color:var(--muted); white-space:nowrap; cursor:pointer; }
+.tones .tone-warm { padding:0 0 0 5px; }
+.tones input { appearance:none; -webkit-appearance:none; width:18px; height:18px; margin:3px; border-radius:50%; flex:0 0 auto;
+  cursor:pointer; forced-color-adjust:none; }
+.tone-stone input { background:#2f5d7a; }
+.tone-warm input { background:#96602f; }
+[data-theme="dark"] .tone-stone input { background:#7fb2e5; }
+[data-theme="dark"] .tone-warm input { background:#d99a5b; }
+[data-tone="stone"] .tone-stone, [data-tone="warm"] .tone-warm, .tones label:hover { color:var(--ink); }
+[data-tone="stone"] .tone-stone, [data-tone="warm"] .tone-warm { font-weight:700; }
+[data-tone="stone"] .tone-stone input, [data-tone="warm"] .tone-warm input { box-shadow:0 0 0 2px var(--surface), 0 0 0 4px var(--ink); }
+.tones input:focus-visible { outline-offset:5px; }
 
 /* page */
 .mobilebar { display:none; }
@@ -317,9 +326,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 @media (max-width:920px) and (max-height:520px) {
   .sidebar { padding-top:14px; }
   .sidebar nav { margin-top:8px; }
-  .side-foot { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:0; padding-top:4px; }
-  .side-foot > a { display:none; }
-  .side-foot .appearance-row { flex:1; margin:0; padding:0; border:0; }
+  .side-foot { margin-top:0; padding-top:4px; }
 }
 </style>
 </head>
@@ -330,7 +337,6 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   <button type="button" class="icon-btn drawer-close" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="brand">
     <div class="brand-name"><a href="#profile">Min-Kuan Chen</a><span class="brand-zh" lang="zh-Hant">陳旻寬</span></div>
-    <p class="brand-sub">On-premises AI agents and RAG</p>
   </div>
   <nav aria-label="Contents">
   <ul class="tree">
@@ -408,9 +414,8 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </ul>
   </nav>
   <div class="side-foot">
-    <a class="out" href="https://github.com/MinKuanIsHere" target="_blank" rel="noopener">github.com/MinKuanIsHere</a>
     <div class="appearance-row" role="group" aria-label="Appearance">
-      <button type="button" class="switch tone-switch" role="switch" aria-checked="false" aria-label="Warm paper theme" title="Theme: Stone / Warm paper"><span class="sw-off">Stone</span><span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-on">Warm</span></button>
+      <div class="tones" role="radiogroup" aria-label="Colour theme"><label class="tone-stone">Stone<input type="radio" name="tone" value="stone" autocomplete="off" checked></label><label class="tone-warm"><input type="radio" name="tone" value="warm" autocomplete="off">Warm</label></div>
       <button type="button" class="switch mode-switch" role="switch" aria-checked="false" aria-label="Dark mode" title="Light / dark mode"><span class="sw-off"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><span class="sw-track" aria-hidden="true"><span class="sw-thumb"></span></span><span class="sw-on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span></button>
     </div>
   </div>
@@ -496,7 +501,6 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 
 <section class="block" id="featured-projects"><span id="projects" class="old-anchor"></span>
 <h2>Featured Projects</h2>
-<p class="sec-lead">Systems built for industry, thesis research and healthcare, plus a self-directed Kubernetes migration.</p>
 <article class="item" id="avc">
   <h3 class="item-name">AI Fan-Selection Agent</h3>
   <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
@@ -686,11 +690,9 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 
 <section class="block" id="ai-lab"><span id="ai-experiments" class="old-anchor"></span>
 <h2>AI Lab</h2>
-<p class="sec-lead">Small personal experiments, each with its method, results and limits.</p>
-<h3 class="group-head">Retrieval &amp; RAG</h3>
-<p class="sub-lead">How should evidence be represented: page images or text, graphs or plain passages?</p>
+<p class="sec-lead">Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).</p>
 <article class="item" id="multi-rag-lab">
-  <h4 class="item-name">Multi-RAG Lab</h4>
+  <h3 class="item-name">Multi-RAG Lab</h3>
   <p class="cat">AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Text, image and mixed RAG on uploaded documents: do page images beat extracted text?</p>
@@ -768,29 +770,28 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </div>
 </article>
 <article class="item" id="ontology-rag-lab">
-  <h4 class="item-name">Ontology RAG Lab</h4>
+  <h3 class="item-name">Ontology RAG Lab</h3>
   <p class="cat">AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Cross-document RAG: which questions need a knowledge graph, and which only need vector search?</p>
   <ul class="points">
     <li><b>Motivation:</b> when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.</li>
     <li><b>Method:</b> two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.</li>
-    <li><b>First study:</b> vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).</li>
+    <li><b>Results:</b> vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p &lt; 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).</li>
     <li><b>Follow-up:</b> no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.</li>
-    <li><b>Why:</b> the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.</li>
+    <li><b>Why:</b> the 80 questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.</li>
     <li><b>Limitations:</b> 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.</li>
   </ul>
   <p class="tags">Vector search&nbsp;· GraphRAG&nbsp;· Ontology knowledge graph&nbsp;· MultiHop-RAG</p>
   <div class="metrics">
-    <div class="metric"><b>0.78</b><span>vector search, share answered correctly (first study, 80 questions)</span></div>
+    <div class="metric"><b>0.78</b><span>vector search, share answered correctly (80 questions)</span></div>
     <div class="metric"><b>0.53</b><span>GraphRAG (Holm p &lt; 0.001 vs. reranked vector search)</span></div>
     <div class="metric"><b>0.66</b><span>ontology graph (p = 0.09, not significant)</span></div>
   </div>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">Repository</a>
     <a class="out" href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">Report</a>
-    <a class="out" href="https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md" target="_blank" rel="noopener">Follow-up report</a>
-    <a class="out" href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">Interactive explorer (first study)</a>
+    <a class="out" href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">Interactive explorer</a>
     <span>MIT license</span>
   </p>
   <div class="gallery" role="region" aria-label="Ontology RAG Lab figures">
@@ -817,38 +818,36 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
       </figure>
       <figure class="slide">
         <p class="fig-title">Method: one corpus, two experiments</p>
-        <div class="fig-paper"><img src="images/experiments/ontology-rag-method.svg" alt="Method: 150 news articles, 813 text chunks and one answering model are shared by two experiments. First study, 80 MultiHop-RAG questions and seven pipelines: vector methods A and A+ with a reranker; graph methods B, GraphRAG local search, C, an ontology-guided graph with text chunks, C-free without the ontology, C-nochunk without the text chunks and C+meta with metadata nodes. Follow-up, 160 new questions and six methods: vector methods A+, A+filter and A-wide; graph methods B-local, C and B-global. Scores are not comparable between the two." width="900" height="592" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-method.svg" alt="Method: 150 news articles, 813 text chunks and one answering model are shared by two experiments. Main study, 80 MultiHop-RAG questions and seven pipelines: vector methods A and A+ with a reranker; graph methods B, GraphRAG local search, C, an ontology-guided graph with text chunks, C-free without the ontology, C-nochunk without the text chunks and C+meta with metadata nodes. Follow-up, 160 new questions and six methods: vector methods A+, A+filter and A-wide; graph methods B-local, C and B-global. Scores are not comparable between the two." width="900" height="592" loading="lazy"></div>
         <figcaption>Same 150 articles and answering model · the two question sets are scored separately</figcaption>
       </figure>
       <figure class="slide">
-        <p class="fig-title">First study: only vector retrieval was clearly above the baseline</p>
+        <p class="fig-title">Results: only vector retrieval was clearly above the baseline</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-accuracy.svg" alt="Strict answer accuracy with Wilson 95% intervals, n = 80 each: A 0.78, A+ 0.78, B 0.53, C 0.66, C-free 0.65, C-nochunk 0.47, C plus meta 0.62; the majority-answer baseline is 0.65." width="660" height="322" loading="lazy"></div>
         <figcaption>80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Follow-up: no graph method was clearly better on any kind of question</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-followup.svg" alt="Correct answers out of 40 by kind of question. Direct lookup: vector A+ 40; graph B-local 40, C 37. Hidden link between two articles: vector A+ 6; graph B-local 8, C 0. List across all articles: vector A+ 5, A-wide 29; graph B-local 4, B-global 12, C 2. Date or outlet limit: vector A+ 36, A+filter 39; graph B-local 23, C 25. A-wide and B-global read about 122,000 tokens of text, the others at most 3,000." width="900" height="436" loading="lazy"></div>
-        <figcaption>40 questions of each kind · not comparable with the first study · method names as on slide 5</figcaption>
+        <figcaption>40 questions of each kind · not comparable with the 80-question results · method names as on slide 5</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Why: the ontology graph sent mostly article text, some of it repeated</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-context.svg" alt="Share of the 3,000-token context by type. A+ 100% source text seen for the first time. B 48% source text and 52% graph items. C and C-free 67% new source text and 30% repeated source text. C plus meta 62% new and 35% repeated. C-nochunk 100% graph items." width="640" height="264" loading="lazy"></div>
-        <figcaption>First study · share of characters in the context, answerable questions</figcaption>
+        <figcaption>80-question experiment · share of characters in the context, answerable questions</figcaption>
       </figure>
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: First study: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Follow-up: no graph method was clearly better on any kind of question">7</button><button type="button" aria-label="Figure 8: Why: the ontology graph sent mostly article text, some of it repeated">8</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: Results: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Follow-up: no graph method was clearly better on any kind of question">7</button><button type="button" aria-label="Figure 8: Why: the ontology graph sent mostly article text, some of it repeated">8</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 8</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
   </div>
 </article>
-<h3 class="group-head">Agent behaviour &amp; safety</h3>
-<p class="sub-lead">Does role guidance fit answers to the asker, what do gateway guardrails stop, and which CI triage steps need an LLM?</p>
 <article class="item" id="retaillens-mcp">
-  <h4 class="item-name">RetailLens MCP Lab</h4>
+  <h3 class="item-name">RetailLens MCP Lab</h3>
   <p class="cat">AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers</p>
@@ -909,7 +908,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </div>
 </article>
 <article class="item" id="guardrail-lab">
-  <h4 class="item-name">LiteLLM Guardrail Lab</h4>
+  <h3 class="item-name">LiteLLM Guardrail Lab</h3>
   <p class="cat">AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Ablation of input and output guardrails on an AI gateway</p>
@@ -969,7 +968,7 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   </div>
 </article>
 <article class="item" id="ci-triage">
-  <h4 class="item-name">ci-triage Lab</h4>
+  <h3 class="item-name">ci-triage Lab</h3>
   <p class="cat">AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">GitHub Actions failure triage: which steps need an LLM, and which need only code?</p>
@@ -1057,16 +1056,12 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
 <ul>
 <li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" rel="noopener" target="_blank">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
 <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" rel="noopener" target="_blank">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
-<li><a href="#op-crypto-data">CryptoCurrencyDataAPI</a>: live and historical crypto candlestick charts.</li>
-<li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
 </ul></li>
   </ul>
-  <p class="tags">Orca&nbsp;· Claude Code&nbsp;· SOUL.md&nbsp;· Python</p>
+  <p class="tags">Orca&nbsp;· Claude Code&nbsp;· SOUL.md</p>
   <p class="link-row">
     <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit" target="_blank" rel="noopener">Repository</a>
-    <a class="out" href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Meet Orca</a>
-    <a class="out" href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-usage.html#en" target="_blank" rel="noopener">Usage and prompts</a>
-    <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.md" target="_blank" rel="noopener">Field note (English)</a>
+    <a class="out" href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Orca guide</a>
     <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant">Field note (<span lang="zh-Hant">繁體中文</span>)</a>
     <a class="out" href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">Demo video (YouTube)</a>
     <span>MIT license</span>
@@ -1383,15 +1378,15 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
   function store(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
 
   /* theme and light / dark */
+  var tones = all('.tones input');
   function syncSwitches() {
-    all('.tone-switch').forEach(function (b) { b.setAttribute('aria-checked', String(root.dataset.tone === 'warm')); });
+    tones.forEach(function (r) { r.checked = r.value === root.dataset.tone; });
     all('.mode-switch').forEach(function (b) { b.setAttribute('aria-checked', String(root.dataset.theme === 'dark')); });
   }
-  all('.tone-switch').forEach(function (b) {
-    b.addEventListener('click', function () {
-      root.dataset.tone = root.dataset.tone === 'warm' ? 'stone' : 'warm';
-      store('tone', root.dataset.tone);
-      syncSwitches();
+  tones.forEach(function (r) {
+    r.addEventListener('change', function () {
+      root.dataset.tone = r.value;
+      store('tone', r.value);
     });
   });
   all('.mode-switch').forEach(function (b) {
