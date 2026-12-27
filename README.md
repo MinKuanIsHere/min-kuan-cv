@@ -1,15 +1,17 @@
 # Min-Kuan Chen 陳旻寬
 
-**Masters in Computer Science and Financial Engineering**
+**On-premises AI agents and RAG, from PoC to real use in industry and healthcare.**
 
-**Building measurable LLM systems for industry, research, and healthcare.**
+M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance. Led an AI agent platform used by ~30 engineers at AVC, and built the RAG for a medical chatbot used by patients at Taipei Veterans General Hospital.
 
-I build **AI agents, multimodal RAG pipelines, and on-premises LLM serving** for real users — fan engineers selecting parts, enterprise documents spanning 21 formats, and an ophthalmology chatbot physicians can trust.
+Hands-on with system integration, AI agents, MCP tools and agent skills, RAG evaluation and multi-RAG comparison (text, image, mixed), multi-agent project management with Orca, vLLM serving and capacity planning, and Docker/Kubernetes troubleshooting.
 
-**Website:** https://minkuanishere.github.io/min-kuan-cv/  
-**Email:** minkuanchen99@gmail.com  
-**GitHub:** https://github.com/MinKuanIsHere  
-**LinkedIn:** https://www.linkedin.com/in/min-kuan-chen-89a525236/
+- Website: https://minkuanishere.github.io/min-kuan-cv/
+- Email: minkuanchen99@gmail.com
+- GitHub: https://github.com/MinKuanIsHere
+- LinkedIn: https://www.linkedin.com/in/min-kuan-chen-89a525236/
+
+**Headline numbers**
 
 - **~60×** [AI Fan-Selection Agent](#ai-fan-selection-agent) — workflow speedup, 10 min → 10 s
 - **2.52×** [InfoWeaver](#infoweaver-rag) — answer accuracy vs. Agentic RAG, −81.7% tokens
@@ -39,13 +41,16 @@ I build **AI agents, multimodal RAG pipelines, and on-premises LLM serving** for
 
 ### Core Stack
 
-- **Programming:** Python, SQL, C/C++, JavaScript
-- **AI / LLM:** LLM, RAG, AI Agents, LangChain, LangGraph, Model Context Protocol (MCP), Hermes agent, VLM, PyTorch, Fine-tuning (LoRA, LLaMA-Factory), vLLM, Model Serving, Inference Optimization (KV Cache, Continuous Batching)
-- **Backend:** FastAPI, Django, Celery, REST APIs, Redis
-- **Data:** Vector Search, Embeddings, Hybrid Search (BM25), pgvector, FAISS, Qdrant, PostgreSQL
-- **DevOps:** Linux, Docker, Kubernetes, Helm, Prometheus, Grafana, CI/CD (GitHub, GitLab), Git
+- **Programming:** Python · SQL · C/C++ · JavaScript
+- **AI Agents:** AI Agents · Multi-agent / multi-project management (Orca) · LangChain · LangGraph · Model Context Protocol (MCP) · Agent Skills (SKILL.md) · Hermes agent · Claude Code · Codex CLI · Cursor (Grok Build)
+- **LLM / RAG:** LLM · Retrieval-Augmented Generation (RAG) · Multimodal RAG · GraphRAG · Knowledge Graph · Reranking · LLM Evaluation (LLM-as-a-Judge) · LLM Guardrails (LiteLLM) · VLM · PyTorch · Fine-tuning (LoRA, LLaMA-Factory) · vLLM · Ollama
+- **Backend:** FastAPI · Django · Django Ninja · Celery · Redis · REST APIs · MinIO · Access Control (RBAC, ACL)
+- **Data:** Vector Search · Embeddings · Hybrid Search (BM25) · pgvector · FAISS · Qdrant · PostgreSQL
+- **DevOps:** Linux · Docker · Kubernetes · Helm · KEDA · Prometheus · Grafana · CI/CD (GitHub Actions, GitLab) · Git
 
 ## Featured Projects
+
+Systems built for industry, thesis research and healthcare, plus a self-directed Kubernetes migration.
 
 ### AI Fan-Selection Agent
 
@@ -57,6 +62,8 @@ Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026
 - Ran requirements discovery and PoC with fan engineers, then delivered an on-premises AI agent platform used by ~30 engineers to search 500+ fan models, cutting reported turnaround from 10 minutes to 10 seconds (~60×).
 - Built LangGraph/LangChain agents that apply domain SKILLs (no fine-tuning) and call MCP/REST engineering tools; enforced access control with API- and tool-level ACL in Python/Django, using Redis/Celery for async jobs.
 - Served gpt-oss-20b on vLLM (DGX Spark); profiled TTFT/TPOT at 1–30 concurrency and swept max-num-batched-tokens 1K–16K, choosing 8,192 (TTFT 29 ms, TPOT 34 ms).
+
+LangGraph · LangChain · MCP · vLLM · Django
 
 **Key numbers**
 
@@ -99,6 +106,8 @@ Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026
 - Extended the Hermes agent with evidence-search tools that retrieve from pgvector, expand along links, rank by text, path and source, and cite validated evidence; across 521 questions achieved 2.52× accuracy, 81.7% fewer tokens and 69.3% lower latency than the original Hermes agent as the Agentic RAG baseline.
 - Evaluated retrieval with file Hit@k: searching converted artifact text reached Hit@10 85.2% vs. 68.9% for raw text chunks (judge: gpt-oss-120b).
 
+Multimodal RAG · pgvector · bge-m3 · Docling · Whisper · Hermes agent
+
 **Key numbers**
 
 - **2.52×** — answer accuracy vs. Agentic RAG
@@ -137,6 +146,8 @@ RAG Developer · Feb 2025 – Oct 2025
 - Built the RAG knowledge base (bge-m3, FAISS + BM25 fused by RRF) and synthetic QA (GPT-4o-mini + RAG) for an ophthalmology LINE chatbot from papers, NHI rules, drugs and SOPs; an LLM judge (Llama-3.1-405B) aligned to physicians cut physician low scores from 61.2% to 12.5%, so physicians label only low-scored answers. Judge alignment was done with the clinic team.
 - Fine-tuned Llama-3.3-70B-Instruct with LoRA (LLaMA-Factory) on 593 multi-turn sessions: 87.6% citation recall on the test split, on par with GPT-4o-mini (86.9%); 58 of 74 patients (78.4%) in an IRB-approved clinic survey agreed it boosted their confidence talking with the doctor.
 
+FAISS + BM25 · RRF · LoRA · LLM judge
+
 **Key numbers**
 
 - **87.6%** — citation recall, on par with GPT-4o-mini
@@ -165,6 +176,8 @@ Docker Compose to Kubernetes · self-directed · Mar 2026 – Apr 2026
 - Migrated a Docker Compose RAG stack to a 3-node Kubernetes cluster with Helm, GPU node scheduling and Prometheus/Grafana; KEDA queue-based scaling finished 200 jobs in 46 s vs. 125 s with CPU HPA, and a PDB cut node-drain errors from 32 to 1.
 - Simulated air-gapped delivery (internal registry, TLS, NetworkPolicy, RBAC); found 99% of job time was queue wait, so scaled workers, not GPUs; wrote a 31-case playbook.
 
+Kubernetes · Helm · KEDA · Prometheus · Grafana
+
 **Key numbers**
 
 - **125 s → 46 s** — 200 jobs drained, KEDA vs. CPU HPA
@@ -188,7 +201,11 @@ Prove each layer before guessing: placement → scheduler decision → rollout b
 
 ## AI Lab
 
+Small personal experiments, each with its method, results and limits.
+
 ### Retrieval & RAG
+
+How should evidence be represented: page images or text, graphs or plain passages?
 
 #### Multi-RAG Lab
 
@@ -202,6 +219,8 @@ MIT · Dec 2026
 - **Results:** Hit@1 after rerank was 1.00 / 0.97 / 1.00 for image RAG against 0.28 / 0.20 / 0.23 for text RAG (text / image-only / text + image questions); over all 100 questions, 0.99 against 0.24. Rerank was the biggest single gain (image RAG 0.79 → 0.99, mixed 0.74 → 0.96, text 0.34 → 0.48). Image and mixed RAG used about 2.5× the input tokens of text RAG at about the same time per question (≈ 7 s).
 - **Why:** 5 of the 10 PDFs are slide decks with no text layer, so text RAG cannot see them; even on the other 5, it reached Hit@1 0.48 against 1.00. Fusing in the text ranking did not beat image RAG alone.
 - **Scope:** one person, a 100-question public sample and one generator; read the numbers as observations, not significant results.
+
+Text, image and mixed RAG · Reranking · LiteLLM · MMLongBench-Doc
 
 **Key numbers**
 
@@ -265,6 +284,8 @@ MIT · Dec 2026
 - **Why:** the first study's questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
 - **Limitations:** 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.
 
+Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
+
 **Key numbers**
 
 - **0.78** — vector search, share answered correctly (first study, 80 questions)
@@ -272,6 +293,11 @@ MIT · Dec 2026
 - **0.66** — ontology graph (p = 0.09, not significant)
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Follow-up report](https://github.com/MinKuanIsHere/ontology-rag-lab/blob/main/studies/when_to_use_graph/formal/results.md) · [Interactive explorer (first study)](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+
+![Four methods compared: how each one connects the documents](images/experiments/ontology-rag-connect.svg)
+
+*Four methods compared: how each one connects the documents*  
+Question, outlets and dates are real; retrieval is drawn by hand · the two right columns are expectations before the run, not results · Figure 1 of the report
 
 ![Explorer, path view: how one question becomes an answer](images/experiments/ontology-rag-explorer-path.png)
 
@@ -296,12 +322,12 @@ Same 150 articles and answering model · the two question sets are scored separa
 ![First study: only vector retrieval was clearly above the baseline](images/experiments/ontology-rag-accuracy.svg)
 
 *First study: only vector retrieval was clearly above the baseline*  
-80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 4
+80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5
 
 ![Follow-up: no graph method was clearly better on any kind of question](images/experiments/ontology-rag-followup.svg)
 
 *Follow-up: no graph method was clearly better on any kind of question*  
-40 questions of each kind · not comparable with the first study · method names as on slide 4
+40 questions of each kind · not comparable with the first study · method names as on slide 5
 
 ![Why: the ontology graph sent mostly article text, some of it repeated](images/experiments/ontology-rag-context.svg)
 
@@ -309,6 +335,8 @@ Same 150 articles and answering model · the two question sets are scored separa
 First study · share of characters in the context, answerable questions
 
 ### Agent behaviour & safety
+
+Does role guidance fit answers to the asker, what do gateway guardrails stop, and which CI triage steps need an LLM?
 
 #### RetailLens MCP Lab
 
@@ -322,6 +350,8 @@ MIT · Dec 2026
 - **Results:** 11 of 12 claims supported. With guidance, answers that fit the asker rose from 6/20 to 20/20, same-role consistency from 2/3 to 3/3, and the two-store manager was asked which store in 5/5 runs (0/5 before). H4 was not supported: only 10/20 answers stated tool, source and meaning, as the rest omitted the database.
 - **Prerequisites:** permission controls held under every test: 299/299 automated tests, 13/13 out-of-scope or malicious requests blocked, 132/132 role × API × column checks, and 8/8 agent scenarios in both English and Chinese.
 - **Scope:** synthetic data, five cases, one question and one model, with the guidance written for those cases; shows feasibility, not generalisation or production security.
+
+MCP · RBAC · Claude Haiku
 
 **Key numbers**
 
@@ -367,6 +397,8 @@ MIT · Dec 2026
 - **Method:** paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.
 - **Results:** recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p < 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.
 - **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.
+
+LiteLLM Proxy · Injection detection · PII masking
 
 **Key numbers**
 
@@ -414,6 +446,8 @@ MIT · Dec 2026
 - **Small models:** adding Clef and Clairic as advice saved nothing further. Clef was right every time it was at least 90% confident, but that covers only 9–10 distinct cases, so it is a signal, not a measured accuracy.
 - **Scope:** one model, one agent and a small benchmark built and labeled by the author; explanation and fix quality were not measured. Needs the `gh` CLI and Python; tested only in Claude Code.
 
+GitHub Actions · gh CLI · Python · Claude Code
+
 **Key numbers**
 
 - **−38%** — median input tokens, 132k → 82k, code only vs. no skill
@@ -454,7 +488,11 @@ Median of 3 runs per case, log scale · c: injected failure, r: real PR
 
 ## Agent Skills
 
+Installable skills for AI agents.
+
 ### Workflow skills
+
+How agents are managed, and how experiments are run.
 
 #### orca-pm-kit
 
@@ -474,6 +512,8 @@ MIT · Dec 2026
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
   - [CryptoCurrencyDataAPI](#cryptocurrencydataapi): live and historical crypto candlestick charts.
   - [Prompt_for_portfolio](#prompt_for_portfolio): risk questionnaire with an example asset allocation.
+
+Orca · Claude Code · SOUL.md · Python
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/orca-pm-kit) · [Meet Orca](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en) · [Usage and prompts](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-usage.html#en) · [Field note (English)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.md) · [Field note (繁體中文)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md) · [Demo video (YouTube)](https://youtu.be/4xWEkGJYmog) · MIT license
 
@@ -502,6 +542,11 @@ I approve the standard before the work starts; a failed check means fix or rever
 *Setup: say one sentence, then approve the changes*  
 Step 1, not shown, installs the skill · conversation from one test, shortened
 
+![Open Orca and see who is waiting for you](images/skills/orca-pm-kit-bots-list.png)
+
+*Open Orca and see who is waiting for you*  
+Bots list in Orca, one PM bot for most projects · interface in Traditional Chinese
+
 #### ai-experiment-study
 
 **Agent Skill · Personal Open Source**  
@@ -514,6 +559,8 @@ MIT · Dec 2026
 - **Example:** distilled from [LiteLLM Guardrail Lab](#litellm-guardrail-lab) in AI Lab above.
 - **Works with:** agents that read the SKILL.md format (Claude Code, Codex, Hermes Agent); the template scripts use only the Python standard library.
 
+SKILL.md · Python · Wilson 95% CI · McNemar test
+
 **Links:** [Repository](https://github.com/MinKuanIsHere/ai-experiment-study) · MIT license
 
 ![Workflow: 12 phases with six approval gates](images/skills/ai-experiment-study-workflow.svg)
@@ -522,6 +569,8 @@ MIT · Dec 2026
 At each gate the agent stops and waits for approval · dashed: optional phases
 
 ### Data & knowledge skills
+
+Meeting records and salary data that can be traced to their source.
 
 #### meeting-record
 
@@ -536,6 +585,8 @@ MIT · Dec 2026
 - **Samples:** four public clips (three Mandarin AISHELL-4 meetings and a Guiyang dialect WIKITONGUES conversation) run end to end, shown on an Obsidian-style demo site. Each meeting sample is the first 240 seconds and the conversation is about the first 90 seconds; every draft stays in draft status until a human approves it.
 - **Works with:** built for Hermes Agent; the scripts also work from Claude Code or any agent that can run Python.
 
+faster-whisper · Obsidian · Python
+
 **Links:** [Repository](https://github.com/MinKuanIsHere/meeting-record-skill) · [Live demo](https://minkuanishere.github.io/meeting-record-skill/) · MIT license (code); samples keep their original licences
 
 ![Pipeline: from audio to a reviewed Obsidian note](images/skills/meeting-record-architecture.svg)
@@ -543,9 +594,9 @@ MIT · Dec 2026
 *Pipeline: from audio to a reviewed Obsidian note*  
 Local by default · attachments are linked by path, never read
 
-![Live demo result: the vault index of four draft meetings](images/skills/meeting-record-demo-vault-index.jpg)
+![Live demo result: the vault index of four draft notes](images/skills/meeting-record-demo-vault-index.jpg)
 
-*Live demo result: the vault index of four draft meetings*  
+*Live demo result: the vault index of four draft notes*  
 Live demo screenshot · three AISHELL-4 meetings (first 240 s each) and one WIKITONGUES Guiyang conversation (first ~90 s), all status: draft · interface in Traditional Chinese
 
 ![Live demo result: draft metadata, status stays draft](images/skills/meeting-record-demo-metadata.jpg)
@@ -568,6 +619,8 @@ MIT · Dec 2026
 - Ask an AI agent to look up the salary history of Taiwan-listed companies, e.g. “幫我搜尋台積電、聯發科、瑞昱、群聯、鴻海的薪水”, and get median and average pay, industry rank and a short analysis.
 - **Data source:** Market Observation Post System (MOPS) and the TWSE / TPEx OpenAPIs.
 - **Works with:** any agent that supports the open SKILL.md standard (Claude Code, Codex, Gemini CLI, GitHub Copilot, Hermes Agent); also runs as a plain Python command-line tool.
+
+MOPS · TWSE / TPEx OpenAPI · Python
 
 **Links:** [Repository](https://github.com/MinKuanIsHere/tw-salary-skill) · MIT license
 
