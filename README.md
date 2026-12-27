@@ -638,7 +638,7 @@ MIT · Dec 2026
 - **What it does:** turns meeting audio or a transcript into Obsidian minutes with decisions, action items and a searchable index.
 - **How it works:** every decision and action item cites a timestamp, and notes stay drafts until a human approves them.
 - **Models:** faster-whisper small (Whisper small on CTranslate2, CPU int8) with VAD for local transcription; Groq whisper-large-v3 is an optional cloud engine, used only with consent.
-- **Result:** four public recordings run end to end in the live demo with the local model, without speaker identification.
+- **Result:** four public recording excerpts run end to end in the live demo with the local model, without speaker identification.
 - **Used with:** Hermes Agent.
 
 <details>
