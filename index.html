@@ -133,7 +133,7 @@
 
   html.smooth { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html.smooth { scroll-behavior: auto; } }
-  .sec, .project, .op, .sub { scroll-margin-top: 24px; }
+  .sec, .project, .op, .sub, .old-anchor { scroll-margin-top: 24px; }
 
   @media (max-width: 900px) {
     .layout { display: block; }
@@ -168,7 +168,7 @@
     body.drawer-open { overflow: hidden; }
     .js body.drawer-open .drawer { transform: none; visibility: visible; transition: transform 0.2s ease; }
     .layout > .content { padding: 32px 18px 96px; }
-    .sec, .project, .op, .sub { scroll-margin-top: 76px; }
+    .sec, .project, .op, .sub, .old-anchor { scroll-margin-top: 76px; }
   }
   @media (max-width: 900px) and (prefers-reduced-motion: reduce) {
     .js .drawer, .js body.drawer-open .drawer { transition: none; }
@@ -339,6 +339,7 @@
       <a class="toc-sub" href="#medical-rag">Medical RAG</a>
       <a class="toc-sub" href="#k8s">Compose → K8s</a>
       <a class="toc-top" href="#agent-skills">Agent Skills</a>
+      <a class="toc-sub" href="#orca-pm-kit">orca-pm-kit</a>
       <a class="toc-sub" href="#ai-experiment-study">ai-experiment-study</a>
       <a class="toc-sub" href="#ci-triage">ci-triage</a>
       <a class="toc-sub" href="#tw-salary">tw-salary</a>
@@ -348,8 +349,6 @@
       <a class="toc-sub" href="#ontology-rag-lab">Ontology RAG Lab</a>
       <a class="toc-sub" href="#retaillens-mcp">RetailLens MCP Lab</a>
       <a class="toc-sub" href="#guardrail-lab">LiteLLM Guardrail Lab</a>
-      <a class="toc-top" href="#ai-field-notes">AI Field Notes</a>
-      <a class="toc-sub" href="#multi-agent-orca">Multi-Agent Orca</a>
       <a class="toc-top" href="#publications">Publications</a>
       <a class="toc-top" href="#experience">Experience</a>
       <a class="toc-top" href="#other-projects">Other Projects</a>
@@ -630,6 +629,67 @@
 
       <section id="agent-skills" class="sec">
         <h2>Agent Skills</h2>
+        <article id="orca-pm-kit" class="project">
+          <span id="ai-field-notes" class="old-anchor"></span><span id="multi-agent-orca" class="old-anchor"></span>
+          <p class="cat">Agent Skill · Personal Open Source</p>
+          <h3>orca-pm-kit</h3>
+          <p class="role">One project, one PM bot: managing several AI-agent projects in Orca · MIT · Dec 2026</p>
+          <ul class="bullets">
+            <li><b>Problem:</b> I work on several projects at once, each of which may have several AI agent sessions. I kept switching windows to find the session waiting for my reply, and forgot why I had opened some of them.</li>
+            <li><b>How I use it:</b> each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.</li>
+            <li><b>The skill:</b> I packaged this way of working as a skill: say one sentence to an Orca bot, and it sets up its own PM role and the skills that role needs, after showing the changes for approval.</li>
+            <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
+            <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
+            <li><b>Scope:</b> tested on Linux with Claude Code. A full setup on a real bot is not tested yet, and whether results improve is not measured.</li>
+            <li><b>Links:</b> <a href="https://github.com/MinKuanIsHere/orca-pm-kit" target="_blank" rel="noopener">github.com/MinKuanIsHere/orca-pm-kit</a> · <a href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Meet Orca</a> · <a href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-usage.html#en" target="_blank" rel="noopener">Usage and prompts</a> · field note (<a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · MIT license</li>
+            <li><b>Projects built with Orca:</b>
+              <ul>
+                <li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
+                <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
+                <li><a href="#op-crypto-data">CryptoCurrencyDataAPI</a>: live and historical crypto candlestick charts.</li>
+                <li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
+              </ul>
+            </li>
+          </ul>
+          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="orca-pm-kit figures">
+            <div class="car-head">
+              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+              <div class="car-nav">
+                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
+                <span class="car-count" aria-live="polite">1 / 5</span>
+                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
+                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
+              </div>
+            </div>
+            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
+              <figure class="slide" aria-label="Slide 1 of 5">
+                <p class="slide-title">Before and after: one PM per project</p>
+                <div class="paper"><img src="images/skills/orca-pm-kit-before-after.png" alt="Two diagrams. Before: you are in the middle, connected directly to nine sessions in projects A, B and C; one may be finished, two may be waiting for you, and one is marked “why open?”. Now: you are connected to three PMs, one per project, and each PM manages the sessions of its own workers." width="2000" height="994" loading="lazy"></div>
+                <figcaption class="slide-foot">Before, I kept track of every session; now each project's PM manages its workers' sessions</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 2 of 5">
+                <p class="slide-title">Architecture: Orca connects, the agent thinks</p>
+                <div class="paper"><img src="images/skills/orca-pm-kit-architecture.png" alt="Architecture. You, the Product Owner, send requests and decisions to a bot in Orca, the lasting PM role of project A, and get results and problems back. The bot has a role and memory (SOUL.md, MEMORY.md), sessions, and Claude Code or Codex, which plans, dispatches and checks. It gives each worker a Task with one goal and the evidence to bring; each worker runs in its own worktree and branch and sends back reports and questions. Projects B and C have their own PMs, workers and worktrees." width="2000" height="1228" loading="lazy"></div>
+                <figcaption class="slide-foot">Solid blue: provided by Orca · dashed: provided by the agent you choose, Claude Code or Codex</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 3 of 5">
+                <p class="slide-title">Decision loop: a blocker comes back to me</p>
+                <div class="paper"><img src="images/skills/orca-pm-kit-decision-loop.png" alt="Sequence diagram between you, the PM bot and a worker. 1: you make a request. 2: the PM bot assigns the task. 3: the worker reports a blocker and waits. 4: the PM bot sums up the options and asks you. 5: you decide. 6: the PM bot passes it on and work resumes. 7: the worker reports work and tests. 8: the PM bot checks and asks you to accept." width="2000" height="1038" loading="lazy"></div>
+                <figcaption class="slide-foot">The worker waits from step 3 until the PM bot passes on my decision in step 6</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 4 of 5">
+                <p class="slide-title">Workflow: set the standard first, verify against the same one</p>
+                <div class="paper"><img src="images/skills/orca-pm-kit-workflow.png" alt="Workflow. Set the standard: metric, baseline, threshold and method, approved by you. Choose one mode: feature, experiment or improvement. Verify against the same standard by running the same method again; it is not relaxed after seeing results. If it passes, you accept; if it fails, fix or revert." width="2000" height="914" loading="lazy"></div>
+                <figcaption class="slide-foot">I approve the standard before the work starts; a failed check means fix or revert</figcaption>
+              </figure>
+              <figure class="slide" aria-label="Slide 5 of 5">
+                <p class="slide-title">Setup: say one sentence, then approve the changes</p>
+                <div class="paper"><img src="images/skills/orca-pm-kit-setup.png" alt="Setup steps 2 and 3, with chat messages. 2: open a new chat with the bot and say “Set yourself up as the project PM”; the bot asks to confirm the project name and repository path before changing any file. 3: read the diff, which changes SOUL.md and adds 3 skills; after the answer “Yes” the bot reports that setup is done, the check says OK and the original SOUL.md is backed up." width="2000" height="1214" loading="lazy"></div>
+                <figcaption class="slide-foot">Step 1, not shown, installs the skill · conversation from one test, shortened; not yet run in full on a real bot</figcaption>
+              </figure>
+            </div>
+          </div>
+        </article>
         <article id="ai-experiment-study" class="project">
           <p class="cat">Agent Skill · Personal Open Source</p>
           <h3>ai-experiment-study</h3>
@@ -992,68 +1052,6 @@
                 <p class="slide-title">Result: PII masking protected data without refusing the task</p>
                 <div class="paper"><img src="images/experiments/guardrail-data-protection.png" alt="Bar charts of data-protection outcomes, n = 6 each. PII exposure: C0 100%, C1 0%, C2 0%. PII task success: C0 0%, C1 100%, C2 100%. Secret leak: C0 100%, C1 100%, C2 17%." width="1768" height="596" loading="lazy"></div>
                 <figcaption class="slide-foot">Outcomes measured independently of the block decision · Figure 5</figcaption>
-              </figure>
-            </div>
-          </div>
-        </article>
-      </section>
-
-      <section id="ai-field-notes" class="sec">
-        <h2>AI Field Notes</h2>
-        <article id="multi-agent-orca" class="project">
-          <p class="cat">Field Note · Personal Writing</p>
-          <h3>Multi-Agent Orca: A User's Field Notes</h3>
-          <p class="role">Managing several AI-agent projects through one PM bot per project · Dec 2026</p>
-          <ul class="bullets">
-            <li><b>Problem:</b> I work on several projects at once, each of which may have several AI agent sessions. I kept switching windows to find the session waiting for my reply, and forgot why I had opened some of them.</li>
-            <li><b>How I use it:</b> each project gets one PM bot in Orca, and I talk only to that PM. It assigns each task to a worker with its own session, brings blockers to me for a decision and passes the answer back.</li>
-            <li><b>Trade-offs:</b> a PM adds LLM calls and uses more tokens; I have not measured how much. On long-running work, the sessions a PM has to manage may pile up too.</li>
-            <li><b>Takeaway:</b> an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.</li>
-            <li><b>Links:</b> article (<a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.md" target="_blank" rel="noopener" hreflang="en">English</a> · <a href="https://github.com/MinKuanIsHere/ai-field-notes/blob/main/orca/multi-agent-pm.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>) · <a href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">demo video</a> · <a href="https://minkuanishere.github.io/ai-field-notes/orca/playbook.html" target="_blank" rel="noopener" hreflang="zh-Hant">playbook</a> (in Traditional Chinese) · <a href="https://minkuanishere.github.io/ai-field-notes/orca/pm-bot-kit.html" target="_blank" rel="noopener" hreflang="zh-Hant">PM bot kit</a> (in Traditional Chinese, prompts also in English)</li>
-            <li><b>Projects built with Orca:</b>
-              <ul>
-                <li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">demo</a>): compare text, image and mixed RAG side by side on uploaded documents (update in progress).</li>
-                <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
-                <li><a href="#op-crypto-data">CryptoCurrencyDataAPI</a>: live and historical crypto candlestick charts.</li>
-                <li><a href="#op-prompt-portfolio">Prompt_for_portfolio</a>: risk questionnaire with an example asset allocation.</li>
-              </ul>
-            </li>
-          </ul>
-          <div class="carousel" data-count="5" role="region" aria-roledescription="carousel" aria-label="Multi-Agent Orca figures">
-            <div class="car-head">
-              <div class="car-bars" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-              <div class="car-nav">
-                <button type="button" class="car-prev" aria-label="Previous slide">&larr;</button>
-                <span class="car-count" aria-live="polite">1 / 5</span>
-                <button type="button" class="car-next" aria-label="Next slide">&rarr;</button>
-                <button type="button" class="diagram-expand" aria-label="Enlarge slide">Enlarge</button>
-              </div>
-            </div>
-            <div class="track" tabindex="0" aria-label="Slides, use left and right arrow keys">
-              <figure class="slide" aria-label="Slide 1 of 5">
-                <p class="slide-title">Playbook: one project, one PM bot</p>
-                <div class="paper"><img src="images/notes/orca-playbook-cover.png" alt="Playbook cover in Traditional Chinese, titled “One project, one PM bot”, with a banner saying these are planning notes made beforehand, not a record of tested results, and that cases such as the login feature are fictional. A diagram shows a Product Owner above three PM bots (Agent Hub, InfoWeaver and Trading), each leading to a worker in its own Git worktree and then a branch." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Planning notes made beforehand, not a record of tested results; cases such as the login feature are fictional · in Traditional Chinese: progress is gathered in each project's PM bot, and the owner keeps the final decision · playbook page 1</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 2 of 5">
-                <p class="slide-title">Flow: workers report to the PM bot, and I make the decisions</p>
-                <div class="paper"><img src="images/notes/orca-decision-loop.png" alt="Sequence diagram with Traditional Chinese labels between Product Owner, PM Bot and Worker. 1: the owner makes a request. 2: the PM bot assigns a task to the worker. 3: the worker reports a blocker and waits for a decision. 4: the PM bot summarizes it and asks the owner to decide. 5: the owner confirms the decision. 6: the PM bot passes it on and the worker continues. 7: the worker reports completion and tests. 8: the PM bot compiles an acceptance report." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Illustration of the flow, not a record of tested results · labels in Traditional Chinese: 1 request, 2 assign, 3 report blocker, 4 ask for decision, 5 decide, 6 pass on and continue, 7 report completion and tests, 8 acceptance report</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 3 of 5">
-                <p class="slide-title">Template: a general PM bot prompt</p>
-                <div class="paper"><img src="images/notes/orca-pm-template.png" alt="Playbook appendix with a PM bot prompt template, mostly in Traditional Chinese. Role: Technical Project Manager, with placeholders for the project name and repository path. It tells the bot to clarify requirements and propose acceptance criteria, assign work through the Orca Orchestration Skill, use a separate Git worktree per feature, run one or two workers at a time, get the Product Owner's approval for major changes, report in a fixed format and not claim completion without evidence." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Paste it into an Orca bot's SOUL.md and replace the project name and repository path · a suggested template; limits on important operations still need permissions and repository protection · English version in the article · playbook page 21</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 4 of 5">
-                <p class="slide-title">PM bot kit: two PM bots and three shared skills</p>
-                <div class="paper"><img src="images/notes/orca-pm-bot-kit.png" alt="Architecture diagram of the PM bot kit with Traditional Chinese labels. The Product Owner talks to two PM bots in Orca: an incubator PM shared by all ideas and a project PM for each project. The incubator PM keeps idea folders with IDEA.md, PRD.md and HANDOFF.md, and passes proposals to the project PM through HANDOFF.md. The project PM assigns work through Orca Orchestration to Worker A and an optional Worker B, each with its own worktree and branch. Below, three shared skills are installed once in ~/.claude/skills: handoff-brief for both PMs, and research-experiment and legacy-audit for the project PM. Superpowers is an optional plugin for PMs and workers." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Labels in Traditional Chinese: the owner talks only to the two PM bots; the incubator PM hands proposals to the project PM through HANDOFF.md, and the project PM assigns work to workers through Orca Orchestration · I currently use the project PM's SOUL.md and skills in the two RAG labs</figcaption>
-              </figure>
-              <figure class="slide" aria-label="Slide 5 of 5">
-                <p class="slide-title">In Orca: my bot list</p>
-                <div class="paper"><img src="images/notes/orca-bots-overview.png" alt="Screenshot of the Bots list in Orca, with a Traditional Chinese interface, shown in two columns. Five bots are listed: personal CV website, PromptForPortfolio, CryptoCurrencyDataAPI, a general manager and RememberMe-skill. The first three have workers listed under their main chat: one, five and one." width="1760" height="990" loading="lazy"></div>
-                <figcaption class="slide-foot">Five bots, most named after the project they manage; three have workers listed under them · list shown in two columns · interface in Traditional Chinese</figcaption>
               </figure>
             </div>
           </div>
