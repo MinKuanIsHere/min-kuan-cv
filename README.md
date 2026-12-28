@@ -227,7 +227,7 @@ MIT · Dec 2026
 
 - **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Searching page images keeps the charts, tables and layout that text extraction loses. How much accuracy does that add, what does it cost, and does OCR close the gap?
 - **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, showing every step with its time and tokens. All three share the generator, reranker, prompt template and number of pages. Evaluated on 100 MMLongBench-Doc questions (40 text, 30 text + image, 30 image-only) over 10 PDFs with 311 pages, 214 of them without a text layer, in 3 rounds.
-- **Accuracy:** Hit@1 after rerank was 0.77 for text RAG, 1.00 for image RAG and 0.96 for mixed RAG; answer scores were 0.41, 0.70 and 0.67. Finding the right page was not enough: image RAG always ranked it first but still scored 0.70. On the 77 questions where all three methods had the right page first, text RAG scored 0.51 and the other two 0.73.
+- **Accuracy:** Hit@1 after rerank was 0.77 for text RAG, 1.00 for image RAG and 0.96 for mixed RAG; answer scores were 0.41, 0.70 and 0.67. The model reads the top 3 pages, and Hit@3 was closer: 0.90, 1.00 and 0.97. MRR over the first 5 pages gave the same order: 0.83, 1.00 and 0.97. Finding the right page was not enough: image RAG always ranked it first but still scored 0.70. On the 77 questions where all three methods had the right page first, text RAG scored 0.51 and the other two 0.73.
 - **Effect of OCR:** text RAG went from 0.24 to 0.77 in Hit@1 and from 0.08 to 0.41 in answer score. Almost all of the gain (32 of 33 points) came from the 58 questions whose correct page has no text layer. Image RAG uses no OCR text and served as the control: its answer score stayed at 0.70.
 - **Cost:** text RAG sent the fewest input tokens (median 3,622, against 9,871 for image and 11,811 for mixed RAG) and was the fastest per question (7.5 s, 9.7 s and 13.9 s). Preparing documents is the other way round: 4.24 s per page for text RAG with OCR on a CPU, against 1.32 s for image RAG.
 - **Scope:** one person, one generator and no statistical test. Repeating the run can move an answer score by about 0.04, and the OCR models were chosen on these same documents, so read the numbers as observations.
@@ -274,6 +274,11 @@ Higher and further left is better · all axes start at 0 · 100 questions, with 
 *Result: finding the right page is not enough*  
 Right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report
 
+![Table of Hit@1, Hit@3, Hit@5, MRR, answer score and number of questions by method and input type. Text RAG: text 0.80, 0.93, 0.93, 0.85, 0.30, 40; image 0.67, 0.83, 0.83, 0.75, 0.60, 30; text+image 0.83, 0.93, 0.97, 0.88, 0.35, 30; all 0.77, 0.90, 0.91, 0.83, 0.41, 100. Image RAG: Hit@1, Hit@3, Hit@5 and MRR 1.00 on every input; answer score text 0.51, image 1.00, text+image 0.65, all 0.70. Mixed RAG: text 0.98, 0.98, 0.98, 0.98, 0.55, 40; image 0.93, 0.97, 0.97, 0.95, 0.87, 30; text+image 0.97, 0.97, 0.97, 0.97, 0.62, 30; all 0.96, 0.97, 0.97, 0.97, 0.67, 100.](images/experiments/multi-rag-retrieval-table.png)
+
+*Result: retrieval by input type, with Hit@3 and MRR*  
+100 questions, round 1 · Hit@1 and MRR after rerank; MRR over the first 5 pages · Table 6 of the report
+
 ![System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API.](images/experiments/multi-rag-system.svg)
 
 *Architecture: one service, every model call through LiteLLM*  
@@ -300,7 +305,7 @@ MIT · Dec 2026
 
 - **Motivation:** when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
 - **Method:** two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.
-- **Results:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65).
+- **Results:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65). The reranker raised MRR@10 from 0.64 to 0.82, but the share of correct answers stayed at 0.78.
 - **Follow-up:** no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.
 - **Why:** the 80 questions name their sources, so vector search can find each article directly. The ontology only labelled entities, and retrieval never used those labels; 97% of the ontology graph's context was article text, partly repeated.
 - **Limitations:** 150 articles, one answering model and one run per question. The ontology was learned from only 10 articles and is weak, so this does not show that a good ontology cannot help. With 40 questions of each kind, moderate gains can be missed. Retrieval that uses ontology types is still untested.
@@ -346,6 +351,11 @@ Same 150 articles and answering model · the two question sets are scored separa
 
 *Results: only vector retrieval was clearly above the baseline*  
 80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5
+
+![Results: the reranker improved ranking, not the answers](images/experiments/ontology-rag-retrieval-table.png)
+
+*Results: the reranker improved ranking, not the answers*  
+60 answerable questions · A = vector search, A+ = A with a reranker, B = GraphRAG local search, C = ontology graph with text chunks, other C variants as on slide 5 · C rankings are derived from the selected subgraph · answer accuracy was 0.78 for both A and A+ · table in section 8.2 of the report
 
 ![Follow-up: no graph method was clearly better on any kind of question](images/experiments/ontology-rag-followup.svg)
 
