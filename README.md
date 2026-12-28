@@ -274,6 +274,11 @@ Higher and further left is better · all axes start at 0 · 100 questions, with 
 *Result: finding the right page is not enough*  
 Right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report
 
+![Table of Hit@1, Hit@3, Hit@5, MRR, answer score and number of questions by method and input type. Text RAG: text 0.80, 0.93, 0.93, 0.85, 0.30, 40; image 0.67, 0.83, 0.83, 0.75, 0.60, 30; text+image 0.83, 0.93, 0.97, 0.88, 0.35, 30; all 0.77, 0.90, 0.91, 0.83, 0.41, 100. Image RAG: Hit@1, Hit@3, Hit@5 and MRR 1.00 on every input; answer score text 0.51, image 1.00, text+image 0.65, all 0.70. Mixed RAG: text 0.98, 0.98, 0.98, 0.98, 0.55, 40; image 0.93, 0.97, 0.97, 0.95, 0.87, 30; text+image 0.97, 0.97, 0.97, 0.97, 0.62, 30; all 0.96, 0.97, 0.97, 0.97, 0.67, 100.](images/experiments/multi-rag-retrieval-table.png)
+
+*Result: retrieval by input type, with Hit@3 and MRR*  
+100 questions, round 1 · Hit@1 and MRR after rerank; MRR over the first 5 pages · Table 6 of the report
+
 ![System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API.](images/experiments/multi-rag-system.svg)
 
 *Architecture: one service, every model call through LiteLLM*  
@@ -346,6 +351,11 @@ Same 150 articles and answering model · the two question sets are scored separa
 
 *Results: only vector retrieval was clearly above the baseline*  
 80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5
+
+![Results: the reranker improved ranking, not the answers](images/experiments/ontology-rag-retrieval-table.png)
+
+*Results: the reranker improved ranking, not the answers*  
+60 answerable questions · A = vector search, A+ = A with a reranker, B = GraphRAG local search, C = ontology graph with text chunks, other C variants as on slide 5 · C rankings are derived from the selected subgraph · answer accuracy was 0.78 for both A and A+ · table in section 8.2 of the report
 
 ![Follow-up: no graph method was clearly better on any kind of question](images/experiments/ontology-rag-followup.svg)
 

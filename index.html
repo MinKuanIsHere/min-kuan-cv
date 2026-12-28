@@ -777,6 +777,11 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
         <figcaption>Right, on the 77 “page correct” questions all three methods had the correct page first · Figure 3 of the report</figcaption>
       </figure>
       <figure class="slide">
+        <p class="fig-title">Result: retrieval by input type, with Hit@3 and MRR</p>
+        <div class="fig-paper"><img src="images/experiments/multi-rag-retrieval-table.png" alt="Table of Hit@1, Hit@3, Hit@5, MRR, answer score and number of questions by method and input type. Text RAG: text 0.80, 0.93, 0.93, 0.85, 0.30, 40; image 0.67, 0.83, 0.83, 0.75, 0.60, 30; text+image 0.83, 0.93, 0.97, 0.88, 0.35, 30; all 0.77, 0.90, 0.91, 0.83, 0.41, 100. Image RAG: Hit@1, Hit@3, Hit@5 and MRR 1.00 on every input; answer score text 0.51, image 1.00, text+image 0.65, all 0.70. Mixed RAG: text 0.98, 0.98, 0.98, 0.98, 0.55, 40; image 0.93, 0.97, 0.97, 0.95, 0.87, 30; text+image 0.97, 0.97, 0.97, 0.97, 0.62, 30; all 0.96, 0.97, 0.97, 0.97, 0.67, 100." width="529" height="374" data-zoom="640" loading="lazy"></div>
+        <figcaption>100 questions, round 1 · Hit@1 and MRR after rerank; MRR over the first 5 pages · Table 6 of the report</figcaption>
+      </figure>
+      <figure class="slide">
         <p class="fig-title">Architecture: one service, every model call through LiteLLM</p>
         <div class="fig-paper"><img src="images/experiments/multi-rag-system.svg" alt="System architecture: one FastAPI service, rag-api, runs ingest, the three pipelines and per-session storage. Every model call goes through a LiteLLM proxy, which logs tokens and latency: Qwen4-35B-A3B for captions, rerank and answers, bge-m3 for text embedding and gpt-oss-120b as evaluation judge on H100 with vLLM, and voyage-multimodal-3.5 for image embedding through the OpenRouter API." width="1010" height="320" loading="lazy"></div>
         <figcaption>Figure 4 of the report</figcaption>
@@ -784,9 +789,9 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Demo: OCR finds the answer" aria-current="true">1</button><button type="button" aria-label="Figure 2: Demo: the answer is only in the picture">2</button><button type="button" aria-label="Figure 3: Demo: Embedding map, what each index holds">3</button><button type="button" aria-label="Figure 4: Method: each method searches only its own index">4</button><button type="button" aria-label="Figure 5: Result: image RAG is the most accurate; text RAG uses the fewest tokens">5</button><button type="button" aria-label="Figure 6: Result: finding the right page is not enough">6</button><button type="button" aria-label="Figure 7: Architecture: one service, every model call through LiteLLM">7</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Demo: OCR finds the answer" aria-current="true">1</button><button type="button" aria-label="Figure 2: Demo: the answer is only in the picture">2</button><button type="button" aria-label="Figure 3: Demo: Embedding map, what each index holds">3</button><button type="button" aria-label="Figure 4: Method: each method searches only its own index">4</button><button type="button" aria-label="Figure 5: Result: image RAG is the most accurate; text RAG uses the fewest tokens">5</button><button type="button" aria-label="Figure 6: Result: finding the right page is not enough">6</button><button type="button" aria-label="Figure 7: Result: retrieval by input type, with Hit@3 and MRR">7</button><button type="button" aria-label="Figure 8: Architecture: one service, every model call through LiteLLM">8</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
-      <span class="fig-count" aria-live="polite">1 / 7</span>
+      <span class="fig-count" aria-live="polite">1 / 8</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
   </div>
@@ -864,6 +869,11 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
         <figcaption>80 questions · dashed line = majority-answer baseline (0.65) · method names as on slide 5</figcaption>
       </figure>
       <figure class="slide">
+        <p class="fig-title">Results: the reranker improved ranking, not the answers</p>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-retrieval-table.png" alt="Retrieval table, 60 answerable questions. Columns: evidence recall in context, all facts in context with its interval in brackets, Hits@4, Hits@10, MAP@10, MRR@10. A: 0.62, 0.37 [0.26, 0.49], 0.82, 0.95, 0.35, 0.64. A+: 0.72, 0.43 [0.32, 0.56], 0.97, 0.98, 0.44, 0.82. B: 0.28, 0.03 [0.01, 0.11], 0.60, 0.78, 0.26, 0.50. C: 0.47, 0.22 [0.13, 0.34], 0.53, 0.85, 0.21, 0.43. C-free: 0.47, 0.17 [0.09, 0.28], 0.58, 0.83, 0.24, 0.47. C-nochunk: 0.00, 0.00 [0.00, 0.06], 0.48, 0.72, 0.17, 0.33. C + meta: 0.42, 0.15 [0.08, 0.26], 0.53, 0.82, 0.22, 0.42." width="820" height="229" data-zoom="900" loading="lazy"></div>
+        <figcaption>60 answerable questions · A = vector search, A+ = A with a reranker, B = GraphRAG local search, C = ontology graph with text chunks, other C variants as on slide 5 · C rankings are derived from the selected subgraph · answer accuracy was 0.78 for both A and A+ · table in section 8.2 of the report</figcaption>
+      </figure>
+      <figure class="slide">
         <p class="fig-title">Follow-up: no graph method was clearly better on any kind of question</p>
         <div class="fig-paper"><img src="images/experiments/ontology-rag-followup.svg" alt="Correct answers out of 40 by kind of question. Direct lookup: vector A+ 40; graph B-local 40, C 37. Hidden link between two articles: vector A+ 6; graph B-local 8, C 0. List across all articles: vector A+ 5, A-wide 29; graph B-local 4, B-global 12, C 2. Date or outlet limit: vector A+ 36, A+filter 39; graph B-local 23, C 25. A-wide and B-global read about 122,000 tokens of text, the others at most 3,000." width="900" height="436" loading="lazy"></div>
         <figcaption>40 questions of each kind · not comparable with the 80-question results · method names as on slide 5</figcaption>
@@ -876,9 +886,9 @@ h2 { font-size:1.55rem; margin:0 0 10px; line-height:1.3; letter-spacing:-.01em;
     </div>
     <div class="fig-controls">
       <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
-      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: Results: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Follow-up: no graph method was clearly better on any kind of question">7</button><button type="button" aria-label="Figure 8: Why: the ontology graph sent mostly article text, some of it repeated">8</button></div>
+      <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: Results: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Results: the reranker improved ranking, not the answers">7</button><button type="button" aria-label="Figure 8: Follow-up: no graph method was clearly better on any kind of question">8</button><button type="button" aria-label="Figure 9: Why: the ontology graph sent mostly article text, some of it repeated">9</button></div>
       <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
-      <span class="fig-count" aria-live="polite">1 / 8</span>
+      <span class="fig-count" aria-live="polite">1 / 9</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
   </div>
