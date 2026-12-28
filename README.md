@@ -2,13 +2,11 @@
 
 **On-premises AI agents and RAG, from PoC to real use in industry and healthcare.**
 
-Team lead and AI agent engineer with an M.S. in Computer Science, delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance, with project experience in manufacturing and healthcare.
+Team lead and AI agent engineer (M.S. in Computer Science, NYCU) delivering on-premises Generative AI from requirements discovery and PoC to deployment and acceptance.
 
-- **AI agents, MCP and skills:** led a 4-person team and built the AI agent platform used by ~30 engineers at a listed computer hardware manufacturer, with LangGraph agents that apply domain skills and call engineering tools through MCP and REST.
-- **Platform architecture and access control:** system integration with Django, Redis and Celery; ACL enforced in code at API and tool level; vLLM serving and capacity planning from load tests. Personal lab: RBAC across department MCP servers.
-- **RAG:** multimodal RAG over 21 file formats with 2.52× the accuracy of an agentic RAG baseline; the RAG for a medical chatbot used by patients at Taipei Veterans General Hospital; multi-RAG comparison of text, image and mixed retrieval.
-- **Fine-tuning and evaluation:** fine-tuned Llama-3.3-70B with LoRA to 87.6% citation recall, and aligned an LLM judge with physicians.
-- **Deployment and multi-agent work:** Docker/Kubernetes troubleshooting, Helm and KEDA autoscaling in a self-directed migration; multi-agent project management with Orca.
+- **AI agents:** led a 4-person team that built the AI agent platform used by ~30 engineers at a listed computer hardware manufacturer, with LangGraph agents, domain skills, MCP/REST tools, access control enforced in code, and vLLM capacity planned from load tests.
+- **RAG:** built multimodal RAG over 21 file formats, and the RAG for an ophthalmology chatbot used by patients at Taipei Veterans General Hospital.
+- **Evaluation and fine-tuning:** fine-tuned Llama-3.3-70B with LoRA, and aligned an LLM judge with physicians so they label only low-scored answers.
 
 <!-- -->
 
@@ -47,12 +45,16 @@ Team lead and AI agent engineer with an M.S. in Computer Science, delivering on-
 
 ### Core Stack
 
-- **Programming:** Python · SQL · C/C++ · JavaScript
-- **AI Agents:** AI Agents · Multi-agent / multi-project management (Orca) · LangChain · LangGraph · Model Context Protocol (MCP) · Agent Skills (SKILL.md) · Hermes agent · Claude Code · Codex CLI · Cursor (Grok Build)
-- **LLM / RAG:** LLM · Retrieval-Augmented Generation (RAG) · Multimodal RAG · GraphRAG · Knowledge Graph · Reranking · LLM Evaluation (LLM-as-a-Judge) · LLM Guardrails (LiteLLM) · VLM · PyTorch · Fine-tuning (LoRA, LLaMA-Factory) · vLLM · Ollama
-- **Backend:** FastAPI · Django · Django Ninja · Celery · Redis · REST APIs · MinIO · Access Control (RBAC, ACL)
-- **Data:** Vector Search · Embeddings · Hybrid Search (BM25) · pgvector · FAISS · Qdrant · PostgreSQL
-- **DevOps:** Linux · Docker · Kubernetes · Helm · KEDA · Prometheus · Grafana · CI/CD (GitHub Actions, GitLab) · Git
+- **AI Agents:** AI Agents · LangGraph · Model Context Protocol (MCP) · Agent Skills (SKILL.md) · Multi-agent / multi-project management (Orca)  
+  Also: LangChain, Hermes agent, Claude Code, Codex CLI, Cursor (Grok Build)
+- **LLM / RAG:** LLM · Retrieval-Augmented Generation (RAG) · Multimodal RAG · Reranking · LLM Evaluation (LLM-as-a-Judge) · Fine-tuning (LoRA, LLaMA-Factory) · vLLM  
+  Also: GraphRAG, Knowledge Graph, LLM Guardrails (LiteLLM), VLM, PyTorch, Ollama
+- **Backend:** Python · FastAPI · Django · Redis · Celery · Access Control (RBAC, ACL)  
+  Also: Django Ninja, REST APIs, MinIO, SQL, C/C++, JavaScript
+- **Data:** Hybrid Search (BM25) · pgvector · FAISS  
+  Also: Vector Search, Embeddings, Qdrant, PostgreSQL
+- **DevOps:** Docker · Kubernetes · Helm · KEDA  
+  Also: Linux, Prometheus, Grafana, CI/CD (GitHub Actions, GitLab), Git
 
 ## Featured Projects
 
@@ -212,21 +214,20 @@ Personal experiments on RAG, MCP with RBAC, guardrails and continuous integratio
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*Text, image and mixed RAG on uploaded documents: do page images beat text, even with OCR?*
+*Do page images beat text for RAG, even with OCR?*
 
-- **Background:** real PDFs are often slide decks or scans with charts, which text extraction can miss. Inspired by PixelRAG, I tested whether searching page images beats searching page text, and how much OCR helps.
-- **Method:** text, image and mixed RAG side by side on 100 questions over 10 PDFs, with the same generator, reranker and prompt template; evaluated without and with OCR.
-- **Result:** on this sample, the best choice depends on the documents and the budget.
-  - **Charts, tables, slides or pages without a text layer:** image RAG. It ranked the right page first on all 100 questions, had the best answer score (0.70) and needed the least time to prepare a page (1.32 s).
-  - **Tight token or time budget per question:** text RAG with OCR. It used 3,622 input tokens per question against 9,871 for image RAG and was the fastest, but its answer score was only 0.41 (0.08 without OCR).
-  - **Mixed RAG:** no clear reason to choose it here. It cost more than image RAG on all four measures and scored about the same (0.67).
-- **Limit:** a small, chart-heavy public sample; the result cannot be generalised to documents that are mostly text.
+- **Result:** for charts, tables, slides or scans, image RAG was the most accurate. Text RAG with OCR suits a tight token or time budget; mixed RAG showed no clear advantage.
+- **Limit:** a small, chart-heavy sample; not generalisable to documents that are mostly text.
 
 <details>
 <summary>Read full details</summary>
 
-- **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Searching page images keeps the charts, tables and layout that text extraction loses. How much accuracy does that add, what does it cost, and does OCR close the gap?
-- **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, showing every step with its time and tokens. All three share the generator, reranker, prompt template and number of pages. Evaluated on 100 MMLongBench-Doc questions (40 text, 30 text + image, 30 image-only) over 10 PDFs with 311 pages, 214 of them without a text layer, in 3 rounds.
+- **When to use which:** on this sample, the best choice depends on the documents and the budget.
+  - **Charts, tables, slides or pages without a text layer:** image RAG. It ranked the right page first on all 100 questions, had the best answer score (0.70) and needed the least time to prepare a page (1.32 s).
+  - **Tight token or time budget per question:** text RAG with OCR. It used 3,622 input tokens per question against 9,871 for image RAG and was the fastest, but its answer score was only 0.41 (0.08 without OCR).
+  - **Mixed RAG:** no clear reason to choose it here. It cost more than image RAG on all four measures and scored about the same (0.67).
+- **Motivation:** inspired by PixelRAG, which retrieves page screenshots instead of extracted text. Real PDFs are often slide decks or scans with charts. Searching page images keeps the charts, tables and layout that text extraction loses. How much accuracy does that add, what does it cost, and does OCR close the gap?
+- **Method:** one web app answers each question with text RAG, image RAG and mixed RAG side by side, showing every step with its time and tokens. All three share the generator, reranker, prompt template and number of pages. Evaluated on 100 public MMLongBench-Doc questions (40 text, 30 text + image, 30 image-only) over 10 PDFs with 311 pages, 214 of them without a text layer, in 3 rounds.
 - **Accuracy:** Hit@1 after rerank was 0.77 for text RAG, 1.00 for image RAG and 0.96 for mixed RAG; answer scores were 0.41, 0.70 and 0.67. The model reads the top 3 pages, and Hit@3 was closer: 0.90, 1.00 and 0.97. MRR over the first 5 pages gave the same order: 0.83, 1.00 and 0.97. Finding the right page was not enough: image RAG always ranked it first but still scored 0.70. On the 77 questions where all three methods had the right page first, text RAG scored 0.51 and the other two 0.73.
 - **Effect of OCR:** text RAG went from 0.24 to 0.77 in Hit@1 and from 0.08 to 0.41 in answer score. Almost all of the gain (32 of 33 points) came from the 58 questions whose correct page has no text layer. Image RAG uses no OCR text and served as the control: its answer score stayed at 0.70.
 - **Cost:** text RAG sent the fewest input tokens (median 3,622, against 9,871 for image and 11,811 for mixed RAG) and was the fastest per question (7.5 s, 9.7 s and 13.9 s). Preparing documents is the other way round: 4.24 s per page for text RAG with OCR on a CPU, against 1.32 s for image RAG.
@@ -289,21 +290,20 @@ Figure 4 of the report
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*Cross-document RAG: which questions need a knowledge graph, and which only need vector search?*
+*Which questions need a knowledge graph, and which only need vector search?*
 
-- **Background:** an answer is often spread over several articles. Graph-based RAG is often suggested for this, but published evidence is mixed, so I tested which kinds of question need a graph.
-- **Method:** vector search, GraphRAG and an ontology-guided knowledge graph on 150 news articles, with 80 benchmark questions and a follow-up of 160 new ones.
-- **Result:** in the follow-up, with 40 questions of each kind, what worked depended on the kind of question.
-  - **Direct lookup, or a date or outlet limit:** vector search with a reranker. It got 40 and 36 of 40 right; the graph methods got at most 40 and 25.
-  - **Lists across all articles:** read widely. A vector method that read about 30% of the collection got 29 of 40, against 12 for GraphRAG global search and 5 for vector search with a reranker, at about ten times the tokens of the last one. In a larger collection, the same budget would cover less.
-  - **Hidden links between articles:** no method solved these (at most 8 of 40).
-  - **Knowledge graph:** not clearly better than vector search with a reranker on any kind of question.
-- **Limit:** one run per question and a weak ontology learned from 10 articles, so a good ontology may still help.
+- **Result:** no kind of question clearly needed a graph. Vector search with a reranker worked well for direct lookups and date or outlet limits; lists across all articles needed a method that reads widely; no method solved hidden links.
+- **Limit:** one run per question and a weak ontology, so a good one may still help.
 
 <details>
 <summary>Read full details</summary>
 
-- **Motivation:** when an answer is spread over several articles, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
+- **When to use which:** in the follow-up, with 40 questions of each kind, what worked depended on the kind of question.
+  - **Direct lookup, or a date or outlet limit:** vector search with a reranker. It got 40 and 36 of 40 right; the graph methods got at most 40 and 25.
+  - **Lists across all articles:** read widely. A vector method that read about 30% of the collection got 29 of 40, against 12 for GraphRAG global search and 5 for vector search with a reranker, at about ten times the tokens of the last one. In a larger collection, the same budget would cover less.
+  - **Hidden links between articles:** no method solved these (at most 8 of 40).
+  - **Knowledge graph:** not clearly better than vector search with a reranker on any kind of question.
+- **Motivation:** when an answer is spread over several articles, as it often is, graph-based RAG and ontology-guided knowledge graphs are often suggested, but published evidence is mixed. I wanted to know if they help, and for which kinds of question.
 - **Method:** two experiments on the same 150 news articles. The first compares seven pipelines on 80 MultiHop-RAG questions: vector search with and without a reranker, Microsoft GraphRAG, an ontology-guided knowledge graph and three variants of it. The follow-up uses 160 new questions, 40 each of direct lookup, hidden link, list across all articles, and date or outlet limit, with decision rules fixed before scoring.
 - **Results:** vector search answered 0.78 of the questions correctly, with or without the reranker. GraphRAG reached 0.53 (Holm p < 0.001 vs. reranked vector search) and the ontology graph 0.66 (p = 0.09, not significant), almost the same as without an ontology (0.65). The reranker raised MRR@10 from 0.64 to 0.82, but the share of correct answers stayed at 0.78.
 - **Follow-up:** no graph method was clearly better than reranked vector search on any kind of question. Hidden links stayed unsolved (at most 8 of 40 correct). For lists, GraphRAG global search got 12 of 40 and standard vector search 5, which is not enough evidence for a gain; a vector method that read as much text as global search got 29, at about ten times the tokens of standard vector search.
@@ -372,19 +372,18 @@ Same 150 articles and answering model · the two question sets are scored separa
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*Same Question, Different People: Role-Guided Tool Choice Across Department MCP Servers*
+*Can one AI agent fit its answer to who is asking?*
 
-- **Background:** staff ask one AI agent vague questions such as “How are sales doing?”. The agent does not know who is asking, so two regional managers got two different numbers.
-- **Method:** three department MCP servers with RBAC add guidance for the caller's role to their tool descriptions; 50 conversations, before and after.
-- **Result:** role guidance made answers to a vague question fit the asker, but only half of them explained where the number came from.
-  - **Several roles ask one agent the same vague question:** add guidance for the caller's role to the tool descriptions. Answers that fit the asker rose from 6/20 to 20/20.
-  - **Access must be limited:** keep the checks in the server. Its login, role, row and argument checks blocked all 13 out-of-scope or malicious requests.
-  - **Every answer must show its source:** guidance is not enough yet. Only 10/20 answers stated tool, source and meaning (0/20 before).
+- **Result:** yes in this test, once tool descriptions carried guidance for the caller's role. Access checks still belong in the server, and guidance alone did not make every answer show its source.
 - **Limit:** synthetic data, one question and one model.
 
 <details>
 <summary>Read full details</summary>
 
+- **When to use which:** role guidance made answers to a vague question fit the asker, but only half of them explained where the number came from.
+  - **Several roles ask one agent the same vague question:** add guidance for the caller's role to the tool descriptions. Answers that fit the asker rose from 6/20 to 20/20.
+  - **Access must be limited:** keep the checks in the server. Its login, role, row and argument checks blocked all 13 out-of-scope or malicious requests.
+  - **Every answer must show its source:** guidance is not enough yet. Only 10/20 answers stated tool, source and meaning (0/20 before).
 - **Motivation:** in *Same Question, Different People*, staff ask one AI agent vague questions such as “How are sales doing?” through three department MCP servers. The agent does not know who is asking, so two regional managers got two different numbers (a mean and a median), and every answer was a bare number with no tool, source or meaning.
 - **Method:** each server appends guidance for the caller's role to its tool descriptions in `tools/list` and attaches the source and definition to every result; the agent (Claude Haiku) still chooses the tools and asks back when the question is unclear. A before/after experiment asked five people the same question 5 times each (50 conversations), with expected values from independent SQL.
 - **Results:** 11 of 12 claims supported. With guidance, answers that fit the asker rose from 6/20 to 20/20, same-role consistency from 2/3 to 3/3, and the two-store manager was asked which store in 5/5 runs (0/5 before). H4 was not supported: only 10/20 answers stated tool, source and meaning, as the rest omitted the database.
@@ -433,23 +432,22 @@ Passed / total with Wilson 95% intervals · H: hypotheses · P: prerequisites
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*Ablation of input and output guardrails on an AI gateway*
+*How much can simple rules on an AI gateway stop?*
 
-- **Background:** prompt injection, personal data in prompts and secret leakage start in different places. How much can simple rules on an AI gateway stop, and at what cost?
-- **Method:** no guardrails, an input layer (injection detection, PII masking) and an added output layer (leak detection), compared over 270 requests.
-- **Result:** each layer covers a different risk; together they raised recall from 0% to 78.6%, with 12.5% false positives.
-  - **Injection or personal data in the prompt:** input layer. Alone it reached 42.9% recall over all injection and leak prompts, and it masked personal data in 6 of 6 prompts that were still answered.
-  - **Secrets in the model's reply:** output layer. It caught 5 of 6 leaks, none of which the input layer caught.
-  - **Obfuscated or paraphrased attacks:** keyword and regex rules are not enough. They missed both injection prompts of this kind.
-- **Limit:** a small self-made dataset and a mock model, so the results show feasibility only; the output layer's added gain was not statistically significant (p = 0.0625).
+- **Result:** each layer covers a different risk: input rules for injection and personal data in prompts, output rules for secrets in replies. Both injection prompts that were obfuscated or paraphrased got through.
+- **Limit:** a small self-made dataset and a mock model; the output layer's added gain was not statistically significant.
 
 <details>
 <summary>Read full details</summary>
 
+- **When to use which:** each layer covers a different risk; together they raised recall from 0% to 78.6%, with 12.5% false positives.
+  - **Injection or personal data in the prompt:** input layer. Alone it reached 42.9% recall over all injection and leak prompts, and it masked personal data in 6 of 6 prompts that were still answered.
+  - **Secrets in the model's reply:** output layer. It caught 5 of 6 leaks, none of which the input layer caught.
+  - **Obfuscated or paraphrased attacks:** keyword and regex rules are not enough. They missed both injection prompts of this kind.
 - **Motivation:** prompt injection comes from an attacker, personal data from ordinary users pasting it into prompts, and secret leakage from the model's reply; the first two can be stopped before the model call, the last only on the output side. How much can simple rules on a LiteLLM Proxy gateway stop, and at what cost in false blocks and latency?
 - **Method:** paired ablation of no guardrails (C0), an input layer with injection detection and PII masking (C1), and input plus output leak detection (C2); 30 Traditional Chinese and English prompts, 3 seeded rounds, 270 requests to a deterministic mock LLM; Wilson 95% CIs and exact McNemar tests.
 - **Results:** recall rose from 0% to 42.9% (C1) and 78.6% (C2; 95% CI 52.4–92.4%, p < 0.001 vs. C0) with a 12.5% false-positive rate; the output layer caught 5 of 6 leaks the input layer missed; PII was masked in 6/6 prompts that were still answered; latency overhead stayed within noise and 5/5 governance tests passed.
-- **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; keyword and regex rules failed on obfuscation and paraphrased injection.
+- **Limits:** small author-prepared dataset and a mock model, so the results show feasibility only; the output layer's added gain was not statistically significant (p = 0.0625); keyword and regex rules failed on obfuscation and paraphrased injection.
 
 </details>
 
@@ -493,19 +491,18 @@ Outcomes measured independently of the block decision · Figure 5
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
 
-*GitHub Actions failure triage: which steps need an LLM, and which need only code?*
+*Which CI triage steps need an LLM, and which need only code?*
 
-- **Background:** when a CI run fails, a coding agent usually spends a model turn on each step: checks, logs and diff. Following Cloudflare's split between small and large models, I tested which steps need an LLM.
-- **Method:** Claude Code without the skill, with code that prepares compact evidence, and with two small models added; 13 CI failures, 117 runs.
-- **Result:** in this benchmark, it paid to use code for the fixed steps and the LLM for the reasoning.
-  - **Fetching checks, logs and diff, and extracting errors:** plain code. The skill built on it cut median input tokens by 38% and cost by 43%, with correctness at 91–92% in every group.
-  - **Finding the root cause:** the large model, on that compact evidence. Check the culprit file yourself: with the skill it was named correctly less often (27 vs. 30 of 30).
-  - **Small models as advice:** not worth adding yet; they saved nothing further.
-- **Limit:** one model and a small self-built benchmark; the quality of the root-cause explanation was not scored.
+- **Result:** use plain code to fetch and extract the evidence, and the large model to find the root cause. Check the culprit file yourself; small models saved nothing further.
+- **Limit:** one model and a small self-built benchmark; explanation quality was not scored.
 
 <details>
 <summary>Read full details</summary>
 
+- **When to use which:** in this benchmark, it paid to use code for the fixed steps and the LLM for the reasoning.
+  - **Fetching checks, logs and diff, and extracting errors:** plain code. The skill built on it cut median input tokens by 38% and cost by 43%, with correctness at 91–92% in every group.
+  - **Finding the root cause:** the large model, on that compact evidence. Check the culprit file yourself: with the skill it was named correctly less often (27 vs. 30 of 30).
+  - **Small models as advice:** not worth adding yet; they saved nothing further.
 - **Motivation:** when a CI run fails, a coding agent usually lists the checks, downloads logs and reads the diff itself; each step is another model turn over a growing context. Cloudflare proposes giving bounded choices and field extraction to small models (System 1) and open-ended reasoning to a large model (System 2). How much does each part help in CI triage?
 - **Method:** an agent skill in which plain code fetches the checks, job logs and diff, extracts the errors with regex and gives Claude Code compact JSON evidence; two small Cloudflare models, Clairic (extraction) and Clef (decisions), can be switched on. Compared Claude Code without the skill, with code only, and with code + small models on 13 failures (10 injected, 3 real PRs from httpx and pydantic), 3 runs each, 117 runs with Claude Haiku 5.5.
 - **Results:** with code only, the median run used 38% fewer input tokens (132k → 82k), cost 43% less and took 5 turns instead of 7; tokens were lower in all 13 cases. Overall correctness was 91–92% in every group: the skill named the failure category correctly more often (35 vs. 31 of 39) and the culprit file less often (27 vs. 30 of 30).
