@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .bg { fill:#111; } .mk { fill:#fff; }
+    @media (prefers-color-scheme:dark) { .bg { fill:#ededed; } .mk { fill:#111; } }
+  </style>
+  <rect class="bg" width="32" height="32" rx="7"/>
+  <path class="mk" d="M4 23V9h3.7L10 17.2 12.3 9H16v14h-2.8v-8.8L11.1 21.5H8.9L6.8 14.2V23ZM18 23V9h2.9v5.8L25 9h3.4l-4.6 6.3L28.7 23h-3.5l-3.4-5.5-.9 1.2V23Z"/>
+</svg>
