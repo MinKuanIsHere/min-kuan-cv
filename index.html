@@ -45,6 +45,7 @@
   --bg:#ffffff; --side:#f7f7f8; --fill:#efeff1; --ink:#171717; --muted:#636369;
   --line:#eaeaea; --line-strong:#d4d4d8; --accent:#2454d6; --positive:#0f7a3d;
   --fig-bg:#ffffff; color-scheme:light;
+  --bar:#d4d4d8; --bar-hover:#a1a1aa; --bar-surface:var(--bg);
 
   --font-sans:"Inter","IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
   --font-mono:"IBM Plex Mono","Noto Sans TC","PingFang TC","Microsoft JhengHei",monospace;
@@ -76,15 +77,18 @@
 [data-tone="warm"] {
   --bg:#fffdfa; --side:#f8f5ef; --fill:#f0ebe2; --ink:#29241d; --muted:#6b6154;
   --line:#e9e3d9; --line-strong:#d6cdbf; --accent:#96501a;
+  --bar:#d9d0c3; --bar-hover:#a99d8c;
 }
 [data-theme="dark"] {
   --bg:#0a0a0a; --side:#121213; --fill:#212123; --ink:#ededed; --muted:#a1a1a8;
   --line:#272729; --line-strong:#3d3d41; --accent:#8fb0ff; --positive:#4ade80;
+  --bar:#3f3f46; --bar-hover:#52525b;
   color-scheme:dark;
 }
 [data-theme="dark"][data-tone="warm"] {
   --bg:#13100d; --side:#1a1613; --fill:#2b2520; --ink:#f0e9df; --muted:#b3a797;
   --line:#2f2923; --line-strong:#463d34; --accent:#eab27a;
+  --bar:#463d34; --bar-hover:#5f5449;
 }
 
 * { box-sizing:border-box; }
@@ -106,6 +110,18 @@ code { font-family:var(--font-mono); font-size:.88em; background:var(--fill); co
   padding:1px 6px; border-radius:var(--s-half); overflow-wrap:anywhere; }
 html:not(.js) :is(.switch, .side-foot,.tree-toggle, .icon-btn, .fig-controls) { display:none; }
 a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; color:var(--muted); }
+
+/* scrollbars: a thin pill, inset by a border in the colour of the surface behind it */
+.sidebar { --bar-surface:var(--side); }
+/* figures are on white in every theme */
+.viewer-body { --bar:#d4d4d8; --bar-hover:#a1a1aa; --bar-surface:var(--fig-bg); }
+::-webkit-scrollbar { width:10px; height:10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background:transparent; }
+::-webkit-scrollbar-thumb { min-width:40px; min-height:40px; border:3px solid var(--bar-surface); border-radius:var(--r-full); background:var(--bar); }
+::-webkit-scrollbar-thumb:hover { background:var(--bar-hover); }
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width:thin; scrollbar-color:var(--bar) transparent; }
+}
 
 /* desktop sidebar */
 .sidebar { position:fixed; inset:0 auto 0 0; width:var(--side-w); z-index:60; display:flex; flex-direction:column;
