@@ -128,7 +128,7 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; color:var(-
 .tree-row { display:flex; align-items:stretch; border-radius:var(--r-sm); transition:background-color var(--ease); }
 .tree-row:hover, .tree-row:has([aria-current]) { background:var(--fill); }
 .tree-main { flex:1; display:flex; align-items:center; gap:var(--s-1h); min-height:40px; padding:var(--s1);
-  font-size:var(--text-md); font-weight:500; color:var(--muted); text-decoration:none; transition:color var(--ease); }
+  font-size:var(--text-md); font-weight:500; white-space:nowrap; color:var(--muted); text-decoration:none; transition:color var(--ease); }
 .tree-main::before { content:""; flex:0 0 auto; width:18px; height:18px; background:currentColor; -webkit-mask:var(--icon) center/contain no-repeat; mask:var(--icon) center/contain no-repeat; }
 [data-sec="profile"] { --icon:var(--i-user); }
 [data-sec="featured-projects"] { --icon:var(--i-folder); }
@@ -138,12 +138,12 @@ a[target="_blank"].out::after { content:" ↗"; content:" ↗" / ""; color:var(-
 [data-sec="experience"] { --icon:var(--i-briefcase); }
 [data-sec="ml-projects"] { --icon:var(--i-cpu); }
 [data-sec="finance-projects"] { --icon:var(--i-trend); }
-.tree-main[data-count]::after { content:attr(data-count); content:attr(data-count) / ""; margin-left:auto; min-width:22px; padding:0 6px; border-radius:var(--r-full);
+.tree-main[data-count]::after { content:attr(data-count); content:attr(data-count) / ""; margin-left:auto; box-sizing:border-box; min-width:24px; padding:0 6px; border-radius:var(--r-full);
   background:var(--fill); color:var(--muted); font-size:var(--text-xs); line-height:20px; text-align:center; font-variant-numeric:tabular-nums; }
 .tree-row:is(:hover, :has([aria-current])) .tree-main::after { background:var(--bg); }
 .tree-main:hover, .tree-toggle:hover, .tree-sec.current .tree-main { color:var(--ink); }
 .tree-main[aria-current] { font-weight:600; }
-.tree-toggle { width:36px; border:0; background:transparent; color:var(--muted); font-size:var(--text-lg); line-height:1;
+.tree-toggle { width:28px; border:0; background:transparent; color:var(--muted); font-size:var(--text-lg); line-height:1;
   display:flex; align-items:center; justify-content:center; }
 .tree-toggle span { transition:transform var(--ease); display:block; }
 .tree-sec.open .tree-toggle span { transform:rotate(90deg); }
