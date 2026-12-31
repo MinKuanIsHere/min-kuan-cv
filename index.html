@@ -478,7 +478,7 @@ html:has(.viewer[open]) { overflow:hidden; }
       <div class="tree-row"><a class="tree-main" href="#featured-projects">Featured Projects</a><button type="button" class="tree-toggle" aria-expanded="false" aria-label="Expand Featured Projects"><span aria-hidden="true">›</span></button></div>
       <ul class="tree-sub">
         <li><a href="#avc">AI Fan-Selection Agent</a></li>
-        <li><a href="#infoweaver">InfoWeaver (RAG)</a></li>
+        <li><a href="#infoweaver">Multimodal RAG Agent (InfoWeaver)</a></li>
         <li><a href="#medical-rag">Medical RAG</a></li>
         <li><a href="#k8s">Compose → K8s</a></li>
       </ul>
@@ -486,7 +486,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <li class="tree-sec" data-sec="ai-lab">
       <div class="tree-row"><a class="tree-main" href="#ai-lab">AI Lab</a><button type="button" class="tree-toggle" aria-expanded="false" aria-label="Expand AI Lab"><span aria-hidden="true">›</span></button></div>
       <ul class="tree-sub">
-        <li><a href="#multi-rag-lab">Multi-RAG Lab</a></li>
+        <li><a href="#multi-rag-lab">Page-Image RAG Lab</a></li>
         <li><a href="#ontology-rag-lab">Ontology RAG Lab</a></li>
         <li><a href="#retaillens-mcp">RetailLens MCP Lab</a></li>
         <li><a href="#guardrail-lab">LiteLLM Guardrail Lab</a></li>
@@ -682,7 +682,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   </div>
 </article>
 <article class="item" id="infoweaver">
-  <h3 class="item-name">InfoWeaver (RAG)</h3>
+  <h3 class="item-name">Multimodal RAG Agent (InfoWeaver)</h3>
   <p class="cat">Master's Thesis · National Yang Ming Chiao Tung University</p>
   <p class="role">Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026</p>
   <p class="lead">Answer questions that span manuals, videos and scans across 21 file formats — with citations.</p>
@@ -700,7 +700,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   <p class="link-row">
     <a class="out" href="https://youtu.be/NCT7d0LYQk0" target="_blank" rel="noopener">Demo video (YouTube)</a>
   </p>
-  <div class="gallery" role="region" aria-label="InfoWeaver (RAG) figures">
+  <div class="gallery" role="region" aria-label="Multimodal RAG Agent (InfoWeaver) figures">
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Answering Questions That Span Multiple Files</p>
@@ -814,7 +814,7 @@ html:has(.viewer[open]) { overflow:hidden; }
 <h2>AI Lab</h2>
 <p class="sec-lead">Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).</p>
 <article class="item" id="multi-rag-lab">
-  <h3 class="item-name">Multi-RAG Lab</h3>
+  <h3 class="item-name">Page-Image RAG Lab</h3>
   <p class="cat"><span class="lab-mark" aria-hidden="true">🧪</span> AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Do page images beat text for RAG, even with OCR?</p>
@@ -846,14 +846,14 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="metric"><b>~2.7×</b><span>median input tokens per question, image RAG vs. text RAG</span></div>
   </div>
   <p class="link-row">
-    <a class="out" href="https://github.com/MinKuanIsHere/multi-rag-lab" target="_blank" rel="noopener">Repository</a>
-    <a class="out" href="https://minkuanishere.github.io/multi-rag-lab/report.html" target="_blank" rel="noopener">Report (English)</a>
-    <a class="out" href="https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant">Report (<span lang="zh-Hant">繁體中文</span>)</a>
-    <a class="out" href="https://minkuanishere.github.io/multi-rag-lab/" target="_blank" rel="noopener">Case demo</a>
+    <a class="out" href="https://github.com/MinKuanIsHere/page-image-rag-lab" target="_blank" rel="noopener">Repository</a>
+    <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/report.html" target="_blank" rel="noopener">Report (English)</a>
+    <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant">Report (<span lang="zh-Hant">繁體中文</span>)</a>
+    <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/" target="_blank" rel="noopener">Case demo</a>
     <a class="out" href="https://youtu.be/hAbgQgK6DQA" target="_blank" rel="noopener">Demo video (YouTube)</a>
     <span>MIT license</span>
   </p>
-  <div class="gallery" role="region" aria-label="Multi-RAG Lab figures">
+  <div class="gallery" role="region" aria-label="Page-Image RAG Lab figures">
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Demo: OCR finds the answer</p>
@@ -1230,7 +1230,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   <ul class="points">
     <li><b>What it does:</b> turns an Orca bot into a project PM that assigns tasks to workers, checks their evidence and brings the decisions to me.</li>
     <li><b>How it works:</b> one sentence starts the setup; the bot shows its changes, waits for approval, then adds the PM role and the skills it needs.</li>
-    <li><b>Result:</b> I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for <a href="#multi-rag-lab">Multi-RAG Lab</a> and <a href="#ontology-rag-lab">Ontology RAG Lab</a>; the gain and the extra token cost are not measured yet.</li>
+    <li><b>Result:</b> I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for <a href="#multi-rag-lab">Page-Image RAG Lab</a> and <a href="#ontology-rag-lab">Ontology RAG Lab</a>; the gain and the extra token cost are not measured yet.</li>
     <li><b>Verified with:</b> Claude Code.</li>
   </ul>
   <details class="more">
@@ -1244,7 +1244,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <li><b>Scope:</b> tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.</li>
     <li><b>Projects built with Orca:</b>
 <ul>
-<li><a href="#multi-rag-lab">Multi-RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/multi-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/multi-rag-lab/" rel="noopener" target="_blank">demo</a>): compare text, image and mixed RAG side by side on uploaded documents.</li>
+<li><a href="#multi-rag-lab">Page-Image RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/page-image-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/page-image-rag-lab/" rel="noopener" target="_blank">demo</a>): compare text, image and mixed RAG side by side on uploaded documents.</li>
 <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" rel="noopener" target="_blank">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
 </ul></li>
   </ul>

@@ -101,7 +101,7 @@ Measured on NVIDIA DGX Spark · vLLM · gpt-oss-20b · Balance range is workload
 *Authorization Is Enforced by Code, Not Prompts*  
 Authorization is enforced by code, not by prompts
 
-### InfoWeaver (RAG)
+### Multimodal RAG Agent (InfoWeaver)
 
 **Master's Thesis · National Yang Ming Chiao Tung University**  
 Multimodal RAG for enterprise dark data · Jan 2026 – Aug 2026
@@ -209,7 +209,8 @@ Prove each layer before guessing: placement → scheduler decision → rollout b
 
 Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).
 
-### Multi-RAG Lab
+<a id="multi-rag-lab"></a>
+### Page-Image RAG Lab
 
 **AI Experiment · Personal Research**  
 MIT · Dec 2026
@@ -243,7 +244,7 @@ Text, image and mixed RAG · OCR · Reranking · LiteLLM · MMLongBench-Doc
 - **0.08 → 0.41** — text RAG answer score, without → with OCR
 - **~2.7×** — median input tokens per question, image RAG vs. text RAG
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/multi-rag-lab) · [Report (English)](https://minkuanishere.github.io/multi-rag-lab/report.html) · [Report (繁體中文)](https://minkuanishere.github.io/multi-rag-lab/report.zh-TW.html) · [Case demo](https://minkuanishere.github.io/multi-rag-lab/) · [Demo video (YouTube)](https://youtu.be/hAbgQgK6DQA) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/page-image-rag-lab) · [Report (English)](https://minkuanishere.github.io/page-image-rag-lab/report.html) · [Report (繁體中文)](https://minkuanishere.github.io/page-image-rag-lab/report.zh-TW.html) · [Case demo](https://minkuanishere.github.io/page-image-rag-lab/) · [Demo video (YouTube)](https://youtu.be/hAbgQgK6DQA) · MIT license
 
 ![Case demo, text question: what is the average session duration for desktop? The slide deck has no text layer, so text and mixed RAG search text read by OCR. All three methods rank the correct page, 14, first and answer 00:04:14 with answer score 1.00. Text RAG used 2,581 input tokens and 4.4 s, image RAG 6,904 and 5.9 s, mixed RAG 9,265 and 7.2 s.](images/experiments/multi-rag-demo-ocr.png)
 
@@ -564,7 +565,7 @@ MIT · Dec 2026
 
 - **What it does:** turns an Orca bot into a project PM that assigns tasks to workers, checks their evidence and brings the decisions to me.
 - **How it works:** one sentence starts the setup; the bot shows its changes, waits for approval, then adds the PM role and the skills it needs.
-- **Result:** I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for [Multi-RAG Lab](#multi-rag-lab) and [Ontology RAG Lab](#ontology-rag-lab); the gain and the extra token cost are not measured yet.
+- **Result:** I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for [Page-Image RAG Lab](#multi-rag-lab) and [Ontology RAG Lab](#ontology-rag-lab); the gain and the extra token cost are not measured yet.
 - **Verified with:** Claude Code.
 
 <details>
@@ -577,7 +578,7 @@ MIT · Dec 2026
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
 - **Scope:** tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.
 - **Projects built with Orca:**
-  - [Multi-RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/multi-rag-lab) · [demo](https://minkuanishere.github.io/multi-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
+  - [Page-Image RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/page-image-rag-lab) · [demo](https://minkuanishere.github.io/page-image-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
 
 </details>
