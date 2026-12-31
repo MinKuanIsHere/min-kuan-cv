@@ -293,6 +293,16 @@ b.up { color:var(--positive); }
   border-top:1px solid var(--line); }
 .metric b { display:block; font-size:var(--text-num); font-weight:700; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; }
 .metric span { display:block; color:var(--muted); font-size:var(--text-sm); line-height:1.5; margin-top:var(--s-half); }
+.metric-bars { display:grid; gap:5px; margin-top:var(--s2); }
+.metric-bar-row { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:center; gap:var(--s1); color:var(--muted); font-size:var(--text-xs); line-height:1.3; }
+.metric-bar-row > span:first-child { margin:0; font-size:inherit; }
+.metric-bar-track { display:block; margin:0; font-size:inherit; height:5px; border-radius:var(--r-full); background:var(--fill); overflow:hidden; }
+.metric-bar-fill { display:block; width:var(--value); height:100%; border-radius:inherit; background:var(--accent); transform:scaleX(0); transform-origin:left center; }
+.metrics.is-visible .metric-bar-fill { transform:scaleX(1); transition:transform .72s cubic-bezier(.2,.8,.2,1); }
+.metric-bar-row:nth-child(2) .metric-bar-fill { opacity:.55; }
+.metric-bar-row:nth-child(3) .metric-bar-fill { opacity:.78; }
+.lab-mark { display:inline-block; margin-right:3px; transform-origin:50% 75%; animation:lab-mark-arrive .55s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes lab-mark-arrive { from { opacity:0; transform:translateY(3px) rotate(-12deg) scale(.82); } to { opacity:1; transform:none; } }
 .link-row { display:flex; flex-wrap:wrap; gap:var(--s1); margin:var(--s3) 0 0; align-items:center; font-size:var(--text-sm); }
 .link-row a { padding:5px var(--s-1h); border:1px solid var(--line); border-radius:var(--r-sm);
   font-weight:500; text-decoration:none; transition:background-color var(--ease), border-color var(--ease); }
@@ -318,14 +328,26 @@ b.up { color:var(--positive); }
   background:var(--bg); font-weight:500; transition:background-color var(--ease), border-color var(--ease); }
 .fig-btn:hover { background:var(--side); border-color:var(--line-strong); }
 .fig-btn.zoom { margin-left:auto; }
-/* segmented control */
-.fig-dots { display:flex; padding:3px; border-radius:var(--r-sm); background:var(--fill); }
-.fig-dots button { min-width:34px; min-height:34px; padding:var(--s-half); border-radius:6px; border:1px solid transparent;
-  background:transparent; color:var(--muted); font-variant-numeric:tabular-nums; transition:background-color var(--ease), color var(--ease); }
+/* animated page navigation, matching the selected page to the visible figure */
+.fig-dots { position:relative; isolation:isolate; display:flex; max-width:100%; padding:4px;
+  border:1px solid var(--line); border-radius:var(--r-full); background:var(--bg); box-shadow:0 4px 14px rgb(0 0 0 / .05); }
+.fig-dots::before { content:""; position:absolute; inset:4px auto 4px 0; width:var(--pill-w);
+  border-radius:var(--r-full); background:var(--ink); box-shadow:0 3px 10px rgb(0 0 0 / .2);
+  transform:translateX(var(--pill-x)); }
+.fig-dots.moving::before { transition:transform .6s cubic-bezier(.22,.85,.32,1.04);
+  transition-timing-function:linear(0,.063 5%,.195 10%,.49 20%,.728 30%,.878 40%,.957 50%,.992 60%,1.007 75%,1); }
+.fig-dots button { position:relative; flex:0 1 44px; min-width:0; width:44px; min-height:40px; padding:0;
+  border-radius:var(--r-full); border:0; background:transparent; color:var(--muted); font-weight:550;
+  font-variant-numeric:tabular-nums; transition:color .3s ease, transform .25s ease; }
+.fig-dots .arrow { flex-basis:34px; width:34px; font-size:var(--text-base); }
+.fig-dots .arrow[aria-disabled=true] { opacity:.55; cursor:default; }
 .fig-dots button:hover { color:var(--ink); }
-.fig-dots button[aria-current] { background:var(--bg); border-color:var(--line-strong); color:var(--ink); font-weight:600; }
+.fig-dots button[aria-current] { color:var(--bg); }
+@media (hover:hover) {
+  .fig-dots button:not([aria-disabled=true]):hover { transform:translateY(-1px); }
+}
+.fig-dots button:not([aria-disabled=true]):active { transform:scale(.94); }
 .fig-count { color:var(--muted); min-width:48px; text-align:center; font-variant-numeric:tabular-nums; }
-
 /* publications, experience, earlier projects: one card per section, hairlines between entries */
 .pubs { margin:0; padding:0; list-style:none; }
 .entry { padding:var(--s3); border:1px solid var(--line); border-top-width:0; scroll-margin-top:var(--land); }
@@ -360,10 +382,12 @@ b.up { color:var(--positive); }
 .viewer-body img { display:block; width:100%; max-width:none; height:auto; }
 .viewer-foot { display:flex; flex-wrap:wrap; gap:var(--s1) var(--s2); justify-content:space-between; align-items:center; }
 .viewer-foot p { margin:0; color:#a1a1a8; font-size:var(--text-md); line-height:1.5; flex:1 1 20em; }
-.viewer-btns { display:flex; gap:var(--s1); align-items:center; }
-.viewer button { min-height:44px; min-width:44px; padding:var(--s1) var(--s2); border-radius:var(--r-sm); border:1px solid #6b6b70;
+.viewer-btns { display:flex; max-width:100%; flex-wrap:wrap; gap:var(--s1); align-items:center; }
+.viewer .fig-dots { --bg:#212123; --ink:#fff; --muted:#ccc; --line:#505055; font-size:var(--text-sm); }
+.viewer .viewer-count { color:#ededed; }
+.viewer .close { min-height:44px; min-width:44px; padding:var(--s1) var(--s2); border-radius:var(--r-sm); border:1px solid #6b6b70;
   background:transparent; color:#fff; font-weight:500; font-size:var(--text-md); transition:background-color var(--ease); }
-.viewer button:hover { background:rgba(255,255,255,.12); }
+.viewer .close:hover { background:rgba(255,255,255,.12); }
 .viewer :focus-visible { outline-color:#8fb0ff; }
 .viewer-count { font-size:var(--text-md); min-width:52px; text-align:center; font-variant-numeric:tabular-nums; }
 .viewer [hidden] { display:none; }
@@ -407,9 +431,13 @@ b.up { color:var(--positive); }
   .job { grid-template-columns:1fr; }
   .job .when { padding-top:0; }
   .metrics { grid-template-columns:1fr; }
-  /* first line: Prev, Next, count, Enlarge; second line: page numbers */
-  .fig-dots { order:9; flex:1 0 100%; }
+  /* Keep the page count and zoom action together; let numbered pages use a full row. */
+  .fig-count { order:0; }
+  .fig-btn.zoom { order:1; }
+  .fig-dots { order:2; flex:1 0 100%; }
   .fig-dots button { flex:1 1 0; min-width:0; min-height:40px; }
+  .fig-dots .arrow { flex:1 1 0; }
+  .viewer-btns { width:100%; justify-content:space-between; }
   /* a diagram is unreadable at phone width, so the enlarged one can be panned */
   .viewer-body img { width:var(--zoom,900px); }
   .viewer-foot p { flex-basis:100%; }
@@ -647,9 +675,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: From Manual Fan Selection to AI-Assisted Engineering" aria-current="true">1</button><button type="button" aria-label="Figure 2: An Integrated AI Solution on a Single DGX Spark">2</button><button type="button" aria-label="Figure 3: Domain Knowledge Without Fine-Tuning">3</button><button type="button" aria-label="Figure 4: Controlling Concurrency at Two Levels">4</button><button type="button" aria-label="Figure 5: Authorization Is Enforced by Code, Not Prompts">5</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 5</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -698,9 +724,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Answering Questions That Span Multiple Files" aria-current="true">1</button><button type="button" aria-label="Figure 2: Connecting Evidence Across Data Formats">2</button><button type="button" aria-label="Figure 3: Higher Accuracy with Fewer Tokens">3</button><button type="button" aria-label="Figure 4: Retrieval Quality: Text vs Media">4</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 4</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -738,9 +762,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: An Ophthalmology Chatbot Physicians Can Trust" aria-current="true">1</button><button type="button" aria-label="Figure 2: Citation Accuracy on Par with GPT-4o-mini">2</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 2</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -780,9 +802,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: From Docker Compose to Kubernetes" aria-current="true">1</button><button type="button" aria-label="Figure 2: Design Decisions Backed by Measurements">2</button><button type="button" aria-label="Figure 3: Troubleshooting: Replicas Not Spread Across Nodes">3</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 3</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -795,7 +815,7 @@ b.up { color:var(--positive); }
 <p class="sec-lead">Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).</p>
 <article class="item" id="multi-rag-lab">
   <h3 class="item-name">Multi-RAG Lab</h3>
-  <p class="cat">AI Experiment · Personal Research</p>
+  <p class="cat"><span class="lab-mark" aria-hidden="true">🧪</span> AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
   <p class="lead">Do page images beat text for RAG, even with OCR?</p>
   <ul class="points">
@@ -821,7 +841,13 @@ b.up { color:var(--positive); }
   </details>
   <p class="tags">Text, image and mixed RAG&nbsp;· OCR&nbsp;· Reranking&nbsp;· LiteLLM&nbsp;· MMLongBench-Doc</p>
   <div class="metrics">
-    <div class="metric"><b>0.70 vs. 0.41</b><span>answer score, image RAG vs. text RAG with OCR (100 questions, 10 PDFs)</span></div>
+    <div class="metric"><b>0.70 vs. 0.41</b><span>answer score, image RAG vs. text RAG with OCR (100 questions, 10 PDFs)</span>
+      <div class="metric-bars" role="img" aria-label="Answer score by method: image RAG 0.70; text RAG with OCR 0.41; mixed RAG 0.67.">
+        <div class="metric-bar-row"><span>Image RAG</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:70%"></i></span></div>
+        <div class="metric-bar-row"><span>Text + OCR</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:41%"></i></span></div>
+        <div class="metric-bar-row"><span>Mixed RAG</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:67%"></i></span></div>
+      </div>
+    </div>
     <div class="metric"><b class="up">0.08 → 0.41</b><span>text RAG answer score, without → with OCR</span></div>
     <div class="metric"><b>~2.7×</b><span>median input tokens per question, image RAG vs. text RAG</span></div>
   </div>
@@ -877,9 +903,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Demo: OCR finds the answer" aria-current="true">1</button><button type="button" aria-label="Figure 2: Demo: the answer is only in the picture">2</button><button type="button" aria-label="Figure 3: Demo: Embedding map, what each index holds">3</button><button type="button" aria-label="Figure 4: Method: each method searches only its own index">4</button><button type="button" aria-label="Figure 5: Result: image RAG is the most accurate; text RAG uses the fewest tokens">5</button><button type="button" aria-label="Figure 6: Result: finding the right page is not enough">6</button><button type="button" aria-label="Figure 7: Result: retrieval by input type, with Hit@3 and MRR">7</button><button type="button" aria-label="Figure 8: Architecture: one service, every model call through LiteLLM">8</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 8</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -973,9 +997,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Four methods compared: how each one connects the documents" aria-current="true">1</button><button type="button" aria-label="Figure 2: Explorer, path view: how one question becomes an answer">2</button><button type="button" aria-label="Figure 3: Explorer, knowledge graph: what is connected">3</button><button type="button" aria-label="Figure 4: Explorer, vector space: what is similar">4</button><button type="button" aria-label="Figure 5: Method: one corpus, two experiments">5</button><button type="button" aria-label="Figure 6: Results: only vector retrieval was clearly above the baseline">6</button><button type="button" aria-label="Figure 7: Results: the reranker improved ranking, not the answers">7</button><button type="button" aria-label="Figure 8: Follow-up: no graph method was clearly better on any kind of question">8</button><button type="button" aria-label="Figure 9: Why: the ontology graph sent mostly article text, some of it repeated">9</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 9</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1047,9 +1069,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Motivation: same question, five people, five arbitrary answers" aria-current="true">1</button><button type="button" aria-label="Figure 2: Method: role guidance in tools/list, while the agent still chooses">2</button><button type="button" aria-label="Figure 3: Architecture: three department MCP servers, each with the same gates">3</button><button type="button" aria-label="Figure 4: Result: role guidance made answers fit the asker">4</button><button type="button" aria-label="Figure 5: Result: 11 of 12 claims supported; H4 was not">5</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 5</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1120,9 +1140,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Motivation: three risks, starting in different places" aria-current="true">1</button><button type="button" aria-label="Figure 2: Architecture: guardrail layers on the gateway, selected per request by ablation condition">2</button><button type="button" aria-label="Figure 3: Result: recall rose with each layer; false positives stayed at 12.5%">3</button><button type="button" aria-label="Figure 4: Result: each layer covers a different attack">4</button><button type="button" aria-label="Figure 5: Result: PII masking protected data without refusing the task">5</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 5</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1199,9 +1217,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Motivation: every step is a model turn" aria-current="true">1</button><button type="button" aria-label="Figure 2: System 1 and System 2: who does what">2</button><button type="button" aria-label="Figure 3: How the skill splits the work">3</button><button type="button" aria-label="Figure 4: Tokens and cost fell; accuracy was similar">4</button><button type="button" aria-label="Figure 5: Fewer input tokens in all 13 cases">5</button><button type="button" aria-label="Figure 6: Clef was right when confident, on few cases">6</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 6</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1281,9 +1297,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Before and after: one PM per project" aria-current="true">1</button><button type="button" aria-label="Figure 2: Architecture: Orca connects, the agent thinks">2</button><button type="button" aria-label="Figure 3: Decision loop: a blocker comes back to me">3</button><button type="button" aria-label="Figure 4: Workflow: set the standard first, verify against the same one">4</button><button type="button" aria-label="Figure 5: Setup: say one sentence, then approve the changes">5</button><button type="button" aria-label="Figure 6: Open Orca and see who is waiting for you">6</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 6</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1379,9 +1393,7 @@ b.up { color:var(--positive); }
       </figure>
     </div>
     <div class="fig-controls">
-      <button type="button" class="fig-btn prev" aria-label="Previous figure">← Prev</button>
       <div class="fig-dots" role="group" aria-label="Choose figure"><button type="button" aria-label="Figure 1: Pipeline: from audio to a reviewed Obsidian note" aria-current="true">1</button><button type="button" aria-label="Figure 2: Live demo result: the vault index of four draft notes">2</button><button type="button" aria-label="Figure 3: Live demo result: draft metadata, status stays draft">3</button><button type="button" aria-label="Figure 4: Live demo result: summary with transcript timestamps">4</button></div>
-      <button type="button" class="fig-btn next" aria-label="Next figure">Next →</button>
       <span class="fig-count" aria-live="polite">1 / 4</span>
       <button type="button" class="fig-btn zoom">Enlarge</button>
     </div>
@@ -1560,9 +1572,8 @@ b.up { color:var(--positive); }
     <div class="viewer-foot">
       <p></p>
       <div class="viewer-btns">
-        <button type="button" class="prev" aria-label="Previous figure">←</button>
+        <div class="fig-dots viewer-pages" role="group" aria-label="Choose figure"></div>
         <span class="viewer-count" aria-live="polite"></span>
-        <button type="button" class="next" aria-label="Next figure">→</button>
         <button type="button" class="close">Close ×</button>
       </div>
     </div>
@@ -1788,53 +1799,129 @@ b.up { color:var(--positive); }
   } else spy();
   window.addEventListener('load', function () { if (!pinned) spy(); });
 
+  /* The answer-score bars are a one-time, data-derived reveal. */
+  all('.metric-bars').forEach(function (bars) {
+    var section = bars.closest('.metrics');
+    if (!section || !('IntersectionObserver' in window)) { if (section) section.classList.add('is-visible'); return; }
+    var revealBars = new IntersectionObserver(function (entries) {
+      if (entries.some(function (entry) { return entry.isIntersecting; })) {
+        section.classList.add('is-visible');
+        revealBars.disconnect();
+      }
+    }, { threshold: .2 });
+    revealBars.observe(bars);
+  });
+
   /* figures */
   var viewer = document.querySelector('.viewer');
   var vTitle = viewer.querySelector('.fig-title');
   var vBody = viewer.querySelector('.viewer-body');
   var vCap = viewer.querySelector('.viewer-foot p');
   var vCount = viewer.querySelector('.viewer-count');
+  var vPages = viewer.querySelector('.viewer-pages');
   var opened = null;
+  var viewerPager;
+
+  function pageKey(ev, pos, n) {
+    if (ev.key === 'ArrowRight') return Math.min(pos + 1, n - 1);
+    if (ev.key === 'ArrowLeft') return Math.max(pos - 1, 0);
+    if (ev.key === 'Home') return 0;
+    if (ev.key === 'End') return n - 1;
+    return null;
+  }
+
+  function setupPager(group, select) {
+    var pages = all('button', group);
+    var current;
+    function arrow(label, symbol, delta) {
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'arrow';
+      button.setAttribute('aria-label', label);
+      button.textContent = symbol;
+      button.onclick = function () {
+        if (button.getAttribute('aria-disabled') !== 'true') select(current + delta);
+      };
+      return button;
+    }
+    var prev = arrow('Previous figure', '<', -1);
+    var next = arrow('Next figure', '>', 1);
+    group.prepend(prev);
+    group.append(next);
+    pages.forEach(function (page, i) {
+      page.onclick = function () { if (current !== i) select(i); };
+    });
+    group.onkeydown = function (ev) {
+      var target = pageKey(ev, current, pages.length);
+      if (target === null) return;
+      ev.preventDefault();
+      if (target !== current) select(target);
+      pages[target].focus({ preventScroll:true });
+    };
+    function position(animate) {
+      group.classList.toggle('moving', animate);
+      group.style.setProperty('--pill-x', pages[current].offsetLeft + 'px');
+      group.style.setProperty('--pill-w', pages[current].offsetWidth + 'px');
+    }
+    var resize = new ResizeObserver(function () { position(false); });
+    resize.observe(group);
+    return {
+      disconnect:function () { resize.disconnect(); },
+      update:function (pos) {
+        var animate = current !== undefined && current !== pos;
+        current = pos;
+        prev.setAttribute('aria-disabled', String(pos === 0));
+        next.setAttribute('aria-disabled', String(pos === pages.length - 1));
+        pages.forEach(function (page, i) {
+          if (i === pos) page.setAttribute('aria-current', 'page'); else page.removeAttribute('aria-current');
+          page.tabIndex = i === pos ? 0 : -1;
+        });
+        position(animate);
+      }
+    };
+  }
 
   function setupGallery(gal) {
     var track = gal.querySelector('.track');
     var slides = all('.slide', gal);
-    var dots = all('.fig-dots button', gal);
+    var pager = slides.length > 1 && setupPager(gal.querySelector('.fig-dots'), show);
     var count = gal.querySelector('.fig-count');
     var pos = 0;
     var width = track.clientWidth;
+    var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     function render() {
       if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
-      dots.forEach(function (d, i) {
-        if (i === pos) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
-      });
+      if (pager) pager.update(pos);
     }
     var controls = gal.querySelector('.fig-controls');
     function fit() { track.style.height = slides[pos].offsetHeight + 'px'; }
     /* figures differ in height; the page scrolls by the difference so the buttons stay put */
     function show(i) {
       var before = controls.getBoundingClientRect().top;
-      pos = (i + slides.length) % slides.length;
+      pos = Math.max(0, Math.min(i, slides.length - 1));
       track.scrollTo({ left: pos * track.clientWidth, behavior: 'instant' });
       render();
       fit();
+      if (!reducedMotion.matches) slides[pos].animate(
+        [{ opacity: .72, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }
+      );
       window.scrollBy({ top: controls.getBoundingClientRect().top - before, behavior: 'instant' });
     }
+    render();
     var api = { slides: slides, show: show, at: function () { return pos; } };
     if (slides.length > 1) {
       track.addEventListener('scroll', function () {
         if (track.clientWidth !== width) return;
-        var i = Math.round(track.scrollLeft / width);
+        var i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / width)));
         if (i !== pos) { pos = i; render(); fit(); }
       }, { passive: true });
       track.addEventListener('keydown', function (ev) {
-        if (ev.key !== 'ArrowRight' && ev.key !== 'ArrowLeft') return;
+        var target = pageKey(ev, pos, slides.length);
+        if (target === null) return;
         ev.preventDefault();
-        show(pos + (ev.key === 'ArrowRight' ? 1 : -1));
+        if (target !== pos) show(target);
       });
-      gal.querySelector('.prev').addEventListener('click', function () { show(pos - 1); });
-      gal.querySelector('.next').addEventListener('click', function () { show(pos + 1); });
-      dots.forEach(function (d, i) { d.addEventListener('click', function () { show(i); }); });
       var sized = new ResizeObserver(function () {
         fit();
         if (track.clientWidth === width) return;
@@ -1863,20 +1950,34 @@ b.up { color:var(--positive); }
     var cap = s.querySelector('figcaption');
     vCap.textContent = cap ? cap.textContent : '';
     vCount.textContent = (opened.at() + 1) + ' / ' + n;
-    [vCount, viewer.querySelector('.prev'), viewer.querySelector('.next')].forEach(function (el) { el.hidden = n < 2; });
+    if (viewerPager) viewerPager.update(opened.at());
   }
   function openViewer(gallery, i) {
     opened = gallery;
+    if (viewerPager) viewerPager.disconnect();
+    vPages.replaceChildren();
+    vPages.hidden = vCount.hidden = gallery.slides.length < 2;
+    viewerPager = null;
+    if (!vPages.hidden) {
+      gallery.slides.forEach(function (slide, index) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.setAttribute('aria-label', 'Figure ' + (index + 1) + ': ' + slide.querySelector('.fig-title').textContent);
+        button.textContent = index + 1;
+        vPages.append(button);
+      });
+      viewerPager = setupPager(vPages, renderViewer);
+    }
     viewer.showModal();
     renderViewer(i);
   }
-  function step(d) { if (opened.slides.length > 1) renderViewer(opened.at() + d); }
-  viewer.querySelector('.prev').addEventListener('click', function () { step(-1); });
-  viewer.querySelector('.next').addEventListener('click', function () { step(1); });
   viewer.querySelector('.close').addEventListener('click', function () { viewer.close(); });
   viewer.addEventListener('keydown', function (ev) {
-    if (ev.key === 'ArrowRight') step(1);
-    if (ev.key === 'ArrowLeft') step(-1);
+    if (ev.defaultPrevented || !viewerPager) return;
+    var target = pageKey(ev, opened.at(), opened.slides.length);
+    if (target === null) return;
+    ev.preventDefault();
+    if (target !== opened.at()) renderViewer(target);
   });
   viewer.addEventListener('click', function (ev) { if (ev.target === viewer) viewer.close(); });
 
