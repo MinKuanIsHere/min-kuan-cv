@@ -293,14 +293,6 @@ b.up { color:var(--positive); }
   border-top:1px solid var(--line); }
 .metric b { display:block; font-size:var(--text-num); font-weight:700; letter-spacing:-.04em; line-height:1.15; font-variant-numeric:tabular-nums; }
 .metric span { display:block; color:var(--muted); font-size:var(--text-sm); line-height:1.5; margin-top:var(--s-half); }
-.metric-bars { display:grid; gap:5px; margin-top:var(--s2); }
-.metric-bar-row { display:grid; grid-template-columns:72px minmax(0,1fr); align-items:center; gap:var(--s1); color:var(--muted); font-size:var(--text-xs); line-height:1.3; }
-.metric-bar-row > span:first-child { margin:0; font-size:inherit; }
-.metric-bar-track { display:block; margin:0; font-size:inherit; height:5px; border-radius:var(--r-full); background:var(--fill); overflow:hidden; }
-.metric-bar-fill { display:block; width:var(--value); height:100%; border-radius:inherit; background:var(--accent); transform:scaleX(0); transform-origin:left center; }
-.metrics.is-visible .metric-bar-fill { transform:scaleX(1); transition:transform .72s cubic-bezier(.2,.8,.2,1); }
-.metric-bar-row:nth-child(2) .metric-bar-fill { opacity:.55; }
-.metric-bar-row:nth-child(3) .metric-bar-fill { opacity:.78; }
 .lab-mark { display:inline-block; margin-right:3px; transform-origin:50% 75%; animation:lab-mark-arrive .55s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes lab-mark-arrive { from { opacity:0; transform:translateY(3px) rotate(-12deg) scale(.82); } to { opacity:1; transform:none; } }
 .link-row { display:flex; flex-wrap:wrap; gap:var(--s1); margin:var(--s3) 0 0; align-items:center; font-size:var(--text-sm); }
@@ -316,6 +308,10 @@ b.up { color:var(--positive); }
 .track:focus-visible { outline-offset:-2px; }
 .track::-webkit-scrollbar { display:none; }
 .slide { flex:0 0 100%; min-width:0; margin:0; scroll-snap-align:start; scroll-snap-stop:always; }
+/* Keep every snap target in the track, but only the current slide sets its height. */
+.js .track .slide[aria-hidden="true"] { height:1px; }
+/* Avoid decoding offscreen diagrams during vertical reading. Keep visited images available. */
+.js .track .slide:not(.ready) img[src$=".svg"] { display:none; }
 .fig-title { font-weight:600; font-size:var(--text-md); line-height:1.5; margin:0 0 var(--s-1h); }
 .fig-paper { border:1px solid var(--line); border-radius:var(--r-md); padding:var(--s1);
   background:var(--fig-bg); overflow:hidden; transition:border-color var(--ease); }
@@ -372,15 +368,16 @@ b.up { color:var(--positive); }
 .site-foot a:hover { color:var(--ink); }
 
 /* enlarged figure */
+html:has(.viewer[open]) { overflow:hidden; }
 .viewer { width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; border:0; padding:var(--s3);
   background:rgba(10,10,10,.95); color:#ededed; }
 .viewer::backdrop { background:transparent; }
 .viewer[open] { display:flex; align-items:center; justify-content:center; }
-.viewer-box { width:100%; max-width:1280px; max-height:100%; display:flex; flex-direction:column; gap:var(--s-1h); }
+.viewer-box { width:100%; max-width:1280px; height:100%; display:flex; flex-direction:column; gap:var(--s-1h); }
 .viewer .fig-title { margin:0; font-size:var(--text-base); }
-.viewer-body { overflow:auto; min-height:0; overscroll-behavior:contain; border-radius:var(--r-md); background:var(--fig-bg); }
-.viewer-body img { display:block; width:100%; max-width:none; height:auto; }
-.viewer-foot { display:flex; flex-wrap:wrap; gap:var(--s1) var(--s2); justify-content:space-between; align-items:center; }
+.viewer-body { display:flex; flex:1; overflow:auto; min-height:0; overscroll-behavior:contain; border-radius:var(--r-md); background:var(--fig-bg); }
+.viewer-body img { display:block; flex:none; margin:auto; width:100%; max-width:none; height:auto; }
+.viewer-foot { align-items:flex-end; display:flex; flex-wrap:wrap; gap:var(--s1) var(--s2); justify-content:space-between; }
 .viewer-foot p { margin:0; color:#a1a1a8; font-size:var(--text-md); line-height:1.5; flex:1 1 20em; }
 .viewer-btns { display:flex; max-width:100%; flex-wrap:wrap; gap:var(--s1); align-items:center; }
 .viewer .fig-dots { --bg:#212123; --ink:#fff; --muted:#ccc; --line:#505055; font-size:var(--text-sm); }
@@ -841,13 +838,7 @@ b.up { color:var(--positive); }
   </details>
   <p class="tags">Text, image and mixed RAG&nbsp;· OCR&nbsp;· Reranking&nbsp;· LiteLLM&nbsp;· MMLongBench-Doc</p>
   <div class="metrics">
-    <div class="metric"><b>0.70 vs. 0.41</b><span>answer score, image RAG vs. text RAG with OCR (100 questions, 10 PDFs)</span>
-      <div class="metric-bars" role="img" aria-label="Answer score by method: image RAG 0.70; text RAG with OCR 0.41; mixed RAG 0.67.">
-        <div class="metric-bar-row"><span>Image RAG</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:70%"></i></span></div>
-        <div class="metric-bar-row"><span>Text + OCR</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:41%"></i></span></div>
-        <div class="metric-bar-row"><span>Mixed RAG</span><span class="metric-bar-track"><i class="metric-bar-fill" style="--value:67%"></i></span></div>
-      </div>
-    </div>
+    <div class="metric"><b>0.70 vs. 0.41</b><span>answer score, image RAG vs. text RAG with OCR (100 questions, 10 PDFs)</span></div>
     <div class="metric"><b class="up">0.08 → 0.41</b><span>text RAG answer score, without → with OCR</span></div>
     <div class="metric"><b>~2.7×</b><span>median input tokens per question, image RAG vs. text RAG</span></div>
   </div>
@@ -1723,6 +1714,8 @@ b.up { color:var(--positive); }
   var pinnedTop = 0;
   function align() {
     if (!pinned) return;
+    if (pinned.aligned && Math.abs(pinned.el.getBoundingClientRect().top - pinnedTop) < 1) return;
+    pinned.aligned = true;
     if (pinned.id === 'profile') window.scrollTo({ top: 0, behavior: 'instant' });
     else pinned.el.scrollIntoView({ block: 'start', behavior: 'instant' });
     pinnedTop = pinned.el.getBoundingClientRect().top;
@@ -1742,7 +1735,6 @@ b.up { color:var(--positive); }
     pinned.el.tabIndex = -1;
     pinned.el.focus({ preventScroll: true });
     align();
-    requestAnimationFrame(align);
   }
   new ResizeObserver(align).observe(document.querySelector('main'));
   window.addEventListener('resize', reveal);
@@ -1756,9 +1748,14 @@ b.up { color:var(--positive); }
     var top = (bar.getBoundingClientRect().height || 0) + 84;
     var left = root.scrollHeight - vh - window.scrollY;
     var line = left < vh ? top + (1 - Math.max(0, left) / vh) * (vh - top) : top;
-    var current = targets[0];
-    targets.forEach(function (t) { if (t.el.getBoundingClientRect().top <= line) current = t; });
-    mark(current);
+    // Targets follow document order. Only inspect the headings needed to find the reading line.
+    var lo = 0, hi = targets.length;
+    while (lo + 1 < hi) {
+      var mid = (lo + hi) >> 1;
+      if (targets[mid].el.getBoundingClientRect().top <= line) lo = mid;
+      else hi = mid;
+    }
+    mark(targets[lo]);
   }
   var ticking = false;
   window.addEventListener('scroll', function () {
@@ -1798,19 +1795,6 @@ b.up { color:var(--positive); }
     jump(first);
   } else spy();
   window.addEventListener('load', function () { if (!pinned) spy(); });
-
-  /* The answer-score bars are a one-time, data-derived reveal. */
-  all('.metric-bars').forEach(function (bars) {
-    var section = bars.closest('.metrics');
-    if (!section || !('IntersectionObserver' in window)) { if (section) section.classList.add('is-visible'); return; }
-    var revealBars = new IntersectionObserver(function (entries) {
-      if (entries.some(function (entry) { return entry.isIntersecting; })) {
-        section.classList.add('is-visible');
-        revealBars.disconnect();
-      }
-    }, { threshold: .2 });
-    revealBars.observe(bars);
-  });
 
   /* figures */
   var viewer = document.querySelector('.viewer');
@@ -1858,12 +1842,19 @@ b.up { color:var(--positive); }
       if (target !== current) select(target);
       pages[target].focus({ preventScroll:true });
     };
-    function position(animate) {
-      group.classList.toggle('moving', animate);
-      group.style.setProperty('--pill-x', pages[current].offsetLeft + 'px');
-      group.style.setProperty('--pill-w', pages[current].offsetWidth + 'px');
+    // Read button geometry on resize, not between writes on every click.
+    var cells;
+    function measure() {
+      cells = pages.map(function (page) { return [page.offsetLeft, page.offsetWidth]; });
+      position(false);
     }
-    var resize = new ResizeObserver(function () { position(false); });
+    function position(animate) {
+      if (!cells) return;
+      group.classList.toggle('moving', animate);
+      group.style.setProperty('--pill-x', cells[current][0] + 'px');
+      group.style.setProperty('--pill-w', cells[current][1] + 'px');
+    }
+    var resize = new ResizeObserver(measure);
     resize.observe(group);
     return {
       disconnect:function () { resize.disconnect(); },
@@ -1887,34 +1878,45 @@ b.up { color:var(--positive); }
     var pager = slides.length > 1 && setupPager(gal.querySelector('.fig-dots'), show);
     var count = gal.querySelector('.fig-count');
     var pos = 0;
-    var width = track.clientWidth;
+    var controls = gal.querySelector('.fig-controls');
     var reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
     function render() {
       if (count) count.textContent = (pos + 1) + ' / ' + slides.length;
       if (pager) pager.update(pos);
+      slides[pos].classList.add('ready');
+      slides.forEach(function (slide, index) {
+        slide.setAttribute('aria-hidden', String(index !== pos));
+      });
     }
-    var controls = gal.querySelector('.fig-controls');
-    function fit() { track.style.height = slides[pos].offsetHeight + 'px'; }
-    /* figures differ in height; the page scrolls by the difference so the buttons stay put */
     function show(i) {
-      var before = controls.getBoundingClientRect().top;
-      pos = Math.max(0, Math.min(i, slides.length - 1));
-      track.scrollTo({ left: pos * track.clientWidth, behavior: 'instant' });
+      var before = viewer.open ? 0 : controls.getBoundingClientRect().top;
+      track.scrollTo({ left: i * track.clientWidth, behavior: 'instant' });
+      pos = i;
       render();
-      fit();
+      if (viewer.open) return;
+      // Compensate only for the remaining movement after native scroll anchoring.
+      var delta = controls.getBoundingClientRect().top - before;
+      if (delta) window.scrollBy({ top: delta, behavior: 'instant' });
       if (!reducedMotion.matches) slides[pos].animate(
         [{ opacity: .72, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
         { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' }
       );
-      window.scrollBy({ top: controls.getBoundingClientRect().top - before, behavior: 'instant' });
     }
     render();
     var api = { slides: slides, show: show, at: function () { return pos; } };
     if (slides.length > 1) {
       track.addEventListener('scroll', function () {
-        if (track.clientWidth !== width) return;
-        var i = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / width)));
-        if (i !== pos) { pos = i; render(); fit(); }
+        var width = track.clientWidth;
+        if (!width) return;
+        var page = track.scrollLeft / width;
+        var i = Math.max(0, Math.min(slides.length - 1, Math.round(page)));
+        // During a swipe, reveal both sides of the fractional scroll position.
+        if (Math.abs(page - i) > .01) {
+          [slides[Math.floor(page)], slides[Math.ceil(page)]].forEach(function (slide) {
+            if (slide) slide.classList.add('ready');
+          });
+        }
+        if (i !== pos) { pos = i; render(); }
       }, { passive: true });
       track.addEventListener('keydown', function (ev) {
         var target = pageKey(ev, pos, slides.length);
@@ -1922,14 +1924,6 @@ b.up { color:var(--positive); }
         ev.preventDefault();
         if (target !== pos) show(target);
       });
-      var sized = new ResizeObserver(function () {
-        fit();
-        if (track.clientWidth === width) return;
-        width = track.clientWidth;
-        track.scrollTo({ left: pos * width, behavior: 'instant' });
-      });
-      slides.forEach(function (s) { sized.observe(s); });
-      fit();
     }
     gal.querySelector('.zoom').addEventListener('click', function () { openViewer(api, pos); });
     slides.forEach(function (s, i) {
@@ -1939,7 +1933,7 @@ b.up { color:var(--positive); }
 
   function renderViewer(i) {
     var n = opened.slides.length;
-    opened.show(i);
+    if (opened.at() !== i) opened.show(i);
     var s = opened.slides[opened.at()];
     var img = s.querySelector('img').cloneNode();
     img.loading = 'eager';
