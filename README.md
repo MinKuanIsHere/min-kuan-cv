@@ -18,7 +18,7 @@ Team lead and AI agent engineer (M.S. in Computer Science, NYCU) delivering on-p
 **Headline numbers**
 
 - **~60×** [AI Fan-Selection Agent](#ai-fan-selection-agent) — workflow speedup, 10 min → 10 s
-- **2.52×** [InfoWeaver](#infoweaver-rag) — answer accuracy vs. Agentic RAG, −81.7% tokens
+- **2.52×** [InfoWeaver](#multimodal-rag-agent-infoweaver) — answer accuracy vs. Agentic RAG, −81.7% tokens
 - **87.6%** [Medical RAG](#medical-rag) — citation recall, on par with GPT-4o-mini
 
 ---
@@ -60,7 +60,7 @@ Team lead and AI agent engineer (M.S. in Computer Science, NYCU) delivering on-p
 
 ### AI Fan-Selection Agent
 
-**Industry Project · 奇鋐 AVC**  
+**Industry Project · Deployed at a Taiwan-listed company**  
 Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026
 
 *Help ~30 fan engineers search 500+ fan models and select parts, on-premises.*
@@ -77,26 +77,26 @@ LangGraph · LangChain · MCP · vLLM · Django
 - **500+** — fan models searchable
 - **~30** — engineers using it
 
-![From Manual Fan Selection to AI-Assisted Engineering](images/slides/avc-discovery.svg)
+![From Manual Fan Selection to AI-Assisted Engineering](images/slides/fan-selection-discovery.svg)
 
 *From Manual Fan Selection to AI-Assisted Engineering*  
 Reported end-to-end workflow improvement · User feedback one month after production launch
 
-![An Integrated AI Solution on a Single DGX Spark](images/slides/avc-architecture.svg)
+![An Integrated AI Solution on a Single DGX Spark](images/slides/fan-selection-architecture.svg)
 
 *An Integrated AI Solution on a Single DGX Spark*  
 Sanitized logical architecture · SSE transport simplified
 
-![Domain Knowledge Without Fine-Tuning](images/slides/avc-domain-knowledge.svg)
+![Domain Knowledge Without Fine-Tuning](images/slides/fan-selection-domain-knowledge.svg)
 
 *Domain Knowledge Without Fine-Tuning*
 
-![Controlling Concurrency at Two Levels](images/slides/avc-inference.svg)
+![Controlling Concurrency at Two Levels](images/slides/fan-selection-inference.svg)
 
 *Controlling Concurrency at Two Levels*  
 Measured on NVIDIA DGX Spark · vLLM · gpt-oss-20b · Balance range is workload-dependent
 
-![Authorization Is Enforced by Code, Not Prompts](images/slides/avc-security.svg)
+![Authorization Is Enforced by Code, Not Prompts](images/slides/fan-selection-security.svg)
 
 *Authorization Is Enforced by Code, Not Prompts*  
 Authorization is enforced by code, not by prompts
@@ -120,7 +120,7 @@ Multimodal RAG · pgvector · bge-m3 · Docling · Whisper · Hermes agent
 - **−81.7%** — token consumption
 - **−69.3%** — latency
 
-**Links:** [Demo video (YouTube)](https://youtu.be/NCT7d0LYQk0)
+**Links:** [Repository](https://github.com/MinKuanIsHere/MultimodalRAGAgent-InfoWeaver) · [Live demo](https://minkuanishere.github.io/MultimodalRAGAgent-InfoWeaver/) · [Demo video (YouTube)](https://youtu.be/mkVzPb2VNK8)
 
 ![Answering Questions That Span Multiple Files](images/slides/infoweaver-intro.svg)
 
@@ -244,7 +244,7 @@ Text, image and mixed RAG · OCR · Reranking · LiteLLM · MMLongBench-Doc
 - **0.08 → 0.41** — text RAG answer score, without → with OCR
 - **~2.7×** — median input tokens per question, image RAG vs. text RAG
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/page-image-rag-lab) · [Report (English)](https://minkuanishere.github.io/page-image-rag-lab/report.html) · [Report (繁體中文)](https://minkuanishere.github.io/page-image-rag-lab/report.zh-TW.html) · [Case demo](https://minkuanishere.github.io/page-image-rag-lab/) · [Demo video (YouTube)](https://youtu.be/hAbgQgK6DQA) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/page-image-rag-lab) · [Report (English)](https://minkuanishere.github.io/page-image-rag-lab/report.html) · [Report (繁體中文)](https://minkuanishere.github.io/page-image-rag-lab/report.zh-TW.html) · [Case demo](https://minkuanishere.github.io/page-image-rag-lab/) · [Demo video (YouTube)](https://youtu.be/7xf-BVitlqI) · MIT license
 
 ![Case demo, text question: what is the average session duration for desktop? The slide deck has no text layer, so text and mixed RAG search text read by OCR. All three methods rank the correct page, 14, first and answer 00:04:14 with answer score 1.00. Text RAG used 2,581 input tokens and 4.4 s, image RAG 6,904 and 5.9 s, mixed RAG 9,265 and 7.2 s.](images/experiments/multi-rag-demo-ocr.png)
 
@@ -321,7 +321,7 @@ Vector search · GraphRAG · Ontology knowledge graph · MultiHop-RAG
 - **0.53** — GraphRAG, same 80 questions (Holm p < 0.001 vs. reranked vector search)
 - **0.66** — ontology graph, same 80 questions (p = 0.09, not significant)
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/ontology-rag-lab) · [Report](https://minkuanishere.github.io/ontology-rag-lab/results/report.html) · [Interactive explorer](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html) · [Demo video (YouTube)](https://youtu.be/7Ant6m0w_Lk) · MIT license
 
 ![Four methods compared: how each one connects the documents](images/experiments/ontology-rag-connect.svg)
 
@@ -565,7 +565,7 @@ MIT · Dec 2026
 
 - **What it does:** turns an Orca bot into a project PM that assigns tasks to workers, checks their evidence and brings the decisions to me.
 - **How it works:** one sentence starts the setup; the bot shows its changes, waits for approval, then adds the PM role and the skills it needs.
-- **Result:** I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for [Page-Image RAG Lab](#multi-rag-lab) and [Ontology RAG Lab](#ontology-rag-lab); the gain and the extra token cost are not measured yet.
+- **Result:** I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for [Page-Image RAG Lab](#page-image-rag-lab) and [Ontology RAG Lab](#ontology-rag-lab); the gain and the extra token cost are not measured yet.
 - **Verified with:** Claude Code.
 
 <details>
@@ -578,14 +578,14 @@ MIT · Dec 2026
 - **Takeaway:** an engineer's strength is understanding engineering, boundaries and acceptance criteria. What we need to learn is managing agents so that they verify their work against those criteria.
 - **Scope:** tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.
 - **Projects built with Orca:**
-  - [Page-Image RAG Lab](#multi-rag-lab) ([repo](https://github.com/MinKuanIsHere/page-image-rag-lab) · [demo](https://minkuanishere.github.io/page-image-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
+  - [Page-Image RAG Lab](#page-image-rag-lab) ([repo](https://github.com/MinKuanIsHere/page-image-rag-lab) · [demo](https://minkuanishere.github.io/page-image-rag-lab/)): compare text, image and mixed RAG side by side on uploaded documents.
   - [Ontology RAG Lab](#ontology-rag-lab) ([repo](https://github.com/MinKuanIsHere/ontology-rag-lab) · [demo](https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html)): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.
 
 </details>
 
 Orca · Claude Code · SOUL.md
 
-**Links:** [Repository](https://github.com/MinKuanIsHere/orca-pm-kit) · [Orca guide](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en) · [Field note (繁體中文)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md) · [Demo video (YouTube)](https://youtu.be/4xWEkGJYmog) · MIT license
+**Links:** [Repository](https://github.com/MinKuanIsHere/orca-pm-kit) · [Orca guide](https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en) · [Field note (繁體中文)](https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md) · [Demo video (YouTube)](https://youtu.be/VuwCp-BazBs) · MIT license
 
 ![Before and after: one PM per project](images/skills/orca-pm-kit-before-after.png)
 
