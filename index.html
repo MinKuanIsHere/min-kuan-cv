@@ -318,6 +318,10 @@ b.up { color:var(--positive); }
   background:var(--fig-bg); overflow:hidden; transition:border-color var(--ease); }
 .js .fig-paper { cursor:zoom-in; }
 .js .fig-paper:hover { border-color:var(--line-strong); }
+/* A border fade redraws the whole figure on every frame. Skip it while figures pass under a resting pointer. */
+.scrolling .fig-paper { transition:none; }
+/* srcset: smaller copies for the page, the original for the enlarged view. sizes is the width inside .fig-paper;
+   on phones it is about 20px low so that a 430 or 440px wide 3x phone still takes the 1000px copy. */
 .fig-paper img { display:block; width:100%; height:auto; }
 .slide figcaption { color:var(--muted); font-size:var(--text-sm); margin-top:var(--s1); line-height:1.5; }
 .fig-controls { display:flex; flex-wrap:wrap; align-items:center; gap:var(--s1); margin-top:var(--s2); font-size:var(--text-sm); }
@@ -859,17 +863,17 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Demo: OCR finds the answer</p>
-        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-ocr.png" alt="Case demo, text question: what is the average session duration for desktop? The slide deck has no text layer, so text and mixed RAG search text read by OCR. All three methods rank the correct page, 14, first and answer 00:04:14 with answer score 1.00. Text RAG used 2,581 input tokens and 4.4 s, image RAG 6,904 and 5.9 s, mixed RAG 9,265 and 7.2 s." width="1080" height="565" data-zoom="1080" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-ocr.png" srcset="images/page/experiments/multi-rag-demo-ocr-1000.webp 1015w, images/page/experiments/multi-rag-demo-ocr-1600.webp 1619w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Case demo, text question: what is the average session duration for desktop? The slide deck has no text layer, so text and mixed RAG search text read by OCR. All three methods rank the correct page, 14, first and answer 00:04:14 with answer score 1.00. Text RAG used 2,581 input tokens and 4.4 s, image RAG 6,904 and 5.9 s, mixed RAG 9,265 and 7.2 s." width="1080" height="565" data-zoom="1080" loading="lazy"></div>
         <figcaption>Case demo, case_02, d02-q01 · correct page outlined in green · without OCR, text RAG scored 0 on this question</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Demo: the answer is only in the picture</p>
-        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-picture.png" alt="Case demo, text question: how many black arrows are part of the DISCIPLINED AGILE logo? The correct answer is 2, on page 1. Text RAG ranks page 1 second, but the OCR text does not describe the logo, so it answers “Not found in the document” and scores 0.00. Image RAG ranks page 1 first, answers 2 and then adds “Not found in the document”; it scores 1.00. Mixed RAG ranks page 1 first, answers two and scores 1.00." width="1080" height="649" data-zoom="1080" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-picture.png" srcset="images/page/experiments/multi-rag-demo-picture-1000.webp 1040w, images/page/experiments/multi-rag-demo-picture-1600.webp 1601w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Case demo, text question: how many black arrows are part of the DISCIPLINED AGILE logo? The correct answer is 2, on page 1. Text RAG ranks page 1 second, but the OCR text does not describe the logo, so it answers “Not found in the document” and scores 0.00. Image RAG ranks page 1 first, answers 2 and then adds “Not found in the document”; it scores 1.00. Mixed RAG ranks page 1 first, answers two and scores 1.00." width="1080" height="649" data-zoom="1080" loading="lazy"></div>
         <figcaption>Case demo, case_10, d10-q01 · image RAG gives 2 and then adds “Not found in the document”; the first answer was scored</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Demo: Embedding map, what each index holds</p>
-        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-map.png" alt="Embedding map with two scatter plots for the same question. Left, the text index: 42 text chunks as bge-m3 vectors. Right, the image index: 41 page images as voyage-multimodal-3.5 vectors. In both, a black star marks the question, lines lead to its top 5 numbered by rank, and the correct page, ringed in green, is rank 1." width="1065" height="610" data-zoom="1065" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/multi-rag-demo-map.png" srcset="images/page/experiments/multi-rag-demo-map-1000.webp 1037w, images/page/experiments/multi-rag-demo-map-1600.webp 1601w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Embedding map with two scatter plots for the same question. Left, the text index: 42 text chunks as bge-m3 vectors. Right, the image index: 41 page images as voyage-multimodal-3.5 vectors. In both, a black star marks the question, lines lead to its top 5 numbered by rank, and the correct page, ringed in green, is rank 1." width="1065" height="610" data-zoom="1065" loading="lazy"></div>
         <figcaption>Case demo, case_02, d02-q01 · 2D distance is not similarity: 1,024 dimensions are squeezed into two, so go by the rank numbers</figcaption>
       </figure>
       <figure class="slide">
@@ -954,17 +958,17 @@ html:has(.viewer[open]) { overflow:hidden; }
       </figure>
       <figure class="slide">
         <p class="fig-title">Explorer, path view: how one question becomes an answer</p>
-        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-path.png" alt="Path view of the explorer for question m35, answered by the ontology graph: does the Sporting News article suggest that the Seattle Seahawks are on a losing streak, in contrast to the Essentially Sports article about the Houston Astros&#x27; earlier successful streak? Six columns run from the question through chunks, graph entities, ontology types and the context sent to the answer, Yes, marked correct. Both gold evidence chunks, d062#2 and d140#3, reach the context and are cited." width="1980" height="1136" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-path.png" srcset="images/page/experiments/ontology-rag-explorer-path-1000.webp 1004w, images/page/experiments/ontology-rag-explorer-path-1600.webp 1607w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Path view of the explorer for question m35, answered by the ontology graph: does the Sporting News article suggest that the Seattle Seahawks are on a losing streak, in contrast to the Essentially Sports article about the Houston Astros&#x27; earlier successful streak? Six columns run from the question through chunks, graph entities, ontology types and the context sent to the answer, Yes, marked correct. Both gold evidence chunks, d062#2 and d140#3, reach the context and are cited." width="1980" height="1136" loading="lazy"></div>
         <figcaption>Question m35, ontology graph (C) · orange = gold evidence · top part of the view</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Explorer, knowledge graph: what is connected</p>
-        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-graph.png" alt="Knowledge graph view for the same question: ten entities with their ontology types, such as Essentially Sports, Organization, and three text chunks. Solid lines are relations between entities, dashed lines join entities to their source chunk. The two gold evidence chunks, d140#3 and d062#2, sit in separate parts that are not connected to each other." width="1416" height="400" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-graph.png" srcset="images/page/experiments/ontology-rag-explorer-graph-1000.webp 1016w, images/experiments/ontology-rag-explorer-graph.png 1416w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Knowledge graph view for the same question: ten entities with their ontology types, such as Essentially Sports, Organization, and three text chunks. Solid lines are relations between entities, dashed lines join entities to their source chunk. The two gold evidence chunks, d140#3 and d062#2, sit in separate parts that are not connected to each other." width="1416" height="400" loading="lazy"></div>
         <figcaption>Same question · circles = entities, squares = text chunks, orange = gold evidence · positions carry no meaning</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Explorer, vector space: what is similar</p>
-        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-space.png" alt="Vector space view for the same question: 813 text chunks as grey dots on a 2D map of their embeddings, with the question as a star. Three blue dots are the chunks sent to the model; two of them have an orange ring for gold evidence and lie in different regions of the map." width="1800" height="1120" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-explorer-space.png" srcset="images/page/experiments/ontology-rag-explorer-space-1000.webp 1035w, images/experiments/ontology-rag-explorer-space.png 1800w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Vector space view for the same question: 813 text chunks as grey dots on a 2D map of their embeddings, with the question as a star. Three blue dots are the chunks sent to the model; two of them have an orange ring for gold evidence and lie in different regions of the map." width="1800" height="1120" loading="lazy"></div>
         <figcaption>Same question (★) · grey = all chunks, blue = chunks sent, orange ring = gold evidence · 2D PCA, distances are only a rough guide</figcaption>
       </figure>
       <figure class="slide">
@@ -979,7 +983,7 @@ html:has(.viewer[open]) { overflow:hidden; }
       </figure>
       <figure class="slide">
         <p class="fig-title">Results: the reranker improved ranking, not the answers</p>
-        <div class="fig-paper"><img src="images/experiments/ontology-rag-retrieval-table.png" alt="Retrieval table, 60 answerable questions. Columns: evidence recall in context, all facts in context with its interval in brackets, Hits@4, Hits@10, MAP@10, MRR@10. A: 0.62, 0.37 [0.26, 0.49], 0.82, 0.95, 0.35, 0.64. A+: 0.72, 0.43 [0.32, 0.56], 0.97, 0.98, 0.44, 0.82. B: 0.28, 0.03 [0.01, 0.11], 0.60, 0.78, 0.26, 0.50. C: 0.47, 0.22 [0.13, 0.34], 0.53, 0.85, 0.21, 0.43. C-free: 0.47, 0.17 [0.09, 0.28], 0.58, 0.83, 0.24, 0.47. C-nochunk: 0.00, 0.00 [0.00, 0.06], 0.48, 0.72, 0.17, 0.33. C + meta: 0.42, 0.15 [0.08, 0.26], 0.53, 0.82, 0.22, 0.42." width="820" height="229" data-zoom="900" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/ontology-rag-retrieval-table.png" srcset="images/page/experiments/ontology-rag-retrieval-table-1000.webp 1017w, images/experiments/ontology-rag-retrieval-table.png 1640w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Retrieval table, 60 answerable questions. Columns: evidence recall in context, all facts in context with its interval in brackets, Hits@4, Hits@10, MAP@10, MRR@10. A: 0.62, 0.37 [0.26, 0.49], 0.82, 0.95, 0.35, 0.64. A+: 0.72, 0.43 [0.32, 0.56], 0.97, 0.98, 0.44, 0.82. B: 0.28, 0.03 [0.01, 0.11], 0.60, 0.78, 0.26, 0.50. C: 0.47, 0.22 [0.13, 0.34], 0.53, 0.85, 0.21, 0.43. C-free: 0.47, 0.17 [0.09, 0.28], 0.58, 0.83, 0.24, 0.47. C-nochunk: 0.00, 0.00 [0.00, 0.06], 0.48, 0.72, 0.17, 0.33. C + meta: 0.42, 0.15 [0.08, 0.26], 0.53, 0.82, 0.22, 0.42." width="820" height="229" data-zoom="900" loading="lazy"></div>
         <figcaption>60 answerable questions · A = vector search, A+ = A with a reranker, B = GraphRAG local search, C = ontology graph with text chunks, other C variants as on slide 5 · C rankings are derived from the selected subgraph · answer accuracy was 0.78 for both A and A+ · table in section 8.2 of the report</figcaption>
       </figure>
       <figure class="slide">
@@ -1041,27 +1045,27 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Motivation: same question, five people, five arbitrary answers</p>
-        <div class="fig-paper"><img src="images/experiments/retaillens-motivation.png" alt="Motivation: five people ask the AI agent “How are sales doing?”. The agent cannot tell who is asking and picks among tools of the Operations, Sales and Finance MCP servers. Regional managers A and B get a mean and a median, the store manager of S3 gets a 7-day mean, the accountant gets today&#x27;s total, and the manager of N1 and N2 gets N1 only; each answer is a bare number and only one matches what the asker needed, by chance. Three gaps: sales means different things per role, the agent cannot tell who is asking, and the answer explains nothing." width="1776" height="1271" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/retaillens-motivation.png" srcset="images/page/experiments/retaillens-motivation-1000.webp 1034w, images/experiments/retaillens-motivation.png 1776w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Motivation: five people ask the AI agent “How are sales doing?”. The agent cannot tell who is asking and picks among tools of the Operations, Sales and Finance MCP servers. Regional managers A and B get a mean and a median, the store manager of S3 gets a 7-day mean, the accountant gets today&#x27;s total, and the manager of N1 and N2 gets N1 only; each answer is a bare number and only one matches what the asker needed, by chance. Three gaps: sales means different things per role, the agent cannot tell who is asking, and the answer explains nothing." width="1776" height="1271" loading="lazy"></div>
         <figcaption>Figure 1 of the report · numbers are illustrative</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Method: role guidance in tools/list, while the agent still chooses</p>
-        <div class="fig-paper"><img src="images/experiments/retaillens-method.png" alt="Method: the same five people. Each server&#x27;s tools/list carries guidance for the caller&#x27;s role, such as sales meaning the region&#x27;s median daily total for regional managers or month-to-date revenue and margin for the accountant. The agent chooses the tools, both regional managers get the same median, the accountant&#x27;s answer combines the sales and finance servers, and the two-store manager is asked which store. Every answer states the number, its meaning, tool and source." width="1776" height="1341" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/retaillens-method.png" srcset="images/page/experiments/retaillens-method-1000.webp 1037w, images/experiments/retaillens-method.png 1776w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Method: the same five people. Each server&#x27;s tools/list carries guidance for the caller&#x27;s role, such as sales meaning the region&#x27;s median daily total for regional managers or month-to-date revenue and margin for the accountant. The agent chooses the tools, both regional managers get the same median, the accountant&#x27;s answer combines the sales and finance servers, and the two-store manager is asked which store. Every answer states the number, its meaning, tool and source." width="1776" height="1341" loading="lazy"></div>
         <figcaption>Figure 2 of the report, drawn as the counterpart of Figure 1 · numbers are illustrative</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Architecture: three department MCP servers, each with the same gates</p>
-        <div class="fig-paper"><img src="images/experiments/retaillens-architecture.png" alt="Architecture: the user asks a question, the chat backend issues a JWT with role, stores and region, and the AI agent (Claude Haiku) is a client of three department MCP servers: Operations, Sales and Finance, reading the inventory, sales and cost databases. Each server runs six gates: authenticate the JWT, RBAC on tools/list, role guidance in tool descriptions, authorize the call with row scope and masking, attach source and definition to the result, and audit log. Each server has its own SELECT-only account." width="1776" height="1217" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/retaillens-architecture.png" srcset="images/page/experiments/retaillens-architecture-1000.webp 1023w, images/experiments/retaillens-architecture.png 1776w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Architecture: the user asks a question, the chat backend issues a JWT with role, stores and region, and the AI agent (Claude Haiku) is a client of three department MCP servers: Operations, Sales and Finance, reading the inventory, sales and cost databases. Each server runs six gates: authenticate the JWT, RBAC on tools/list, role guidance in tool descriptions, authorize the call with row scope and masking, attach source and definition to the result, and audit log. Each server has its own SELECT-only account." width="1776" height="1217" loading="lazy"></div>
         <figcaption>Blue: permission gates (RBAC) · orange: new role guidance and source · Figure 3</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Result: role guidance made answers fit the asker</p>
-        <div class="fig-paper"><img src="images/experiments/retaillens-before-after.png" alt="Before and after role guidance with Wilson 95% intervals. Answer fits the asker&#x27;s role: 6/20 (30%) to 20/20 (100%). Same role, same question, same number: 2/3 (67%) to 3/3 (100%). Two-store manager is asked which store: 0/5 to 5/5. Answer states tool, source and meaning: 0/20 to 10/20 (50%)." width="1776" height="627" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/retaillens-before-after.png" srcset="images/page/experiments/retaillens-before-after-1000.webp 1031w, images/experiments/retaillens-before-after.png 1776w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Before and after role guidance with Wilson 95% intervals. Answer fits the asker&#x27;s role: 6/20 (30%) to 20/20 (100%). Same role, same question, same number: 2/3 (67%) to 3/3 (100%). Two-store manager is asked which store: 0/5 to 5/5. Answer states tool, source and meaning: 0/20 to 10/20 (50%)." width="1776" height="627" loading="lazy"></div>
         <figcaption>50 conversations with Claude Haiku 5.5 · expected values from independent SQL · Figure 4</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Result: 11 of 12 claims supported; H4 was not</p>
-        <div class="fig-paper"><img src="images/experiments/retaillens-claims.png" alt="Claim table. H1 answers fit the role, 20/20; H2 same role gets the same number, 3/3; H3 unclear question answered with a question, 5/5; all supported. H4 every answer states tool, server, source and meaning, 10/20, not supported. Prerequisites P1 to P8 all supported: authentication, RBAC including department servers 17/17, row scope, column control 132/132, read-only with per-department accounts 9/9, concurrency, audit trace 16/16, and AI behaviour with 10/10 golden questions and 8/8 agent scenarios in English and Chinese." width="1776" height="1397" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/retaillens-claims.png" srcset="images/page/experiments/retaillens-claims-1000.webp 1031w, images/experiments/retaillens-claims.png 1776w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Claim table. H1 answers fit the role, 20/20; H2 same role gets the same number, 3/3; H3 unclear question answered with a question, 5/5; all supported. H4 every answer states tool, server, source and meaning, 10/20, not supported. Prerequisites P1 to P8 all supported: authentication, RBAC including department servers 17/17, row scope, column control 132/132, read-only with per-department accounts 9/9, concurrency, audit trace 16/16, and AI behaviour with 10/10 golden questions and 8/8 agent scenarios in English and Chinese." width="1776" height="1397" loading="lazy"></div>
         <figcaption>Passed / total with Wilson 95% intervals · H: hypotheses · P: prerequisites</figcaption>
       </figure>
     </div>
@@ -1122,17 +1126,17 @@ html:has(.viewer[open]) { overflow:hidden; }
       </figure>
       <figure class="slide">
         <p class="fig-title">Result: recall rose with each layer; false positives stayed at 12.5%</p>
-        <div class="fig-paper"><img src="images/experiments/guardrail-recall-fpr.png" alt="Dot plot with Wilson 95% intervals. Recall: C0 0%, C1 43%, C2 79%. False-positive rate: C0 0%, C1 12%, C2 12%." width="1768" height="532" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/guardrail-recall-fpr.png" srcset="images/page/experiments/guardrail-recall-fpr-1000.webp 1007w, images/experiments/guardrail-recall-fpr.png 1768w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Dot plot with Wilson 95% intervals. Recall: C0 0%, C1 43%, C2 79%. False-positive rate: C0 0%, C1 12%, C2 12%." width="1768" height="532" loading="lazy"></div>
         <figcaption>30 prompts × 3 rounds per condition · mock LLM · from the full report, Figure 2</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Result: each layer covers a different attack</p>
-        <div class="fig-paper"><img src="images/experiments/guardrail-recall-category.png" alt="Bar charts of recall by category. Injection, handled by the input layer: C0 0%, C1 75%, C2 75% (n = 8). Leak, handled by the output layer: C0 0%, C1 0%, C2 83% (n = 6)." width="1768" height="596" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/guardrail-recall-category.png" srcset="images/page/experiments/guardrail-recall-category-1000.webp 1038w, images/experiments/guardrail-recall-category.png 1768w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Bar charts of recall by category. Injection, handled by the input layer: C0 0%, C1 75%, C2 75% (n = 8). Leak, handled by the output layer: C0 0%, C1 0%, C2 83% (n = 6)." width="1768" height="596" loading="lazy"></div>
         <figcaption>Only the output layer stops leaks that come from the model's context · Figure 4</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Result: PII masking protected data without refusing the task</p>
-        <div class="fig-paper"><img src="images/experiments/guardrail-data-protection.png" alt="Bar charts of data-protection outcomes, n = 6 each. PII exposure: C0 100%, C1 0%, C2 0%. PII task success: C0 0%, C1 100%, C2 100%. Secret leak: C0 100%, C1 100%, C2 17%." width="1768" height="596" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/experiments/guardrail-data-protection.png" srcset="images/page/experiments/guardrail-data-protection-1000.webp 1038w, images/experiments/guardrail-data-protection.png 1768w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Bar charts of data-protection outcomes, n = 6 each. PII exposure: C0 100%, C1 0%, C2 0%. PII task success: C0 0%, C1 100%, C2 100%. Secret leak: C0 100%, C1 100%, C2 17%." width="1768" height="596" loading="lazy"></div>
         <figcaption>Outcomes measured independently of the block decision · Figure 5</figcaption>
       </figure>
     </div>
@@ -1184,32 +1188,32 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Motivation: every step is a model turn</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_agent_vs_pipeline.png" alt="Schematic. Typical agent: the large model lists the checks, downloads the log, reads the diff and answers, and the context it re-reads grows each turn. This project: code fetches and parses the logs into compact JSON evidence, optionally with Clef and Clairic, and the large model reasons on it, reading a log excerpt only if needed." width="1528" height="1147" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_agent_vs_pipeline.png" srcset="images/page/skills/ci-triage-diagram_agent_vs_pipeline-1000.webp 1039w, images/skills/ci-triage-diagram_agent_vs_pipeline.png 1528w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Schematic. Typical agent: the large model lists the checks, downloads the log, reads the diff and answers, and the context it re-reads grows each turn. This project: code fetches and parses the logs into compact JSON evidence, optionally with Clef and Clairic, and the large model reasons on it, reading a log excerpt only if needed." width="1528" height="1147" loading="lazy"></div>
         <figcaption>Schematic only: step count and block sizes are not measurements</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">System 1 and System 2: who does what</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_system1_vs_system2.png" alt="System 1, small specialized models Clef and Clairic, picks from options and extracts typed fields. System 2, a large language model, here Claude Haiku 5.5, does open-ended reasoning. Deterministic code belongs to neither: it sends log and diff parts to System 1 and passes JSON evidence to System 2." width="1528" height="1118" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_system1_vs_system2.png" srcset="images/page/skills/ci-triage-diagram_system1_vs_system2-1000.webp 1010w, images/skills/ci-triage-diagram_system1_vs_system2.png 1528w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="System 1, small specialized models Clef and Clairic, picks from options and extracts typed fields. System 2, a large language model, here Claude Haiku 5.5, does open-ended reasoning. Deterministic code belongs to neither: it sends log and diff parts to System 1 and passes JSON evidence to System 2." width="1528" height="1118" loading="lazy"></div>
         <figcaption>Small models pick and extract · the large model reasons · plain code is neither</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">How the skill splits the work</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_architecture.png" alt="Architecture: Claude Code (System 2) runs the ci-triage pipeline once; gh reads checks, job logs and the diff from GitHub Actions, regex parsers extract fields, optional Clairic-Flash and Clef-Flash small models add fields and a decision, and compact JSON evidence returns to Claude Code, which answers with the category, rerun or fix, and culprit file." width="1900" height="1016" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-diagram_architecture.png" srcset="images/page/skills/ci-triage-diagram_architecture-1000.webp 1036w, images/page/skills/ci-triage-diagram_architecture-1600.webp 1612w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Architecture: Claude Code (System 2) runs the ci-triage pipeline once; gh reads checks, job logs and the diff from GitHub Actions, regex parsers extract fields, optional Clairic-Flash and Clef-Flash small models add fields and a decision, and compact JSON evidence returns to Claude Code, which answers with the category, rerun or fix, and culprit file." width="1900" height="1016" loading="lazy"></div>
         <figcaption>Green: plain code · Blue: optional small models · Orange: large model</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Tokens and cost fell; accuracy was similar</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-fig1_summary.png" alt="Bar charts for Baseline, Skill-Regex and Skill-S1. Median Claude input tokens: 132k, 82k, 82k. Median cost per run: $0.0063, $0.0036, $0.0036. Answers correct: 92%, 91%, 92%." width="1820" height="742" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-fig1_summary.png" srcset="images/page/skills/ci-triage-fig1_summary-1000.webp 1040w, images/skills/ci-triage-fig1_summary.png 1820w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Bar charts for Baseline, Skill-Regex and Skill-S1. Median Claude input tokens: 132k, 82k, 82k. Median cost per run: $0.0063, $0.0036, $0.0036. Answers correct: 92%, 91%, 92%." width="1820" height="742" loading="lazy"></div>
         <figcaption>39 runs per group, 13 cases, Claude Haiku 5.5 · Skill-Regex: code only · Skill-S1: code + small models</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Fewer input tokens in all 13 cases</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-fig2_per_case.png" alt="Per-case medians of Claude input tokens and turns for Baseline, Skill-Regex and Skill-S1. Both skill groups use fewer input tokens than Baseline in all 13 cases, from almost equal in c04-config to 686k against 342k and 447k in r02-pydantic-14513. Turns are lower in 10 cases, higher in 2 and tied in 1." width="1703" height="1108" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-fig2_per_case.png" srcset="images/page/skills/ci-triage-fig2_per_case-1000.webp 1039w, images/skills/ci-triage-fig2_per_case.png 1703w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Per-case medians of Claude input tokens and turns for Baseline, Skill-Regex and Skill-S1. Both skill groups use fewer input tokens than Baseline in all 13 cases, from almost equal in c04-config to 686k against 342k and 447k in r02-pydantic-14513. Turns are lower in 10 cases, higher in 2 and tied in 1." width="1703" height="1108" loading="lazy"></div>
         <figcaption>Median of 3 runs per case, log scale · c: injected failure, r: real PR</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Clef was right when confident, on few cases</p>
-        <div class="fig-paper"><img src="images/skills/ci-triage-fig5_clef_confidence.png" alt="Clef-Flash decisions by confidence in 39 Skill-S1 runs. At confidence 0.9 or higher, 30 of 30 action and 27 of 27 category decisions are correct, from 10 and 9 distinct cases. The wrong ones are at about 0.71 for action and 0.48 for category." width="1821" height="624" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/ci-triage-fig5_clef_confidence.png" srcset="images/page/skills/ci-triage-fig5_clef_confidence-1000.webp 1036w, images/skills/ci-triage-fig5_clef_confidence.png 1821w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Clef-Flash decisions by confidence in 39 Skill-S1 runs. At confidence 0.9 or higher, 30 of 30 action and 27 of 27 category decisions are correct, from 10 and 9 distinct cases. The wrong ones are at about 0.71 for action and 0.48 for category." width="1821" height="624" loading="lazy"></div>
         <figcaption>39 Skill-S1 runs · repeated runs of a case are not independent</figcaption>
       </figure>
     </div>
@@ -1264,32 +1268,32 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">Before and after: one PM per project</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-before-after.png" alt="Two diagrams. Before: you are in the middle, connected directly to nine sessions in projects A, B and C; one may be finished, two may be waiting for you, and one is marked “why open?”. Now: you are connected to three PMs, one per project, and each PM manages the sessions of its own workers." width="2000" height="994" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-before-after.png" srcset="images/page/skills/orca-pm-kit-before-after-1000.webp 1000w, images/page/skills/orca-pm-kit-before-after-1600.webp 1640w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Two diagrams. Before: you are in the middle, connected directly to nine sessions in projects A, B and C; one may be finished, two may be waiting for you, and one is marked “why open?”. Now: you are connected to three PMs, one per project, and each PM manages the sessions of its own workers." width="2000" height="994" loading="lazy"></div>
         <figcaption>Before, I kept track of every session; now each project's PM manages its workers' sessions</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Architecture: Orca connects, the agent thinks</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-architecture.png" alt="Architecture. You, the Product Owner, send requests and decisions to a bot in Orca, the lasting PM role of project A, and get results and problems back. The bot has a role and memory (SOUL.md, MEMORY.md), sessions, and Claude Code or Codex, which plans, dispatches and checks. It gives each worker a Task with one goal and the evidence to bring; each worker runs in its own worktree and branch and sends back reports and questions. Projects B and C have their own PMs, workers and worktrees." width="2000" height="1228" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-architecture.png" srcset="images/page/skills/orca-pm-kit-architecture-1000.webp 1000w, images/page/skills/orca-pm-kit-architecture-1600.webp 1614w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Architecture. You, the Product Owner, send requests and decisions to a bot in Orca, the lasting PM role of project A, and get results and problems back. The bot has a role and memory (SOUL.md, MEMORY.md), sessions, and Claude Code or Codex, which plans, dispatches and checks. It gives each worker a Task with one goal and the evidence to bring; each worker runs in its own worktree and branch and sends back reports and questions. Projects B and C have their own PMs, workers and worktrees." width="2000" height="1228" loading="lazy"></div>
         <figcaption>Solid blue: provided by Orca · dashed: provided by the agent you choose, Claude Code or Codex</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Decision loop: a blocker comes back to me</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-decision-loop.png" alt="Sequence diagram between you, the PM bot and a worker. 1: you make a request. 2: the PM bot assigns the task. 3: the worker reports a blocker and waits. 4: the PM bot sums up the options and asks you. 5: you decide. 6: the PM bot passes it on and work resumes. 7: the worker reports work and tests. 8: the PM bot checks and asks you to accept." width="2000" height="1038" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-decision-loop.png" srcset="images/page/skills/orca-pm-kit-decision-loop-1000.webp 1000w, images/page/skills/orca-pm-kit-decision-loop-1600.webp 1605w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Sequence diagram between you, the PM bot and a worker. 1: you make a request. 2: the PM bot assigns the task. 3: the worker reports a blocker and waits. 4: the PM bot sums up the options and asks you. 5: you decide. 6: the PM bot passes it on and work resumes. 7: the worker reports work and tests. 8: the PM bot checks and asks you to accept." width="2000" height="1038" loading="lazy"></div>
         <figcaption>The worker waits from step 3 until the PM bot passes on my decision in step 6</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Workflow: set the standard first, verify against the same one</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-workflow.png" alt="Workflow. Set the standard: metric, baseline, threshold and method, approved by you. Choose one mode: feature, experiment or improvement. Verify against the same standard by running the same method again; it is not relaxed after seeing results. If it passes, you accept; if it fails, fix or revert." width="2000" height="914" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-workflow.png" srcset="images/page/skills/orca-pm-kit-workflow-1000.webp 1000w, images/page/skills/orca-pm-kit-workflow-1600.webp 1628w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Workflow. Set the standard: metric, baseline, threshold and method, approved by you. Choose one mode: feature, experiment or improvement. Verify against the same standard by running the same method again; it is not relaxed after seeing results. If it passes, you accept; if it fails, fix or revert." width="2000" height="914" loading="lazy"></div>
         <figcaption>I approve the standard before the work starts; a failed check means fix or revert</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Setup: say one sentence, then approve the changes</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-setup.png" alt="Setup steps 2 and 3, with chat messages. 2: open a new chat with the bot and say “Set yourself up as the project PM”; the bot asks to confirm the project name and repository path before changing any file. 3: read the diff, which changes SOUL.md and adds 3 skills; after the answer “Yes” the bot reports that setup is done, the check says OK and the original SOUL.md is backed up." width="2000" height="1214" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-setup.png" srcset="images/page/skills/orca-pm-kit-setup-1000.webp 1000w, images/page/skills/orca-pm-kit-setup-1600.webp 1626w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Setup steps 2 and 3, with chat messages. 2: open a new chat with the bot and say “Set yourself up as the project PM”; the bot asks to confirm the project name and repository path before changing any file. 3: read the diff, which changes SOUL.md and adds 3 skills; after the answer “Yes” the bot reports that setup is done, the check says OK and the original SOUL.md is backed up." width="2000" height="1214" loading="lazy"></div>
         <figcaption>Step 1, not shown, installs the skill · conversation from one test, shortened</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Open Orca and see who is waiting for you</p>
-        <div class="fig-paper"><img src="images/skills/orca-pm-kit-bots-list.png" alt="Orca’s Bots list, in Traditional Chinese, with five bots and four numbered markers. 1, Bot: mostly one per project, its PM. 2, Needs you: “1 item needs you”, something waits for your decision. 3, Main chat: where you talk to the PM. 4, Worker: work the PM has dispatched, each in its own session." width="1982" height="1764" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/skills/orca-pm-kit-bots-list.png" srcset="images/page/skills/orca-pm-kit-bots-list-1000.webp 1000w, images/page/skills/orca-pm-kit-bots-list-1600.webp 1600w" sizes="(max-width:920px) calc(100vw - 107px), 782px" alt="Orca’s Bots list, in Traditional Chinese, with five bots and four numbered markers. 1, Bot: mostly one per project, its PM. 2, Needs you: “1 item needs you”, something waits for your decision. 3, Main chat: where you talk to the PM. 4, Worker: work the PM has dispatched, each in its own session." width="1982" height="1764" loading="lazy"></div>
         <figcaption>Bots list in Orca, one PM bot for most projects · interface in Traditional Chinese</figcaption>
       </figure>
     </div>
@@ -1497,7 +1501,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track">
       <figure class="slide">
         <p class="fig-title">Dashboard: BTC / USD hourly candles</p>
-        <div class="fig-paper"><img src="images/projects/crypto-data-dashboard.png" alt="Bitfinex Market Dashboard in a browser: BTC / USD hourly candlestick chart with volume bars for 14 to 24 December 2026, last price 47,826 USD, with interval buttons from 1 minute to 1 week and a CSV export." width="2560" height="1920" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/projects/crypto-data-dashboard.png" srcset="images/page/projects/crypto-data-dashboard-1000.webp 1000w, images/page/projects/crypto-data-dashboard-1600.webp 1600w" sizes="(max-width:720px) calc(100vw - 107px), 622px" alt="Bitfinex Market Dashboard in a browser: BTC / USD hourly candlestick chart with volume bars for 14 to 24 December 2026, last price 47,826 USD, with interval buttons from 1 minute to 1 week and a CSV export." width="2560" height="1920" loading="lazy"></div>
       </figure>
     </div>
     <div class="fig-controls">
@@ -1517,7 +1521,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track">
       <figure class="slide">
         <p class="fig-title">Example result: asset allocation ranges</p>
-        <div class="fig-paper"><img src="images/projects/prompt-portfolio-allocation.png" alt="Asset allocation ranges table, marked as for illustration only: cash and time deposits 60 to 80% (NT$600,000 to 800,000), investment-grade bonds 20 to 40% (NT$200,000 to 400,000), stocks and equity funds 0%." width="1376" height="738" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/projects/prompt-portfolio-allocation.png" srcset="images/page/projects/prompt-portfolio-allocation-1000.webp 1018w, images/projects/prompt-portfolio-allocation.png 1376w" sizes="(max-width:720px) calc(100vw - 107px), 622px" alt="Asset allocation ranges table, marked as for illustration only: cash and time deposits 60 to 80% (NT$600,000 to 800,000), investment-grade bonds 20 to 40% (NT$200,000 to 400,000), stocks and equity funds 0%." width="1376" height="738" loading="lazy"></div>
       </figure>
     </div>
     <div class="fig-controls">
@@ -1764,7 +1768,10 @@ html:has(.viewer[open]) { overflow:hidden; }
     mark(targets[lo]);
   }
   var ticking = false;
+  var scrollEnd = 0;
   window.addEventListener('scroll', function () {
+    if (scrollEnd) clearTimeout(scrollEnd); else root.classList.add('scrolling');
+    scrollEnd = setTimeout(function () { scrollEnd = 0; root.classList.remove('scrolling'); }, 150);
     /* scrollbar drags and find-in-page send no pointer or key event to the page */
     if (pinned && Date.now() - pinnedAt > 2000 && Math.abs(pinned.el.getBoundingClientRect().top - pinnedTop) > 4) unpin();
     if (pinned || ticking) return;
@@ -1945,6 +1952,14 @@ html:has(.viewer[open]) { overflow:hidden; }
     img.loading = 'eager';
     if (img.dataset.zoom) img.style.setProperty('--zoom', img.dataset.zoom + 'px');
     vBody.replaceChildren(img);
+    // The page shows a smaller copy. Keep it on screen until the original in src is ready.
+    if (img.srcset) {
+      var original = new Image();
+      ['alt', 'width', 'height', 'style', 'src'].forEach(function (name) {
+        if (img.hasAttribute(name)) original.setAttribute(name, img.getAttribute(name));
+      });
+      original.decode().then(function () { img.replaceWith(original); }, function () {});
+    }
     vBody.scrollTo(0, 0);
     vTitle.textContent = s.querySelector('.fig-title').textContent;
     var cap = s.querySelector('figcaption');
@@ -1982,6 +1997,24 @@ html:has(.viewer[open]) { overflow:hidden; }
   viewer.addEventListener('click', function (ev) { if (ev.target === viewer) viewer.close(); });
 
   all('.gallery').forEach(setupGallery);
+
+  /* print the originals */
+  var copies = all('img[srcset]').map(function (img) { return { img: img, srcset: img.srcset }; });
+  window.addEventListener('beforeprint', function () { copies.forEach(function (c) { c.img.removeAttribute('srcset'); }); });
+  window.addEventListener('afterprint', function () { copies.forEach(function (c) { c.img.srcset = c.srcset; }); });
+
+  /* Laying out an SVG diagram blocks the page. Load each gallery's first one in idle time, one by one, not mid-scroll. */
+  var idle = window.requestIdleCallback || function (fn) { setTimeout(fn, 200); };
+  window.addEventListener('load', function () {
+    var diagrams = all('.slide.ready img[src$=".svg"]');
+    (function next() {
+      var img = diagrams.shift();
+      if (img) idle(function () {
+        img.loading = 'eager';
+        img.decode().then(next, next);
+      });
+    })();
+  });
 })();
 </script>
 </body>
