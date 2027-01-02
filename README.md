@@ -648,6 +648,22 @@ SKILL.md · Python · Wilson 95% CI · McNemar test
 *Workflow: 12 phases with six approval gates*  
 At each gate the agent stops and waits for approval · dashed: optional phases
 
+### video-skills
+
+**Agent Skill · Personal Open Source**  
+MIT · Jan 2027
+
+*Three Claude Code skills that turn project material into short demo videos*
+
+- **What it does:** turns recordings, reports or a repo into a finished video, with no editing experience needed: `video-poc` for a product walkthrough (60–80 s), `video-highlight` for a result-first summary (45–55 s) and `video-animated` for a narrated explainer (60–90 s).
+- **How it works:** Claude Code writes a storyboard first and starts production after I approve it; later changes are requested in plain words.
+- **Result:** one measured run took 27 minutes from the first request to an 80-second video, including review time and reusing an earlier project; a first video may take longer.
+- **Used with:** Claude Code.
+
+Claude Code · HyperFrames · FFmpeg · faster-whisper
+
+**Links:** [Repository](https://github.com/MinKuanIsHere/video-skills) · [Intro video (YouTube)](https://youtu.be/Zk1j0UFOx8E) · [Vertical version (YouTube Shorts)](https://youtube.com/shorts/i9UnUywuPbc) · MIT license; third-party files in the example keep their own licenses
+
 ### meeting-record
 
 **Agent Skill · Personal Open Source**  
