@@ -430,7 +430,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   .job .when { padding-top:0; }
   .metrics { grid-template-columns:1fr; }
   /* Let native lazy loading prepare these small diagrams before rapid taps on narrow screens. */
-  .js #multi-rag-lab .track .slide img[src$=".svg"] { display:block; }
+  .js #page-image-rag-lab .track .slide img[src$=".svg"] { display:block; }
   /* Keep the page count and zoom action together; let numbered pages use a full row. */
   .fig-count { order:0; }
   .fig-btn.zoom { order:1; }
@@ -477,7 +477,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <li class="tree-sec" data-sec="featured-projects">
       <div class="tree-row"><a class="tree-main" href="#featured-projects">Featured Projects</a><button type="button" class="tree-toggle" aria-expanded="false" aria-label="Expand Featured Projects"><span aria-hidden="true">›</span></button></div>
       <ul class="tree-sub">
-        <li><a href="#avc">AI Fan-Selection Agent</a></li>
+        <li><a href="#ai-fan-selection-agent">AI Fan-Selection Agent</a></li>
         <li><a href="#infoweaver">Multimodal RAG Agent (InfoWeaver)</a></li>
         <li><a href="#medical-rag">Medical RAG</a></li>
         <li><a href="#k8s">Compose → K8s</a></li>
@@ -486,7 +486,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <li class="tree-sec" data-sec="ai-lab">
       <div class="tree-row"><a class="tree-main" href="#ai-lab">AI Lab</a><button type="button" class="tree-toggle" aria-expanded="false" aria-label="Expand AI Lab"><span aria-hidden="true">›</span></button></div>
       <ul class="tree-sub">
-        <li><a href="#multi-rag-lab">Page-Image RAG Lab</a></li>
+        <li><a href="#page-image-rag-lab">Page-Image RAG Lab</a></li>
         <li><a href="#ontology-rag-lab">Ontology RAG Lab</a></li>
         <li><a href="#retaillens-mcp">RetailLens MCP Lab</a></li>
         <li><a href="#guardrail-lab">LiteLLM Guardrail Lab</a></li>
@@ -582,7 +582,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   <li>LinkedIn: <a href="https://www.linkedin.com/in/min-kuan-chen-89a525236/" target="_blank" rel="noopener">https://www.linkedin.com/in/min-kuan-chen-89a525236/</a></li>
 </ul>
 <div class="stat-row">
-  <a href="#avc"><b class="up">~60×</b><span><strong>AI Fan-Selection Agent</strong> — workflow speedup, 10 min → 10 s</span></a>
+  <a href="#ai-fan-selection-agent"><b class="up">~60×</b><span><strong>AI Fan-Selection Agent</strong> — workflow speedup, 10 min → 10 s</span></a>
   <a href="#infoweaver"><b class="up">2.52×</b><span><strong>InfoWeaver</strong> — answer accuracy vs. Agentic RAG, −81.7% tokens</span></a>
   <a href="#medical-rag"><b>87.6%</b><span><strong>Medical RAG</strong> — citation recall, on par with GPT-4o-mini</span></a>
 </div>
@@ -631,9 +631,9 @@ html:has(.viewer[open]) { overflow:hidden; }
 
 <section class="block" id="featured-projects"><span id="projects" class="old-anchor"></span>
 <h2>Featured Projects</h2>
-<article class="item" id="avc">
+<article class="item" id="ai-fan-selection-agent">
   <h3 class="item-name">AI Fan-Selection Agent</h3>
-  <p class="cat">Industry Project · <span lang="zh-Hant">奇鋐</span> AVC</p>
+  <p class="cat">Industry Project · Deployed at a Taiwan-listed company</p>
   <p class="role">Project Lead / AI Agent Engineer · 4-person team · Jul 2025 – Aug 2026</p>
   <p class="lead">Help ~30 fan engineers search 500+ fan models and select parts, on-premises.</p>
   <ul class="points">
@@ -651,26 +651,26 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
       <figure class="slide">
         <p class="fig-title">From Manual Fan Selection to AI-Assisted Engineering</p>
-        <div class="fig-paper"><img src="images/slides/avc-discovery.svg" alt="From Manual Fan Selection to AI-Assisted Engineering" width="1200" height="510" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/slides/fan-selection-discovery.svg" alt="From Manual Fan Selection to AI-Assisted Engineering" width="1200" height="510" loading="lazy"></div>
         <figcaption>Reported end-to-end workflow improvement · User feedback one month after production launch</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">An Integrated AI Solution on a Single DGX Spark</p>
-        <div class="fig-paper"><img src="images/slides/avc-architecture.svg" alt="An Integrated AI Solution on a Single DGX Spark" width="1200" height="510" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/slides/fan-selection-architecture.svg" alt="An Integrated AI Solution on a Single DGX Spark" width="1200" height="510" loading="lazy"></div>
         <figcaption>Sanitized logical architecture · SSE transport simplified</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Domain Knowledge Without Fine-Tuning</p>
-        <div class="fig-paper"><img src="images/slides/avc-domain-knowledge.svg" alt="Domain Knowledge Without Fine-Tuning" width="1200" height="510" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/slides/fan-selection-domain-knowledge.svg" alt="Domain Knowledge Without Fine-Tuning" width="1200" height="510" loading="lazy"></div>
       </figure>
       <figure class="slide">
         <p class="fig-title">Controlling Concurrency at Two Levels</p>
-        <div class="fig-paper"><img src="images/slides/avc-inference.svg" alt="Controlling Concurrency at Two Levels" width="1200" height="510" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/slides/fan-selection-inference.svg" alt="Controlling Concurrency at Two Levels" width="1200" height="510" loading="lazy"></div>
         <figcaption>Measured on NVIDIA DGX Spark · vLLM · gpt-oss-20b · Balance range is workload-dependent</figcaption>
       </figure>
       <figure class="slide">
         <p class="fig-title">Authorization Is Enforced by Code, Not Prompts</p>
-        <div class="fig-paper"><img src="images/slides/avc-security.svg" alt="Authorization Is Enforced by Code, Not Prompts" width="1200" height="510" loading="lazy"></div>
+        <div class="fig-paper"><img src="images/slides/fan-selection-security.svg" alt="Authorization Is Enforced by Code, Not Prompts" width="1200" height="510" loading="lazy"></div>
         <figcaption>Authorization is enforced by code, not by prompts</figcaption>
       </figure>
     </div>
@@ -698,7 +698,9 @@ html:has(.viewer[open]) { overflow:hidden; }
     <div class="metric"><b class="up">−69.3%</b><span>latency</span></div>
   </div>
   <p class="link-row">
-    <a class="out" href="https://youtu.be/NCT7d0LYQk0" target="_blank" rel="noopener">Demo video (YouTube)</a>
+    <a class="out" href="https://github.com/MinKuanIsHere/MultimodalRAGAgent-InfoWeaver" target="_blank" rel="noopener">Repository</a>
+    <a class="out" href="https://minkuanishere.github.io/MultimodalRAGAgent-InfoWeaver/" target="_blank" rel="noopener">Live demo</a>
+    <a class="out" href="https://youtu.be/mkVzPb2VNK8" target="_blank" rel="noopener">Demo video (YouTube)</a>
   </p>
   <div class="gallery" role="region" aria-label="Multimodal RAG Agent (InfoWeaver) figures">
     <div class="track" tabindex="0" role="group" aria-label="Figures, use left and right arrow keys">
@@ -813,7 +815,7 @@ html:has(.viewer[open]) { overflow:hidden; }
 <section class="block" id="ai-lab"><span id="ai-experiments" class="old-anchor"></span>
 <h2>AI Lab</h2>
 <p class="sec-lead">Personal experiments on RAG, MCP with RBAC, guardrails and continuous integration (CI).</p>
-<article class="item" id="multi-rag-lab">
+<article class="item" id="page-image-rag-lab"><span id="multi-rag-lab" class="old-anchor"></span>
   <h3 class="item-name">Page-Image RAG Lab</h3>
   <p class="cat"><span class="lab-mark" aria-hidden="true">🧪</span> AI Experiment · Personal Research</p>
   <p class="role">MIT · Dec 2026</p>
@@ -850,7 +852,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/report.html" target="_blank" rel="noopener">Report (English)</a>
     <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/report.zh-TW.html" target="_blank" rel="noopener" hreflang="zh-Hant">Report (<span lang="zh-Hant">繁體中文</span>)</a>
     <a class="out" href="https://minkuanishere.github.io/page-image-rag-lab/" target="_blank" rel="noopener">Case demo</a>
-    <a class="out" href="https://youtu.be/hAbgQgK6DQA" target="_blank" rel="noopener">Demo video (YouTube)</a>
+    <a class="out" href="https://youtu.be/7xf-BVitlqI" target="_blank" rel="noopener">Demo video (YouTube)</a>
     <span>MIT license</span>
   </p>
   <div class="gallery" role="region" aria-label="Page-Image RAG Lab figures">
@@ -940,6 +942,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <a class="out" href="https://github.com/MinKuanIsHere/ontology-rag-lab" target="_blank" rel="noopener">Repository</a>
     <a class="out" href="https://minkuanishere.github.io/ontology-rag-lab/results/report.html" target="_blank" rel="noopener">Report</a>
     <a class="out" href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" target="_blank" rel="noopener">Interactive explorer</a>
+    <a class="out" href="https://youtu.be/7Ant6m0w_Lk" target="_blank" rel="noopener">Demo video (YouTube)</a>
     <span>MIT license</span>
   </p>
   <div class="gallery" role="region" aria-label="Ontology RAG Lab figures">
@@ -1230,7 +1233,7 @@ html:has(.viewer[open]) { overflow:hidden; }
   <ul class="points">
     <li><b>What it does:</b> turns an Orca bot into a project PM that assigns tasks to workers, checks their evidence and brings the decisions to me.</li>
     <li><b>How it works:</b> one sentence starts the setup; the bot shows its changes, waits for approval, then adds the PM role and the skills it needs.</li>
-    <li><b>Result:</b> I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for <a href="#multi-rag-lab">Page-Image RAG Lab</a> and <a href="#ontology-rag-lab">Ontology RAG Lab</a>; the gain and the extra token cost are not measured yet.</li>
+    <li><b>Result:</b> I can run several projects at the same time without tracking every session: each PM gives its workers separate branches, and I only answer the decisions. I use it for <a href="#page-image-rag-lab">Page-Image RAG Lab</a> and <a href="#ontology-rag-lab">Ontology RAG Lab</a>; the gain and the extra token cost are not measured yet.</li>
     <li><b>Verified with:</b> Claude Code.</li>
   </ul>
   <details class="more">
@@ -1244,7 +1247,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <li><b>Scope:</b> tested on Linux with Claude Code, including a full setup on one real bot that repaired an existing PM role. A first setup on a new real bot is not tested yet, and whether results improve is not measured.</li>
     <li><b>Projects built with Orca:</b>
 <ul>
-<li><a href="#multi-rag-lab">Page-Image RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/page-image-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/page-image-rag-lab/" rel="noopener" target="_blank">demo</a>): compare text, image and mixed RAG side by side on uploaded documents.</li>
+<li><a href="#page-image-rag-lab">Page-Image RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/page-image-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/page-image-rag-lab/" rel="noopener" target="_blank">demo</a>): compare text, image and mixed RAG side by side on uploaded documents.</li>
 <li><a href="#ontology-rag-lab">Ontology RAG Lab</a> (<a href="https://github.com/MinKuanIsHere/ontology-rag-lab" rel="noopener" target="_blank">repo</a> · <a href="https://minkuanishere.github.io/ontology-rag-lab/results/explorer.html" rel="noopener" target="_blank">demo</a>): compare vector RAG, GraphRAG and an ontology-guided knowledge graph on news questions, and test which kinds of question need a graph.</li>
 </ul></li>
   </ul>
@@ -1254,7 +1257,7 @@ html:has(.viewer[open]) { overflow:hidden; }
     <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit" target="_blank" rel="noopener">Repository</a>
     <a class="out" href="https://minkuanishere.github.io/orca-pm-kit/skills/orca-pm-setup/assets/pages/orca-intro.html#en" target="_blank" rel="noopener">Orca guide</a>
     <a class="out" href="https://github.com/MinKuanIsHere/orca-pm-kit/blob/main/docs/field-note.zh-TW.md" target="_blank" rel="noopener" hreflang="zh-Hant">Field note (<span lang="zh-Hant">繁體中文</span>)</a>
-    <a class="out" href="https://youtu.be/4xWEkGJYmog" target="_blank" rel="noopener">Demo video (YouTube)</a>
+    <a class="out" href="https://youtu.be/VuwCp-BazBs" target="_blank" rel="noopener">Demo video (YouTube)</a>
     <span>MIT license</span>
   </p>
   <div class="gallery" role="region" aria-label="orca-pm-kit figures">
